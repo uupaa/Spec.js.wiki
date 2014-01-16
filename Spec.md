@@ -25,6 +25,7 @@ function Spec(userAgent) { // @arg UserAgentString(= navigator.userAgent):
 
     return _createSpecObject(userAgent);
 }
+```
 
 
 <a name="SpecObject">
