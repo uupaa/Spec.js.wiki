@@ -36,7 +36,7 @@ SpecObject には、通常では得られないハードウェアの静的な情
 これらの情報を活用することで、より良い WebApplication を構築することが可能になります。
 
 
-| Keyword            | type    | default value | value                       | 設定 |
+| Item               | type    | default value | value                       | 設定 |
 |--------------------|---------|-------------|-----------------------------|--------------------|
 | DEVICE.ID          | String  | ""         | 判別した device id を格納しています。<br /> DEVICE.MAYBE が true の場合は、代表的なデバイスの device id を格納しています | [Device.js][] |
 | DEVICE.MAYBE       | Boolean | false      | device id が判別しきれない場合に true になります。 <br />iOS デバイスで true になる可能性があります | [Device.js][] |
