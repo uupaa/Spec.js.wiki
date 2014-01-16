@@ -5,7 +5,7 @@ Spec.js は、デバイスのスペック情報( [SpecObject](#SpecObject) )の�
 <a name="Spec">
 # Spec
 
-Spec(userAgent:UserAgentString = navigator.userAgent):SpecObject は、[SpecObject][] を生成し返します。
+Spec(userAgent:UserAgentString = navigator.userAgent):SpecObject は、[SpecObject](#SpecObject) を生成し返します。
 
 受け取った userAgent を BROWSER.USER_AGENT に設定します。
 
