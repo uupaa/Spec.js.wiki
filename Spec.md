@@ -138,7 +138,9 @@ if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
 }
 ```
 
-[Device.js]: https://github.com/uupaa/Device.js/wiki/Device
-[OS.js]: https://github.com/uupaa/OS.js/wiki/OS
+[Device.js]:  https://github.com/uupaa/Device.js/wiki/Device
+[OS.js]:      https://github.com/uupaa/OS.js/wiki/OS
 [Browser.js]: https://github.com/uupaa/Browser.js/wiki/Browser
-
+[Device]:     https://github.com/uupaa/Device.js/wiki/Device#device
+[OS]:         https://github.com/uupaa/OS.js/wiki/OS#os
+[Browser]:    https://github.com/uupaa/Browser.js/wiki/Browser#browser
