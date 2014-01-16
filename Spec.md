@@ -79,7 +79,7 @@ SpecObject には、通常では得られないハードウェアの静的な情
 | BROWSER.MOBILE     | Boolean | false      | モバイルブラウザなら true になります。<br />Android or iOS or Windows Phone で true になります | [Browser.js][] |
 | BROWSER.WEB_VIEW   | Boolean | false      | WebView環境で動作している場合に true になります。<br />Android で true になる可能性があります。iOS では true になりません | [Browser.js][] |
 | BROWSER.FUNCTION.* | Any     | falsy      | 機能が利用できる場合に true になります | [Browser.js][] |
-| BROWSER.LANGUAGE   | String  | ""         | コンテン表示に利用すべき言語です。<br /> en, ja などになります| [Browser.js][] |
+| BROWSER.LANGUAGE   | String  | ""         | ブラウザの表示に利用される言語です。<br /> en, ja などになります| [Browser.js][] |
 | BROWSER.VERSION.MAJOR | Integer | 0       | UserAgent から求めた ブラウザの Major バージョン番号です | [Browser.js][] |
 | BROWSER.VERSION.MINOR | Integer | 0       | Minor バージョン番号です | [Browser.js][] |
 | BROWSER.VERSION.PATCH | Integer | 0       | Patch バージョン番号です | [Browser.js][] |
