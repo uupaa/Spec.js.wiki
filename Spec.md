@@ -2,6 +2,31 @@
 
 Spec.js は、デバイスのスペック情報( [SpecObject](#SpecObject) )の雛形を生成し返します。
 
+<a name="Spec">
+# Spec
+
+Spec(userAgent:UserAgentString = navigator.userAgent):SpecObject は、[SpecObject][] を生成し返します。
+
+受け取った userAgent を BROWSER.USER_AGENT に設定します。
+
+```js
+function Spec(userAgent) { // @arg UserAgentString(= navigator.userAgent):
+                           // @ret SpecObject: { DEVICE, OS, CPU, GPU, INPUT,
+                           //                    MEMORY, DISPLAY, NETWORK, BROWSER }
+                           // @help: Spec
+                           // @desc: Create SpecObject.
+//{@assert
+    if (userAgent !== undefined) {
+        _if(typeof userAgent !== "string", "invalid Spec(userAgent,)");
+    }
+//}@assert
+
+    userAgent = userAgent || (global["navigator"] || {})["userAgent"] || "";
+
+    return _createSpecObject(userAgent);
+}
+
+
 <a name="SpecObject">
 # SpecObject
 
