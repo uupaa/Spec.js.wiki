@@ -31,7 +31,7 @@ function Spec(userAgent) { // @arg UserAgentString(= navigator.userAgent):
 <a name="SpecObject">
 # SpecObject
 
-SpecObject は [Spec](#Spec) 関数が返すオブジェクトです。  
+SpecObject は [Spec](#Spec) が返すオブジェクトです。  
 SpecObject には、通常では得られないハードウェアの静的な情報やOS, ブラウザ, ブラウザの機能に関する多数の情報が含まれており、  
 これらの情報を活用することで、より良い WebApplication を構築することが可能になります。
 
