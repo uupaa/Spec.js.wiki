@@ -127,7 +127,7 @@ console.log( spec.DEVICE.ID ); // "iPhone 5s"
 ```
 
 ```js
-var spec = Browser(OS(Device(Spec())));
+var spec = Browser( OS( Device( Spec() ) ) );
 
 if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
     if (spec.BROWSER.ENGINE === "Blink" &&
