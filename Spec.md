@@ -1,0 +1,144 @@
+# Spec.js
+
+Spec.js は、デバイスのスペック情報( [SpecObject](#SpecObject) )の雛形を生成し返します。
+
+<a name="SpecObject">
+# SpecObject
+
+SpecObject は [Spec](#Spec) 関数が返すオブジェクトです。  
+SpecObject には、通常では得られないハードウェアの静的な情報やOS, ブラウザ, ブラウザの機能に関する多数の情報が含まれており、  
+これらの情報を活用することで、より良い WebApplication を構築することが可能になります。
+
+
+| Keyword            | type    | default value | value                       | 設定 |
+|--------------------|---------|-------------|-----------------------------|--------------------|
+| DEVICE.ID          | String  | ""         | 判別した device id を格納しています。<br /> DEVICE.MAYBE が true の場合は、代表的なデバイスの device id を格納しています | [Device.js][] |
+| DEVICE.MAYBE       | Boolean | false      | device id が判別しきれない場合に true になります。 <br />iOS デバイスで true になる可能性があります | [Device.js][] |
+| DEVICE.BRAND       | String  | ""         | 端末のブランドまたはメーカー名です。<br />Google, Apple, LG, Samsung, SONY, Fujitsu, NEC, Panasonic, Huawei, TOSHIBA, Kyocera, HTC, Motorola, Pantech, CASIO, DELL, ZTE, Acer, Nokia, MicroSoft, Nintendo のいずれかの値になります。| [Device.js][], [OS.js][]  |
+| DEVICE.SOC         | String  | ""         | 端末に搭載されている SoC(System on chip)の型番です。<br /> MSM8974 や  A5X といった値になります | [Device.js][] |
+| DEVICE.GPS         | Boolean | false      | 端末に GPS が搭載されている場合は true になります | [Device.js][] |
+| OS.TYPE            | String  | ""         | OS種別です。<br /> Android, iOS, "Windows Phone", Windows, "Mac OS X", Game のいずれかになります | [Device.js][], [OS.js][] |
+| OS.VERSION.MAJOR   | Integer | 0          | UserAgent から求めた OS の Major バージョン番号です | [OS.js][] |
+| OS.VERSION.MINOR   | Integer | 0          | Minor バージョン番号です | [OS.js][] |
+| OS.VERSION.PATCH   | Integer | 0          | Patch バージョン番号です | [OS.js][] |
+| OS.VERSION.PRE.MAJOR | Integer | 0        | 端末発売時の OS の Major バージョン番号です | [Device.js][] |
+| OS.VERSION.PRE.MINOR | Integer | 0        | Minor バージョン番号です | [Device.js][] |
+| OS.VERSION.PRE.PATCH | Integer | 0        | Patch バージョン番号です | [Device.js][] |
+| OS.VERSION.HIGHEST.MAJOR | Integer | 0    | 最終アップデートの OS の Major バージョン番号です | [Device.js][] |
+| OS.VERSION.HIGHEST.MINOR | Integer | 0    | Minor バージョン番号です | [Device.js][] |
+| OS.VERSION.HIGHEST.PATCH | Integer | 0    | Patch バージョン番号です | [Device.js][] |
+| CPU.TYPE           | String  | ""        | CPU 種別です。 ARM, ARM64, ATOM のいずれかになります | [Device.js][] |
+| CPU.CLOCK          | Number  | 0.0       | CPU クロックの値です。単位は GHzです | [Device.js][] |
+| CPU.CORES          | Integer | 0         | CPU コア数です。2 がデュアル, 4 はクアッドコアになります | [Device.js][] |
+| CPU.SIMD           | Boolean | false     | SIMD(NEON) をサポートしている場合に true になります。 <br /> Tegra2 ではこの値は false になります | [Device.js][] |
+| GPU.TYPE           | String  | ""        | GPU 種別です。<br /> "Adreno", "Tegra", "Tegra2", "PowerVR", "Mali", "Immersion" のいずれかになります。 <br /> Tegra3 以降は "Tegra" になります | [Device.js][] |
+| GPU.ID             | String  | ""        | GPU ID です | [Device.js][] |
+| INPUT.TOUCH        | Boolean | false     | 端末がタッチパネルをサポートしている場合に true になります | [Device.js][] |
+| INPUT.TOUCHES      | Integer | 0         | 端末がサポートするタッチポイントの数です。<br />5なら五本の指を同時にトラッキングできます。<br />  [AndroidBrowser 4.0 未満であれば、この値は常に 1 になります](https://code.google.com/p/android/issues/detail?id=11909) | [Device.js][] [OS.js][] |
+| MEMORY.RAM         | Integer | 0         | 端末に搭載されている RAM サイズです。単位は MB です | [Device.js][] |
+| DISPLAY.PPI        | Integer | 0         | pixel per Inch の値です。この値が大きいほど高精細になります | [Device.js][] |
+| DISPLAY.DPR        | Integer | 0         | Device Pixel Ratio (`window.devicePixelRatio`) の値です。 <br />Nexus 7 では近似値になります | [Device.js][] |
+| DISPLAY.INCH       | Number  | 0.0        | ディスプレイのサイズです。<br />ディスプレイのサイズでUIやレイアウトを切り替える際の指標に使えます | [Device.js][] |
+| DISPLAY.LONG       | Integer | 0          | ディスプレイの長辺の値(long edge)です。単位は Pixel です。 <br />ディスプレイの縦または横の大きいほうの値になります | [Device.js][] |
+| DISPLAY.SHORT      | Integer | 0          | ディスプレイの短辺の値(short edge)です。単位は Pixel です。 <br />ディスプレイの縦または横の小さいほうの値になります | [Device.js][] |
+| NETWORK.3G         | Boolean | false      | 端末に 3G が搭載されている場合に true になります   | [Device.js][] |
+| NETWORK.LTE        | Boolean | false      | 端末に LTE が搭載されている場合に true になります  | [Device.js][] |
+| NETWORK.NFC        | Boolean | false      | 端末に NFC が搭載されている場合に true になります  | [Device.js][] |
+| NETWORK.WIFI       | Boolean | false      | 端末に WiFi が搭載されている場合に true になります | [Device.js][] |
+| NETWORK.CONNECTION.MAX  | Boolean | false | ブラウザが同時にリクエストできるコネクションの最大値( Max Connection )です | [Browser.js][] |
+| NETWORK.CONNECTION.HOST | Boolean | false | Host毎に同時にリクエストできるコネクションの最大値( Connection per host) です | [Browser.js][] |
+| BROWSER.USER_AGENT | String  | ""         | 判別に利用した userAgent の値です | Device.js |
+| BROWSER.NAME       | String  | ""         | ブラウザ名です。<br />Chrome, Chromium, Firfox, AndroidBrowser, IE, Safari, WebKit のいずれかです | [Browser.js][] |
+| BROWSER.ENGINE     | String  | ""         | ブラウザのレンダリングエンジンです。 <br/>Blink, Trident, Gecko, WebKit | [Browser.js][] |
+| BROWSER.MOBILE     | Boolean | false      | モバイルブラウザなら true になります。<br />Android or iOS or Windows Phone で true になります | [Browser.js][] |
+| BROWSER.WEB_VIEW   | Boolean | false      | WebView環境で動作している場合に true になります。<br />Android で true になる可能性があります。iOS では true になりません | [Browser.js][] |
+| BROWSER.FUNCTION.* | Any     | falsy      | 機能が利用できる場合に true になります | [Browser.js][] |
+| BROWSER.LANGUAGE   | String  | ""         | コンテン表示に利用すべき言語です。<br /> en, ja などになります| [Browser.js][] |
+| BROWSER.VERSION.MAJOR | Integer | 0       | UserAgent から求めた ブラウザの Major バージョン番号です | [Browser.js][] |
+| BROWSER.VERSION.MINOR | Integer | 0       | Minor バージョン番号です | [Browser.js][] |
+| BROWSER.VERSION.PATCH | Integer | 0       | Patch バージョン番号です | [Browser.js][] |
+
+スペックが不明な場合や、情報が不足している箇所は、デフォルト値のままになります。
+
+ 
+`OS.VERSION.*.MAJROR`, `OS.VERSION.*.MINOR`, `OS.VERSION.*.PATCH` からそれぞれのバージョン番号を直接取得することができます。
+
+```js
+var spec = Device( Spec() );
+
+if (spec.DEVICE.ID === "iPhone 5" && spec.OS.VERSION.MAJOR === 7) { // iPhone 5 iOS 7.* なら…
+}
+```
+
+## 簡略記法が可能な項目
+
+[SpecObject](#SpecObject) の一部の項目には、利便性を高めるために、valueOf 演算子のサポートを付与しています。  
+valueOf 演算子は、`==`, `+`, `-`, `>=`, `<=`, `>`, `<` 演算子による比較や式で自動的に呼び出されます。
+
+| 簡略記法が可能な項目 | type    | default value | value                            |
+|--------------------|---------|-------------|-----------------------------|
+| DEVICE     | String | ""  | spec.DEVICE.valueOf() は spec.DEVICE.ID の値を返します |
+| OS         | String | ""  | spec.OS.valueOf() は spec.OS.TYPE の値を返します |
+| OS.VERSION | Number | 0.0  | spec.OS.VERSION.valueOf() は UserAgent から求めた OS の MAJOR.MINORの値です。 |
+| OS.VERSION.PRE | Number | 0.0 | spec.OS.VERSION.PRE.valueOf() は 端末発売時の OS の MAJOR.MINORの値です。<br /> MAJOR が 4, MINOR が 3 なら、この値は 4.3 になります |
+| OS.VERSION.HIGHEST | Number | 0.0 | spec.OS.VERSION.HIGHEST.valueOf() は 最終アップデートの OS の MAJOR.MINORの値です。<br /> メーカーがその端末を見放していない場合は 0 になります |
+| CPU          | String | ""         | spec.CPU.valueOf() は CPU.TYPE の値を返します |
+| GPU          | String | ""         | spec.GPU.valueOf() は GPU.TYPE の値を返します |
+| BROWSER      | String | ""         | spec.BROWSER.valueOf() は BROWSER.NAME の値を返します |
+
+暗黙の valueOf() 呼び出しを活用すると、OS のバージョン値などの値を手軽に取得/比較できます。
+
+```js
+var spec = Device( Spec() );
+
+if (spec.DEVICE.ID === "iPhone 5" && spec.OS.VERSION >= 7.1) { // iPhone 5 iOS 7.1 以上なら…
+}
+
+// これも同じ結果になります
+if (spec.DEVICE.ID === "iPhone 5" && spec.OS.VERSION.valueOf() >= 7.1) { // iPhone 5 iOS 7.1 以上なら…
+}
+```
+
+厳密比較演算子(`===`) では valueOf 演算子は呼ばれません、注意してください。これは JavaScript の仕様です。
+
+```js
+var spec = Device( Spec() );
+
+if (spec.OS === "Android") { // このコードは常に false です。valueOf() は呼ばれません
+}
+
+if (spec.OS == "Android") { // === ではなく == で比較すると、暗黙の valueOf() が呼ばれます
+}
+```
+
+
+## SpecObject の使い方
+
+### Spec.js, Device.js, OS.js, Browser.js を使い、SpecObject に情報を溜め込む
+
+[Spec](#Spec) に userAgent を渡し、基本となる SpecObject を生成します。
+
+その SpecObject を [Device][] に渡し、[OS][] や [Browser][] といった関数に次々に渡すことで、SpecObject に情報が溜め込まれていきます。
+
+```js
+var spec = Browser( OS( Device( Spec() ) ) );
+
+console.log( spec.DEVICE.ID ); // "iPhone 5s"
+```
+
+```js
+var spec = Browser(OS(Device(Spec())));
+
+if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
+    if (spec.BROWSER.ENGINE === "Blink" &&
+        spec.BROWSER.VERSION > 32 &&
+        spec.BROWSER.WEB_VIEW) {
+        ;
+    }
+}
+```
+
+[Device.js]: https://github.com/uupaa/Device.js/wiki/Device
+[OS.js]: https://github.com/uupaa/OS.js/wiki/OS
+[Browser.js]: https://github.com/uupaa/Browser.js/wiki/Browser
+
