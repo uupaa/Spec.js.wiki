@@ -9,14 +9,14 @@ Spec(override:Object = null):SpecObject は、[SpecObject](#SpecObject) を生�
 
 override には、テスト用のパラメタを指定できます。  
 
-| プロパティ            | 型     | デフォルト値 | 内容       |
+| property              | type   | default value |           |
 |-----------------------|--------|--------------|------------|
 | override.USER_AGENT   | String | navigator.userAgent | ユーザエージェント文字列を指定します |
 | override.DEVICE_INFO  | Object | {}                  | 環境エミュレート用の情報を指定します |  
 
 override.DEVICE_INFO に指定可能なプロパティは以下の通りです。組み合わせて指定もできます。
 
-| 例 | type | value |
+|    | type |        |
 |----|------|--------|
 | { devicePixelRatio: 2 } | Number | window.devicePixelRatio の値を上書きします |
 | { screen: { width: 320, height: 480 } } | Object | window.screen.width と height の値を上書きします |
@@ -45,7 +45,7 @@ SpecObject には、通常の方法では得ることができないハードウ
 これらの情報を活用することで、より良い WebApplication を構築することが可能になります。
 
 
-| Item               | type    | default value | value                       | 設定 |
+| property           | type    | default value | value                       | setter |
 |--------------------|---------|-------------|-----------------------------|--------------------|
 | DEVICE.ID          | String  | ""         | 判別した device id を格納しています。<br /> DEVICE.MAYBE が true の場合は、代表的なデバイスの device id を格納しています | [Device.js][] |
 | DEVICE.MAYBE       | Boolean | false      | device id が判別しきれない場合に true になります。 <br />iOS デバイスで true になる可能性があります | [Device.js][] |
