@@ -5,39 +5,36 @@ Spec.js は、デバイスのスペック情報( [SpecObject](#SpecObject) )の�
 <a name="Spec">
 # Spec
 
-Spec(param:Object = null):SpecObject は、[SpecObject](#SpecObject) を生成し返します。
+Spec(override:Object = null):SpecObject は、[SpecObject](#SpecObject) を生成し返します。
 
-param には、以下の値を指定できます。
+override には、以下の値を指定できます。  
+これらはテスト用です。通常利用では指定する必要はありません。
 
-| プロパティ   | 型 | デフォルト値 | 内容     |
-|------------|----|-----------|------------|
-| param.ua   | String | navigator.userAgent | ユーザエージェント文字列を指定します |
-| param.emu  | Object | null | 環境をエミュレートするための情報を指定します |  
+| プロパティ            | 型     | デフォルト値 | 内容       |
+|-----------------------|--------|--------------|------------|
+| override.USER_AGENT   | String | navigator.userAgent | ユーザエージェント文字列を指定します |
+| override.DEVICE_INFO  | Object | null         | 環境エミュレート用の情報を指定します |  
 
-
-param に指定した値は、specObject.BROWSER.USER_AGENT と specObject.DEVICE.EMURATE にも設定されます。
-
-
-param.emu に現在指定可能なプロパティの一覧は以下の通りです。組み合わせて指定することも可能です。
+override.DEVICE_INFO に指定可能なプロパティは以下の通りです。組み合わせて指定もできます。
 
 | 例 | type | value |
 |----|------|--------|
 | { devicePixelRatio: 2 } | Number | window.devicePixelRatio の値を上書きします |
-| { screen: { width: 320, height: 480 } } | Object | window.screen の値を上書きします |
+| { screen: { width: 320, height: 480 } } | Object | window.screen.width と height の値を上書きします |
 
 ```js
-function Spec(param) { // @arg Object(= null): { ua, emu }
-                       //   param.ua - UserAgentString(= navigator.userAgent):
-                       //   param.emu - Object(= null): emulate spec values. { screen, devicePixelRatio, ... }
-                       // @ret SpecObject: { DEVICE, OS, CPU, GPU, INPUT,
-                       //                    MEMORY, DISPLAY, NETWORK, BROWSER }
-                       // @help: Spec
-                       // @desc: Create SpecObject.
-    param = param || {};
-    var userAgent         = param["ua"]  || (global["navigator"] || {})["userAgent"] || "";
-    var emulateDeviceInfo = param["emu"] || {};
+function Spec(override) { // @arg Object(= null): { USER_AGENT, DEVICE_INFO }
+                          //   override.USER_AGENT - UserAgentString(= navigator.userAgent):
+                          //   override.DEVICE_INFO - Object(= null): emulate spec values. { screen, devicePixelRatio, ... }
+                          // @ret SpecObject: { DEVICE, OS, CPU, GPU, INPUT,
+                          //                    MEMORY, DISPLAY, NETWORK, BROWSER }
+                          // @help: Spec
+                          // @desc: Create SpecObject.
+    override = override || {};
+    var userAgent  = override["USER_AGENT"]  || (global["navigator"] || {})["userAgent"] || "";
+    var deviceInfo = override["DEVICE_INFO"] || {};
 
-    return _createSpecObject(userAgent, emulateDeviceInfo);
+    return _createSpecObject(userAgent, deviceInfo);
 }
 ```
 
@@ -45,7 +42,7 @@ function Spec(param) { // @arg Object(= null): { ua, emu }
 # SpecObject
 
 SpecObject は [Spec](#Spec) が返すオブジェクトです。  
-SpecObject には、通常では得られないハードウェアの静的な情報や OS, ブラウザ, ブラウザの機能に関する多数の情報が含まれており、  
+SpecObject には、通常の方法では得ることができないハードウェアの静的な情報や OS, ブラウザ, ブラウザの機能に関する多数の情報が含まれており、  
 これらの情報を活用することで、より良い WebApplication を構築することが可能になります。
 
 
@@ -56,6 +53,7 @@ SpecObject には、通常では得られないハードウェアの静的な情
 | DEVICE.BRAND       | String  | ""         | 端末のブランドまたはメーカー名です。<br />Google, Apple, LG, Samsung, SONY, Fujitsu, NEC, Panasonic, Huawei, TOSHIBA, Kyocera, HTC, Motorola, Pantech, CASIO, DELL, ZTE, Acer, Nokia, MicroSoft, Nintendo のいずれかの値になります。| [Device.js][], [OS.js][]  |
 | DEVICE.SOC         | String  | ""         | 端末に搭載されている SoC(System on chip)の型番です。<br /> MSM8974 や  A5X といった値になります | [Device.js][] |
 | DEVICE.GPS         | Boolean | false      | 端末に GPS が搭載されている場合は true になります | [Device.js][] |
+| DEVICE.INFO        | Object  | {}         | Spec(override.DEVICE_INFO) の値です | Spec(override) |
 | OS.TYPE            | String  | ""         | OS種別です。<br /> Android, iOS, "Windows Phone", Windows, "Mac OS X", Game のいずれかになります | [Device.js][], [OS.js][] |
 | OS.VERSION.MAJOR   | Integer | 0          | UserAgent から求めた OS の Major バージョン番号です | [OS.js][] |
 | OS.VERSION.MINOR   | Integer | 0          | Minor バージョン番号です | [OS.js][] |
@@ -86,7 +84,7 @@ SpecObject には、通常では得られないハードウェアの静的な情
 | NETWORK.WIFI       | Boolean | false      | 端末に WiFi が搭載されている場合に true になります | [Device.js][] |
 | NETWORK.CONNECTION.MAX  | Boolean | false | ブラウザが同時にリクエストできるコネクションの最大値( Max Connection )です | [Browser.js][] |
 | NETWORK.CONNECTION.HOST | Boolean | false | Host毎に同時にリクエストできるコネクションの最大値( Connection per host) です | [Browser.js][] |
-| BROWSER.USER_AGENT | String  | ""         | 判別に利用した userAgent の値です | Device.js |
+| BROWSER.USER_AGENT | String  | ""         | override.USER_AGENT または navigator.userAgent の値です | Spec(override) |
 | BROWSER.NAME       | String  | ""         | ブラウザ名です。<br />Chrome, Chromium, Firfox, AndroidBrowser, IE, Safari, WebKit のいずれかです | [Browser.js][] |
 | BROWSER.ENGINE     | String  | ""         | ブラウザのレンダリングエンジンです。 <br/>Blink, Trident, Gecko, WebKit | [Browser.js][] |
 | BROWSER.MOBILE     | Boolean | false      | モバイルブラウザなら true になります。<br />Android or iOS or Windows Phone で true になります | [Browser.js][] |
