@@ -2,6 +2,36 @@
 
 Spec.js は、デバイスのスペック情報( [SpecObject](#SpecObject) )の雛形を生成するライブラリです。
 
+## SpecObject に情報を溜め込む
+
+Spec.js は、UserAgent.js, Device.js, OS.js, Browser.js と連携して動作します。
+
+1. Spec() で、基本となる SpecObject を生成します
+2. Spec() で生成した SpecObject を [UserAgent][] に渡すことで、userAgent から DEVICE.ID と OS.TYPE を決定します
+3. UserAgent を経由した SpecObject を Device() に渡すことで、デバイスの静的な情報が SpecObject に格納されます
+4. 必要に応じて、SpecObject を [OS][] や [Browser][] に渡す事で、SpecObject に情報が溜め込まれていきます
+
+```js
+var spec = Browser( OS( Device( UserAgent( Spec() ) ) ) );
+
+console.log( spec.DEVICE.ID ); // "iPhone 5s"
+```
+
+```js
+var spec = Browser( OS( Device( UserAgent( Spec() ) ) ) );
+
+if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
+    if (spec.BROWSER.ENGINE === "Blink" &&
+        spec.BROWSER.VERSION > 32 &&
+        spec.BROWSER.WEB_VIEW) {
+        ;
+    }
+}
+```
+
+Spec.js と関連するライブラリはこのように利用します。
+
+
 <a name="Spec">
 # Spec
 
@@ -47,13 +77,13 @@ SpecObject には、通常の方法では得ることができないハードウ
 
 | property           | type    | default value | value                       | setter |
 |--------------------|---------|-------------|-----------------------------|--------------------|
-| DEVICE.ID          | String  | ""         | 判別した device id を格納しています。<br /> DEVICE.MAYBE が true の場合は、代表的なデバイスの device id を格納しています | [Device.js][] |
+| DEVICE.ID          | String  | ""         | 判別した device id を格納しています。<br /> DEVICE.MAYBE が true の場合は、代表的なデバイスの device id を格納しています | [UserAgent.js][] |
 | DEVICE.MAYBE       | Boolean | false      | device id が判別しきれない場合に true になります。 <br />iOS デバイスで true になる可能性があります | [Device.js][] |
 | DEVICE.BRAND       | String  | ""         | 端末のブランドまたはメーカー名です。<br />Google, Apple, LG, Samsung, SONY, Fujitsu, NEC, Panasonic, Huawei, TOSHIBA, Kyocera, HTC, Motorola, Pantech, CASIO, DELL, ZTE, Acer, Nokia, MicroSoft, Nintendo のいずれかの値になります。| [Device.js][], [OS.js][]  |
 | DEVICE.SOC         | String  | ""         | 端末に搭載されている SoC(System on chip)の型番です。<br /> MSM8974 や  A5X といった値になります | [Device.js][] |
 | DEVICE.GPS         | Boolean | false      | 端末に GPS が搭載されている場合は true になります | [Device.js][] |
 | DEVICE.INFO        | Object  | {}         | Spec(override.DEVICE_INFO) の値です | Spec(override) |
-| OS.TYPE            | String  | ""         | OS種別です。<br /> Android, iOS, "Windows Phone", Windows, "Mac OS X", Game のいずれかになります | [Device.js][], [OS.js][] |
+| OS.TYPE            | String  | ""         | OS種別です。<br /> Android, iOS, "Windows Phone", Windows, "Mac OS X", Game のいずれかになります | [UserAgent.js][] |
 | OS.VERSION.MAJOR   | Integer | 0          | UserAgent から求めた OS の Major バージョン番号です | [OS.js][] |
 | OS.VERSION.MINOR   | Integer | 0          | Minor バージョン番号です | [OS.js][] |
 | OS.VERSION.PATCH   | Integer | 0          | Patch バージョン番号です | [OS.js][] |
@@ -148,33 +178,11 @@ if (spec.OS == "Android") { // === ではなく == で比較すると、暗黙�
 ```
 
 
-## SpecObject の使い方
-
-### Spec.js, Device.js, OS.js, Browser.js を使い、SpecObject に情報を溜め込む
-
-[Spec](#Spec) に userAgent を渡し、基本となる SpecObject を生成します。
-
-その SpecObject を [Device][] に渡し、[OS][] や [Browser][] といった関数に次々に渡すことで、SpecObject に情報が溜め込まれていきます。
-
-```js
-var spec = Browser( OS( Device( UserAgent( Spec() ) ) ) );
-
-console.log( spec.DEVICE.ID ); // "iPhone 5s"
-```
-
-```js
-var spec = Browser( OS( Device( UserAgent( Spec() ) ) ) );
-
-if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
-    if (spec.BROWSER.ENGINE === "Blink" &&
-        spec.BROWSER.VERSION > 32 &&
-        spec.BROWSER.WEB_VIEW) {
-        ;
-    }
-}
-```
-
 [UserAgent.js]:  https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 [Device.js]:  https://github.com/uupaa/Device.js/wiki/Device
 [OS.js]:      https://github.com/uupaa/OS.js/wiki/OS
 [Browser.js]: https://github.com/uupaa/Browser.js/wiki/Browser
+[UserAgent]:  https://github.com/uupaa/UserAgent.js/wiki/UserAgent
+[Device]:  https://github.com/uupaa/Device.js/wiki/Device
+[OS]:      https://github.com/uupaa/OS.js/wiki/OS
+[Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
