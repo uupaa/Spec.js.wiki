@@ -7,14 +7,16 @@ Spec.js は、デバイスのスペック情報( [SpecObject](#SpecObject) )の�
 
 Spec(param:Object = null):SpecObject は、[SpecObject](#SpecObject) を生成し返します。
 
-param にはオプションの値 `{ ua, emu }` を指定できます。
-
-param に指定した値は、specObject.BROWSER.USER_AGENT と specObject.DEVICE.EMURATE にも設定されます。
+param には、以下の値を指定できます。
 
 | プロパティ   | 型 | デフォルト値 | 内容     |
 |------------|----|-----------|------------|
 | param.ua   | String | navigator.userAgent | ユーザエージェント文字列を指定します |
 | param.emu  | Object | null | 環境をエミュレートするための情報を指定します |  
+
+
+param に指定した値は、specObject.BROWSER.USER_AGENT と specObject.DEVICE.EMURATE にも設定されます。
+
 
 param.emu に現在指定可能なプロパティの一覧は以下の通りです。組み合わせて指定することも可能です。
 
