@@ -1,6 +1,6 @@
 # Spec.js
 
-Spec.js は、デバイスのスペック情報( [SpecObject](#SpecObject) )の雛形を生成し返します。
+Spec.js は、デバイスのスペック情報( [SpecObject](#SpecObject) )の雛形を生成するライブラリです。
 
 <a name="Spec">
 # Spec
