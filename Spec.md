@@ -16,10 +16,10 @@ override には、テスト用のパラメタを指定できます。
 
 override.DEVICE_INFO に指定可能なプロパティは以下の通りです。組み合わせて指定もできます。
 
-|    | type |        |
-|----|------|--------|
-| { devicePixelRatio: 2 } | Number | window.devicePixelRatio の値を上書きします |
-| { screen: { width: 320, height: 480 } } | Object | window.screen.width と height の値を上書きします |
+|    |        |
+|----|--------|
+| { devicePixelRatio: 2 } | window.devicePixelRatio の値を上書きします |
+| { screen: { width: 320, height: 480 } } | window.screen.width と height の値を上書きします |
 
 ```js
 function Spec(override) { // @arg Object(= null): { USER_AGENT, DEVICE_INFO }
