@@ -5,34 +5,45 @@ Spec.js は、デバイスのスペック情報( [SpecObject](#SpecObject) )の�
 <a name="Spec">
 # Spec
 
-Spec(userAgent:UserAgentString = navigator.userAgent):SpecObject は、[SpecObject](#SpecObject) を生成し返します。
+Spec(param:Object = null):SpecObject は、[SpecObject](#SpecObject) を生成し返します。
 
-受け取った userAgent を BROWSER.USER_AGENT に設定します。
+param にはオプションの値 `{ ua, emu }` を指定できます。
+
+param に指定した値は、specObject.BROWSER.USER_AGENT と specObject.DEVICE.EMURATE にも設定されます。
+
+| プロパティ   | 型 | デフォルト値 | 内容     |
+|------------|----|-----------|------------|
+| param.ua   | String | navigator.userAgent | ユーザエージェント文字列を指定します |
+| param.emu  | Object | null | 環境をエミュレートするための情報を指定します |  
+
+param.emu に現在指定可能なプロパティの一覧は以下の通りです。組み合わせて指定することも可能です。
+
+| 例 | type | value |
+|----|------|--------|
+| { devicePixelRatio: 2 } | Number | window.devicePixelRatio の値を上書きします |
+| { screen: { width: 320, height: 480 } } | Object | window.screen の値を上書きします |
 
 ```js
-function Spec(userAgent) { // @arg UserAgentString(= navigator.userAgent):
-                           // @ret SpecObject: { DEVICE, OS, CPU, GPU, INPUT,
-                           //                    MEMORY, DISPLAY, NETWORK, BROWSER }
-                           // @help: Spec
-                           // @desc: Create SpecObject.
-//{@assert
-    if (userAgent !== undefined) {
-        _if(typeof userAgent !== "string", "invalid Spec(userAgent,)");
-    }
-//}@assert
+function Spec(param) { // @arg Object(= null): { ua, emu }
+                       //   param.ua - UserAgentString(= navigator.userAgent):
+                       //   param.emu - Object(= null): emulate spec values. { screen, devicePixelRatio, ... }
+                       // @ret SpecObject: { DEVICE, OS, CPU, GPU, INPUT,
+                       //                    MEMORY, DISPLAY, NETWORK, BROWSER }
+                       // @help: Spec
+                       // @desc: Create SpecObject.
+    param = param || {};
+    var userAgent         = param["ua"]  || (global["navigator"] || {})["userAgent"] || "";
+    var emulateDeviceInfo = param["emu"] || {};
 
-    userAgent = userAgent || (global["navigator"] || {})["userAgent"] || "";
-
-    return _createSpecObject(userAgent);
+    return _createSpecObject(userAgent, emulateDeviceInfo);
 }
 ```
-
 
 <a name="SpecObject">
 # SpecObject
 
 SpecObject は [Spec](#Spec) が返すオブジェクトです。  
-SpecObject には、通常では得られないハードウェアの静的な情報やOS, ブラウザ, ブラウザの機能に関する多数の情報が含まれており、  
+SpecObject には、通常では得られないハードウェアの静的な情報や OS, ブラウザ, ブラウザの機能に関する多数の情報が含まれており、  
 これらの情報を活用することで、より良い WebApplication を構築することが可能になります。
 
 
@@ -90,7 +101,7 @@ SpecObject には、通常では得られないハードウェアの静的な情
 `OS.VERSION.*.MAJROR`, `OS.VERSION.*.MINOR`, `OS.VERSION.*.PATCH` からそれぞれのバージョン番号を直接取得することができます。
 
 ```js
-var spec = Device( Spec() );
+var spec = Device( UserAgent( Spec() ) );
 
 if (spec.DEVICE.ID === "iPhone 5" && spec.OS.VERSION.MAJOR === 7) { // iPhone 5 iOS 7.* なら…
 }
@@ -115,7 +126,7 @@ valueOf 演算子は、`==`, `+`, `-`, `>=`, `<=`, `>`, `<` 演算子による�
 暗黙の valueOf() 呼び出しを活用すると、OS のバージョン値などの値を手軽に取得/比較できます。
 
 ```js
-var spec = Device( Spec() );
+var spec = Device( UserAgent( Spec() ) );
 
 if (spec.DEVICE.ID === "iPhone 5" && spec.OS.VERSION >= 7.1) { // iPhone 5 iOS 7.1 以上なら…
 }
@@ -128,7 +139,7 @@ if (spec.DEVICE.ID === "iPhone 5" && spec.OS.VERSION.valueOf() >= 7.1) { // iPho
 厳密比較演算子(`===`) では valueOf 演算子は呼ばれません、注意してください。これは JavaScript の仕様です。
 
 ```js
-var spec = Device( Spec() );
+var spec = Device( UserAgent( Spec() ) );
 
 if (spec.OS === "Android") { // このコードは常に false です。valueOf() は呼ばれません
 }
@@ -147,13 +158,13 @@ if (spec.OS == "Android") { // === ではなく == で比較すると、暗黙�
 その SpecObject を [Device][] に渡し、[OS][] や [Browser][] といった関数に次々に渡すことで、SpecObject に情報が溜め込まれていきます。
 
 ```js
-var spec = Browser( OS( Device( Spec() ) ) );
+var spec = Browser( OS( Device( UserAgent( Spec() ) ) ) );
 
 console.log( spec.DEVICE.ID ); // "iPhone 5s"
 ```
 
 ```js
-var spec = Browser( OS( Device( Spec() ) ) );
+var spec = Browser( OS( Device( UserAgent( Spec() ) ) ) );
 
 if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
     if (spec.BROWSER.ENGINE === "Blink" &&
@@ -164,9 +175,7 @@ if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
 }
 ```
 
+[UserAgent.js]:  https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 [Device.js]:  https://github.com/uupaa/Device.js/wiki/Device
 [OS.js]:      https://github.com/uupaa/OS.js/wiki/OS
 [Browser.js]: https://github.com/uupaa/Browser.js/wiki/Browser
-[Device]:     https://github.com/uupaa/Device.js/wiki/Device#device
-[OS]:         https://github.com/uupaa/OS.js/wiki/OS#os
-[Browser]:    https://github.com/uupaa/Browser.js/wiki/Browser#browser
