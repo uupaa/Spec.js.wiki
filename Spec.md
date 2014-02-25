@@ -12,7 +12,7 @@ override には、テスト用のパラメタを指定できます。
 | プロパティ            | 型     | デフォルト値 | 内容       |
 |-----------------------|--------|--------------|------------|
 | override.USER_AGENT   | String | navigator.userAgent | ユーザエージェント文字列を指定します |
-| override.DEVICE_INFO  | Object | null         | 環境エミュレート用の情報を指定します |  
+| override.DEVICE_INFO  | Object | {}                  | 環境エミュレート用の情報を指定します |  
 
 override.DEVICE_INFO に指定可能なプロパティは以下の通りです。組み合わせて指定もできます。
 
