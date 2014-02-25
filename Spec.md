@@ -4,7 +4,7 @@ Spec.js は、スペック情報( [SpecObject](#SpecObject) )の雛形を生成�
 
 ## SpecObject に情報を溜め込む
 
-Spec.js は、UserAgent.js, Device.js, OS.js, Browser.js と連携して動作します。
+Spec.js は、[UserAgent.js][], [Device.js][], [OS.js][], [Browser.js][] と連携して動作します。
 
 1. Spec() で、基本となる [SpecObject](#SpecObject) を生成します
 2. Spec() で生成した [SpecObject](#SpecObject) を [UserAgent][]() に渡すと、 specObject.BROWSER.USER_AGENT を元に、 DEVICE.ID と OS.TYPE が決まります
