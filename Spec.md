@@ -7,8 +7,7 @@ Spec.js は、デバイスのスペック情報( [SpecObject](#SpecObject) )の�
 
 Spec(override:Object = null):SpecObject は、[SpecObject](#SpecObject) を生成し返します。
 
-override には、以下の値を指定できます。  
-これらはテスト用です。通常利用では指定する必要はありません。
+override には、テスト用のパラメタを指定できます。  
 
 | プロパティ            | 型     | デフォルト値 | 内容       |
 |-----------------------|--------|--------------|------------|
