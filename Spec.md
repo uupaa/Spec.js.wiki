@@ -31,6 +31,13 @@ if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
 
 Spec.js と関連するライブラリはこのように利用します。
 
+## 関連リンク
+
+- https://github.com/uupaa/Spec.js/wiki/Spec
+- https://github.com/uupaa/UserAgent.js/wiki/UserAgent
+- https://github.com/uupaa/Device.js/wiki/Device
+- https://github.com/uupaa/Browser.js/wiki/Browser
+- https://github.com/uupaa/OS.js/wiki/OS
 
 <a name="Spec">
 # Spec
