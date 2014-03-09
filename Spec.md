@@ -36,8 +36,9 @@ Spec.js と関連するライブラリはこのように利用します。
 - https://github.com/uupaa/Spec.js/wiki/Spec
 - https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 - https://github.com/uupaa/Device.js/wiki/Device
-- https://github.com/uupaa/Browser.js/wiki/Browser
 - https://github.com/uupaa/OS.js/wiki/OS
+- https://github.com/uupaa/Browser.js/wiki/Browser
+
 
 <a name="Spec">
 # Spec
