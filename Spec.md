@@ -135,12 +135,12 @@ SpecObject には、通常の方法では得ることができないハードウ
 | <a name="BROWSER.VERSION.MINOR">              BROWSER.VERSION.MINOR    | Integer | 0      | 〃 Minor バージョン番号です | [Browser][] |
 | <a name="BROWSER.VERSION.PATCH">              BROWSER.VERSION.PATCH    | Integer | 0      | 〃 Patch バージョン番号です | [Browser][] |
 | <a name="BROWSER.FUNCTION">                   BROWSER.FUNCTION         |         |        | ブラウザで利用可能な機能の一覧です | [Browser][] |
-| <a name="BROWSER.FUNCTION.WEB_AUDIO.READY">   .WEB_AUDIO.READY         | Boolean | false  | WebAudio が利用可能で true になります | [Browser][] |
-| <a name="BROWSER.FUNCTION.WEB_AUDIO.FORMAT">  .WEB_AUDIO.FORMAT        | String  | ""     | WebAudio で利用可能なフォーマット("MP4", "MP3", "OGG")の一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser][] |
-| <a name="BROWSER.FUNCTION.AUDIO.READY">       .AUDIO.READY             | Boolean | false  | Audio が利用可能で true になります | [Browser][] |
-| <a name="BROWSER.FUNCTION.AUDIO.FORMAT">      .AUDIO.FORMAT            | String  | ""     | Audio で利用可能なフォーマット("MP4", "MP3", "OGG")の一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser][] |
-| <a name="BROWSER.FUNCTION.WEB_STORAGE.READY"> .WEB_STORAGE.READY       | Boolean | false  | WebStorage が利用可能で true になります | [Browser][] |
-| <a name="BROWSER.FUNCTION.WEB_SQL.READY">     .WEB_SQL.READY           | Boolean | false  | WebSQL が利用可能で true になります | [Browser][] |
+| <a name="BROWSER.FUNCTION.WEB_AUDIO.READY">   BROWSER.FUNCTION.WEB_AUDIO.READY         | Boolean | false  | WebAudio が利用可能で true になります | [Browser][] |
+| <a name="BROWSER.FUNCTION.WEB_AUDIO.FORMAT">  BROWSER.FUNCTION.WEB_AUDIO.FORMAT        | String  | ""     | WebAudio で利用可能なフォーマット("MP4", "MP3", "OGG")の一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser][] |
+| <a name="BROWSER.FUNCTION.AUDIO.READY">       BROWSER.FUNCTION.AUDIO.READY             | Boolean | false  | Audio が利用可能で true になります | [Browser][] |
+| <a name="BROWSER.FUNCTION.AUDIO.FORMAT">      BROWSER.FUNCTION.AUDIO.FORMAT            | String  | ""     | Audio で利用可能なフォーマット("MP4", "MP3", "OGG")の一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser][] |
+| <a name="BROWSER.FUNCTION.WEB_STORAGE.READY"> BROWSER.FUNCTION.WEB_STORAGE.READY       | Boolean | false  | WebStorage が利用可能で true になります | [Browser][] |
+| <a name="BROWSER.FUNCTION.WEB_SQL.READY">     BROWSER.FUNCTION.WEB_SQL.READY           | Boolean | false  | WebSQL が利用可能で true になります | [Browser][] |
 
 スペックが不明な場合や、情報が不足している箇所は、デフォルト値のままになります。
 
