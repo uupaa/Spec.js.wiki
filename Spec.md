@@ -4,21 +4,21 @@ Spec.js は、スペック情報( [SpecObject](#SpecObject) )の雛形を生成�
 
 ## SpecObject に情報を溜め込む
 
-Spec.js は、[UserAgent.js][], [Device.js][], [OS.js][], [Browser.js][] と連携して動作します。
+Spec.js は、[UserAgent.js][], [Device.js][], [Browser.js][] と連携して動作します。
 
-1. Spec() で、基本となる [SpecObject](#SpecObject) を生成します
-2. Spec() で生成した [SpecObject](#SpecObject) を [UserAgent][]() に渡すと、 specObject.BROWSER.USER_AGENT を元に、 DEVICE.ID と OS.TYPE が決まります
-3. さらに [Device][]() に [SpecObject](#SpecObject) を渡すことで、デバイスの静的な情報が [SpecObject](#SpecObject) に格納されます
-4. 必要に応じて、 [SpecObject](#SpecObject) を [OS][]() や [Browser][]() に渡す事で、 [SpecObject](#SpecObject) に情報を格納することができます
+1. Spec() で [SpecObject](#SpecObject) を生成します
+2. [UserAgent][]( [specObject][] ) で Device ID と OS を特定します
+3. [Device][]( [specObject][] ) で、デバイスの固有情報を取得します
+4. [Browser][]( [specObject][] ) で、ブラウザで利用できる機能の情報を取得します
 
 ```js
-var spec = Browser( OS( Device( UserAgent( Spec() ) ) ) );
+var spec = Browser( Device( UserAgent( Spec() ) ) );
 
 console.log( spec.DEVICE.ID ); // "iPhone 5s"
 ```
 
 ```js
-var spec = Browser( OS( Device( UserAgent( Spec() ) ) ) );
+var spec = Browser( Device( UserAgent( Spec() ) ) );
 
 if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
     if (spec.BROWSER.ENGINE === "Blink" &&
@@ -29,14 +29,11 @@ if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
 }
 ```
 
-Spec.js と関連するライブラリはこのように利用します。
-
 ## 関連リンク
 
 - https://github.com/uupaa/Spec.js/wiki/Spec
 - https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 - https://github.com/uupaa/Device.js/wiki/Device
-- https://github.com/uupaa/OS.js/wiki/OS
 - https://github.com/uupaa/Browser.js/wiki/Browser
 
 
@@ -204,9 +201,7 @@ if (spec.OS == "Android") { // === ではなく == で比較すると、暗黙�
 
 [UserAgent.js]:  https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 [Device.js]:  https://github.com/uupaa/Device.js/wiki/Device
-[OS.js]:      https://github.com/uupaa/OS.js/wiki/OS
 [Browser.js]: https://github.com/uupaa/Browser.js/wiki/Browser
 [UserAgent]:  https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 [Device]:  https://github.com/uupaa/Device.js/wiki/Device
-[OS]:      https://github.com/uupaa/OS.js/wiki/OS
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
