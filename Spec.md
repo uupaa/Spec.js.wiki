@@ -131,12 +131,18 @@ SpecObject には、通常の方法では得ることができないハードウ
 | NETWORK.CONNECTION.MAX  | Boolean | false | ブラウザが同時にリクエストできるコネクションの最大値( Max Connection )です | [Browser.js][] |
 | NETWORK.CONNECTION.HOST | Boolean | false | Host毎に同時にリクエストできるコネクションの最大値( Connection per host) です | [Browser.js][] |
 | BROWSER.USER_AGENT | String  | ""         | override.USER_AGENT または navigator.userAgent の値です | Spec(override) |
-| BROWSER.NAME       | String  | ""         | ブラウザ名です。<br />Chrome, Chromium, Firfox, AndroidBrowser, IE, Safari, WebKit のいずれかです | [Browser.js][] |
+| BROWSER.NAME       | String  | ""         | ブラウザ名です。<br />Chrome, Chromium(S Browser), Firfox, AndroidBrowser, IE, Safari, WebKit のいずれかです | [Browser.js][] |
 | BROWSER.ENGINE     | String  | ""         | ブラウザのレンダリングエンジンです。 <br/>Blink, Trident, Gecko, WebKit | [Browser.js][] |
 | BROWSER.MOBILE     | Boolean | false      | モバイルブラウザなら true になります。<br />Android or iOS or Windows Phone で true になります | [Browser.js][] |
 | BROWSER.WEB_VIEW   | Boolean | false      | WebView環境で動作している場合に true になります。<br />Android で true になる可能性があります。iOS では true になりません | [Browser.js][] |
-| BROWSER.FUNCTION.* | Any     | falsy      | 機能が利用できる場合に true になります | [Browser.js][] |
 | BROWSER.LANGUAGE   | String  | ""         | ブラウザの表示に利用される言語です。<br /> en, ja などになります| [Browser.js][] |
+| BROWSER.FUNCTION.* | Any     | falsy      | 機能が利用できる場合に true になります | [Browser.js][] |
+| BROWSER.FUNCTION.WEB_AUDIO.READY  | Boolean | false | WebAudio が利用可能で true [Browser.js][] |
+| BROWSER.FUNCTION.WEB_AUDIO.FORMAT | SpaceJointedString | "" | WebAudio で利用可能なフォーマットの一覧。<br />例: "MP4 MP3 OGG" [Browser.js][] |
+| BROWSER.FUNCTION.AUDIO.READY | Boolean | false | Audio が利用可能で true [Browser.js][] |
+| BROWSER.FUNCTION.AUDIO.FORMAT | SpaceJointedString | "" | Audio で利用可能なフォーマットの一覧。<br />例: "MP4 MP3 OGG" [Browser.js][]  |
+| BROWSER.FUNCTION.WEB_STORAGE.READY | Boolean | false | WebStorage が利用可能で true [Browser.js][] |
+| BROWSER.FUNCTION.WEB_SQL.READY | Boolean | false | WebSQL が利用可能で true [Browser.js][] |
 | BROWSER.VERSION.MAJOR | Integer | 0       | UserAgent から求めた ブラウザの Major バージョン番号です | [Browser.js][] |
 | BROWSER.VERSION.MINOR | Integer | 0       | Minor バージョン番号です | [Browser.js][] |
 | BROWSER.VERSION.PATCH | Integer | 0       | Patch バージョン番号です | [Browser.js][] |
