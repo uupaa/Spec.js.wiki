@@ -85,57 +85,57 @@ SpecObject には、通常の方法では得ることができないハードウ
 | property           | type    | default value | value                       | setter |
 |--------------------|---------|-------------|-----------------------------|--------------------|
 | DEVICE.ID          | String  | ""         | 判別した device id を格納しています。<br /> DEVICE.MAYBE が true の場合は、代表的なデバイスの device id を格納しています | [UserAgent.js][] <a name="DEVICE.ID"> |
-| DEVICE.MAYBE       | Boolean | false      | device id が判別しきれない場合に true になります。 <br />iOS デバイスで true になる可能性があります | [Device.js][] |
-| DEVICE.BRAND       | String  | ""         | 端末のブランドまたはメーカー名です。<br />Google, Apple, LG, Samsung, SONY, Fujitsu, NEC, Panasonic, Huawei, TOSHIBA, Kyocera, HTC, Motorola, Pantech, CASIO, DELL, ZTE, Acer, Nokia, MicroSoft, Nintendo のいずれかの値になります。| [Device.js][], [OS.js][]  |
-| DEVICE.SOC         | String  | ""         | 端末に搭載されている SoC(System on chip)の型番です。<br /> MSM8974 や  A5X といった値になります | [Device.js][] |
-| DEVICE.GPS         | Boolean | false      | 端末に GPS が搭載されている場合は true になります | [Device.js][] |
-| DEVICE.INFO        | Object  | {}         | Spec(override.DEVICE_INFO) の値です | Spec(override) |
-| OS.TYPE            | String  | ""         | OS種別です。<br /> Android, iOS, "Windows Phone", Windows, "Mac OS X", Game のいずれかになります | [UserAgent.js][] |
-| OS.VERSION.MAJOR   | Integer | 0          | UserAgent から求めた OS の Major バージョン番号です | [OS.js][] |
-| OS.VERSION.MINOR   | Integer | 0          | Minor バージョン番号です | [OS.js][] |
-| OS.VERSION.PATCH   | Integer | 0          | Patch バージョン番号です | [OS.js][] |
-| OS.VERSION.PRE.MAJOR | Integer | 0        | 端末発売時の OS の Major バージョン番号です | [Device.js][] |
-| OS.VERSION.PRE.MINOR | Integer | 0        | Minor バージョン番号です | [Device.js][] |
-| OS.VERSION.PRE.PATCH | Integer | 0        | Patch バージョン番号です | [Device.js][] |
-| OS.VERSION.HIGHEST.MAJOR | Integer | 0    | 最終アップデートの OS の Major バージョン番号です | [Device.js][] |
-| OS.VERSION.HIGHEST.MINOR | Integer | 0    | Minor バージョン番号です | [Device.js][] |
-| OS.VERSION.HIGHEST.PATCH | Integer | 0    | Patch バージョン番号です | [Device.js][] |
-| CPU.TYPE           | String  | ""        | CPU 種別です。 ARM, ARM64, ATOM のいずれかになります | [Device.js][] |
-| CPU.CLOCK          | Number  | 0.0       | CPU クロックの値です。単位は GHzです | [Device.js][] |
-| CPU.CORES          | Integer | 0         | CPU コア数です。2 がデュアル, 4 はクアッドコアになります | [Device.js][] |
-| CPU.SIMD           | Boolean | false     | SIMD(NEON) をサポートしている場合に true になります。 <br /> Tegra2 ではこの値は false になります | [Device.js][] |
-| GPU.TYPE           | String  | ""        | GPU 種別です。<br /> "Adreno", "Tegra", "Tegra2", "PowerVR", "Mali", "Immersion" のいずれかになります。 <br /> Tegra3 以降は "Tegra" になります | [Device.js][] |
-| GPU.ID             | String  | ""        | GPU ID です | [Device.js][] |
-| INPUT.TOUCH        | Boolean | false     | 端末がタッチパネルをサポートしている場合に true になります | [Device.js][] |
-| INPUT.TOUCHES      | Integer | 0         | 端末がサポートするタッチポイントの数です。<br />5なら五本の指を同時にトラッキングできます。<br />  [AndroidBrowser 4.0 未満であれば、この値は常に 1 になります](https://code.google.com/p/android/issues/detail?id=11909) | [Device.js][] [OS.js][] |
-| MEMORY.RAM         | Integer | 0         | 端末に搭載されている RAM サイズです。単位は MB です | [Device.js][] |
-| DISPLAY.PPI        | Integer | 0         | pixel per Inch の値です。この値が大きいほど高精細になります | [Device.js][] |
-| DISPLAY.DPR        | Integer | 0         | Device Pixel Ratio (`window.devicePixelRatio`) の値です。 <br />Nexus 7 では近似値になります | [Device.js][] |
-| DISPLAY.INCH       | Number  | 0.0        | ディスプレイのサイズです。<br />ディスプレイのサイズでUIやレイアウトを切り替える際の指標に使えます | [Device.js][] |
-| DISPLAY.LONG       | Integer | 0          | ディスプレイの長辺の値(long edge)です。単位は Pixel です。 <br />ディスプレイの縦または横の大きいほうの値になります | [Device.js][] |
-| DISPLAY.SHORT      | Integer | 0          | ディスプレイの短辺の値(short edge)です。単位は Pixel です。 <br />ディスプレイの縦または横の小さいほうの値になります | [Device.js][] |
-| NETWORK.3G         | Boolean | false      | 端末に 3G が搭載されている場合に true になります   | [Device.js][] |
-| NETWORK.LTE        | Boolean | false      | 端末に LTE が搭載されている場合に true になります  | [Device.js][] |
-| NETWORK.NFC        | Boolean | false      | 端末に NFC が搭載されている場合に true になります  | [Device.js][] |
-| NETWORK.WIFI       | Boolean | false      | 端末に WiFi が搭載されている場合に true になります | [Device.js][] |
-| NETWORK.CONNECTION.MAX  | Boolean | false | ブラウザが同時にリクエストできるコネクションの最大値( Max Connection )です | [Browser.js][] |
-| NETWORK.CONNECTION.HOST | Boolean | false | Host毎に同時にリクエストできるコネクションの最大値( Connection per host) です | [Browser.js][] |
-| BROWSER.USER_AGENT | String  | ""         | override.USER_AGENT または navigator.userAgent の値です | Spec(override) |
-| BROWSER.NAME       | String  | ""         | ブラウザ名です。<br />Chrome, Chromium(S Browser), Firfox, AndroidBrowser, IE, Safari, WebKit のいずれかです | [Browser.js][] |
-| BROWSER.ENGINE     | String  | ""         | ブラウザのレンダリングエンジンです。 <br/>Blink, Trident, Gecko, WebKit | [Browser.js][] |
-| BROWSER.MOBILE     | Boolean | false      | モバイルブラウザなら true になります。<br />Android or iOS or Windows Phone で true になります | [Browser.js][] |
-| BROWSER.WEB_VIEW   | Boolean | false      | WebView環境で動作している場合に true になります。<br />Android で true になる可能性があります。iOS では true になりません | [Browser.js][] |
-| BROWSER.LANGUAGE   | String  | ""         | ブラウザの表示に利用される言語です。<br /> en, ja などになります| [Browser.js][] |
-| BROWSER.VERSION.MAJOR | Integer | 0       | UserAgent から求めた ブラウザの Major バージョン番号です | [Browser.js][] |
-| BROWSER.VERSION.MINOR | Integer | 0       | Minor バージョン番号です | [Browser.js][] |
-| BROWSER.VERSION.PATCH | Integer | 0       | Patch バージョン番号です | [Browser.js][] |
+| DEVICE.MAYBE       | Boolean | false      | device id が判別しきれない場合に true になります。 <br />iOS デバイスで true になる可能性があります | [Device.js][] <a name="DEVICE.MAYBE"> |
+| DEVICE.BRAND       | String  | ""         | 端末のブランドまたはメーカー名です。<br />Google, Apple, LG, Samsung, SONY, Fujitsu, NEC, Panasonic, Huawei, TOSHIBA, Kyocera, HTC, Motorola, Pantech, CASIO, DELL, ZTE, Acer, Nokia, MicroSoft, Nintendo のいずれかの値になります。| [Device.js][], [OS.js][] <a name="DEVICE.BRAND"> |
+| DEVICE.SOC         | String  | ""         | 端末に搭載されている SoC(System on chip)の型番です。<br /> MSM8974 や  A5X といった値になります | [Device.js][] <a name="DEVICE.SOC"> |
+| DEVICE.GPS         | Boolean | false      | 端末に GPS が搭載されている場合は true になります | [Device.js][] <a name="DEVICE.GPS"> |
+| DEVICE.INFO        | Object  | {}         | Spec(override.DEVICE_INFO) の値です | [Spec.js][] <a name="DEVICE.INFO"> |
+| OS.TYPE            | String  | ""         | OS種別です。<br /> Android, iOS, "Windows Phone", Windows, "Mac OS X", Game のいずれかになります | [UserAgent.js][] <a name="OS.TYPE"> |
+| OS.VERSION.MAJOR   | Integer | 0          | UserAgent から求めた OS の Major バージョン番号です | [OS.js][] <a name="OS.VERSION.MAJOR"> |
+| OS.VERSION.MINOR   | Integer | 0          | Minor バージョン番号です | [OS.js][] <a name="OS.VERSION.MINOR"> |
+| OS.VERSION.PATCH   | Integer | 0          | Patch バージョン番号です | [OS.js][] <a name="OS.VERSION.PATCH"> |
+| OS.VERSION.PRE.MAJOR | Integer | 0        | 端末発売時の OS の Major バージョン番号です | [Device.js][] <a name="OS.VERSION.PRE.MAJOR"> |
+| OS.VERSION.PRE.MINOR | Integer | 0        | Minor バージョン番号です | [Device.js][] <a name="OS.VERSION.PRE.MINOR"> |
+| OS.VERSION.PRE.PATCH | Integer | 0        | Patch バージョン番号です | [Device.js][] <a name="OS.VERSION.PRE.PATCH"> |
+| OS.VERSION.HIGHEST.MAJOR | Integer | 0    | 最終アップデートの OS の Major バージョン番号です | [Device.js][] <a  name="OS.VERSION.HIGHEST.MAJOR"> |
+| OS.VERSION.HIGHEST.MINOR | Integer | 0    | Minor バージョン番号です | [Device.js][] <a name="OS.VERSION.HIGHEST.MINOR"> |
+| OS.VERSION.HIGHEST.PATCH | Integer | 0    | Patch バージョン番号です | [Device.js][] <a name="OS.VERSION.HIGHEST.PATCH"> |
+| CPU.TYPE           | String  | ""        | CPU 種別です。 ARM, ARM64, ATOM のいずれかになります | [Device.js][] <a name="CPU.TYPE"> |
+| CPU.CLOCK          | Number  | 0.0       | CPU クロックの値です。単位は GHzです | [Device.js][] <a name="CPU.CLOCK"> |
+| CPU.CORES          | Integer | 0         | CPU コア数です。2 がデュアル, 4 はクアッドコアになります | [Device.js][] <a name="CPU.CORES"> |
+| CPU.SIMD           | Boolean | false     | SIMD(NEON) をサポートしている場合に true になります。 <br /> Tegra2 ではこの値は false になります | [Device.js][] <a name="CPU.SIMD"> |
+| GPU.TYPE           | String  | ""        | GPU 種別です。<br /> "Adreno", "Tegra", "Tegra2", "PowerVR", "Mali", "Immersion" のいずれかになります。 <br /> Tegra3 以降は "Tegra" になります | [Device.js][] <a name="GPU.TYPE"> |
+| GPU.ID             | String  | ""        | GPU ID です | [Device.js][] <a name="GPU.ID"> |
+| INPUT.TOUCH        | Boolean | false     | 端末がタッチパネルをサポートしている場合に true になります | [Device.js][] <a name="INPUT.TOUCH"> |
+| INPUT.TOUCHES      | Integer | 0         | 端末がサポートするタッチポイントの数です。<br />5なら五本の指を同時にトラッキングできます。<br />  [AndroidBrowser 4.0 未満であれば、この値は常に 1 になります](https://code.google.com/p/android/issues/detail?id=11909) | [Device.js][] [OS.js][] <a name="INPUT.TOUCHES"> |
+| MEMORY.RAM         | Integer | 0         | 端末に搭載されている RAM サイズです。単位は MB です | [Device.js][] <a name="MEMORY.RAM"> |
+| DISPLAY.PPI        | Integer | 0         | pixel per Inch の値です。この値が大きいほど高精細になります | [Device.js][] <a name="DISPLAY.PPI"> |
+| DISPLAY.DPR        | Integer | 0         | Device Pixel Ratio (`window.devicePixelRatio`) の値です。 <br />Nexus 7 では近似値になります | [Device.js][] <a name="DISPLAY.DPR"> |
+| DISPLAY.INCH       | Number  | 0.0        | ディスプレイのサイズです。<br />ディスプレイのサイズでUIやレイアウトを切り替える際の指標に使えます | [Device.js][] <a name="DISPLAY.INCH"> |
+| DISPLAY.LONG       | Integer | 0          | ディスプレイの長辺の値(long edge)です。単位は Pixel です。 <br />ディスプレイの縦または横の大きいほうの値になります | [Device.js][] <a name="DISPLAY.LONG"> |
+| DISPLAY.SHORT      | Integer | 0          | ディスプレイの短辺の値(short edge)です。単位は Pixel です。 <br />ディスプレイの縦または横の小さいほうの値になります | [Device.js][] <a name="DISPLAY.SHORT"> |
+| NETWORK.3G         | Boolean | false      | 端末に 3G が搭載されている場合に true になります   | [Device.js][] <a name="NETWORK.3G"> |
+| NETWORK.LTE        | Boolean | false      | 端末に LTE が搭載されている場合に true になります  | [Device.js][] <a name="NETWORK.LTE"> |
+| NETWORK.NFC        | Boolean | false      | 端末に NFC が搭載されている場合に true になります  | [Device.js][] <a name="NETWORK.NFC"> |
+| NETWORK.WIFI       | Boolean | false      | 端末に WiFi が搭載されている場合に true になります | [Device.js][] <a name="NETWORK.WIFI"> |
+| NETWORK.CONNECTION.MAX  | Boolean | false | ブラウザが同時にリクエストできるコネクションの最大値( Max Connection )です | [Browser.js][] <a name="NETWORK.CONNECTION.MAX"> |
+| NETWORK.CONNECTION.HOST | Boolean | false | Host毎に同時にリクエストできるコネクションの最大値( Connection per host) です | [Browser.js][] <a name="NETWORK.CONNECTION.HOST"> |
+| BROWSER.USER_AGENT | String  | ""         | override.USER_AGENT または navigator.userAgent の値です | [Spec.js][] <a name="BROWSER.USER_AGENT"> |
+| BROWSER.NAME       | String  | ""         | ブラウザ名です。<br />Chrome, Chromium(S Browser), Firfox, AndroidBrowser, IE, Safari, WebKit のいずれかです | [Browser.js][] <a name="BROWSER.NAME"> |
+| BROWSER.ENGINE     | String  | ""         | ブラウザのレンダリングエンジンです。 <br/>Blink, Trident, Gecko, WebKit | [Browser.js][] <a name="BROWSER.ENGINE"> |
+| BROWSER.MOBILE     | Boolean | false      | モバイルブラウザなら true になります。<br />Android or iOS or Windows Phone で true になります | [Browser.js][] <a name="BROWSER.MOBILE"> |
+| BROWSER.WEB_VIEW   | Boolean | false      | WebView環境で動作している場合に true になります。<br />Android で true になる可能性があります。iOS では true になりません | [Browser.js][] <a name="BROWSER.WEB_VIEW"> |
+| BROWSER.LANGUAGE   | String  | ""         | ブラウザの表示に利用される言語です。<br /> en, ja などになります| [Browser.js][] <a name="BROWSER.LANGUAGE"> |
+| BROWSER.VERSION.MAJOR | Integer | 0       | UserAgent から求めた ブラウザの Major バージョン番号です | [Browser.js][] <a name="BROWSER.VERSION.MAJOR"> |
+| BROWSER.VERSION.MINOR | Integer | 0       | Minor バージョン番号です | [Browser.js][] <a name="BROWSER.VERSION.MINOR"> |
+| BROWSER.VERSION.PATCH | Integer | 0       | Patch バージョン番号です | [Browser.js][] <a name="BROWSER.VERSION.PATCH"> |
 | BROWSER.FUNCTION.* |  | | ブラウザで利用可能な機能を調べた結果が格納されます | [Browser.js][] |
-| BROWSER.FUNCTION.WEB_AUDIO.READY  | Boolean | false | WebAudio が利用可能で true | [Browser.js][] |
-| BROWSER.FUNCTION.WEB_AUDIO.FORMAT | String | "" | WebAudio で利用可能なフォーマットの一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser.js][] |
-| BROWSER.FUNCTION.AUDIO.READY | Boolean | false | Audio が利用可能で true になります | [Browser.js][] |
-| BROWSER.FUNCTION.AUDIO.FORMAT | String | "" | Audio で利用可能なフォーマットの一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser.js][] |
-| BROWSER.FUNCTION.WEB_STORAGE.READY | Boolean | false | WebStorage が利用可能で true になります | [Browser.js][] |
-| BROWSER.FUNCTION.WEB_SQL.READY | Boolean | false | WebSQL が利用可能で true になります | [Browser.js][] |
+| BROWSER.FUNCTION.WEB_AUDIO.READY  | Boolean | false | WebAudio が利用可能で true | [Browser.js][] <a name="BROWSER.FUNCTION.WEB_AUDIO.READY"> |
+| BROWSER.FUNCTION.WEB_AUDIO.FORMAT | String | "" | WebAudio で利用可能なフォーマットの一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser.js][] <a name="BROWSER.FUNCTION.WEB_AUDIO.FORMAT"> |
+| BROWSER.FUNCTION.AUDIO.READY | Boolean | false | Audio が利用可能で true になります | [Browser.js][] <a name="BROWSER.FUNCTION.AUDIO.READY"> |
+| BROWSER.FUNCTION.AUDIO.FORMAT | String | "" | Audio で利用可能なフォーマットの一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser.js][] <a name="BROWSER.FUNCTION.AUDIO.FORMAT"> |
+| BROWSER.FUNCTION.WEB_STORAGE.READY | Boolean | false | WebStorage が利用可能で true になります | [Browser.js][] <a name="BROWSER.FUNCTION.WEB_STORAGE.READY"> |
+| BROWSER.FUNCTION.WEB_SQL.READY | Boolean | false | WebSQL が利用可能で true になります | [Browser.js][] <a name="BROWSER.FUNCTION.WEB_SQL.READY"> |
 
 スペックが不明な場合や、情報が不足している箇所は、デフォルト値のままになります。
 
