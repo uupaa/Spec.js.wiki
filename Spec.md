@@ -94,7 +94,8 @@ SpecObject には、通常の方法では得ることができないハードウ
 | <a name="DEVICE.GPS">                         DEVICE.GPS               | Boolean | false  | GPS搭載端末で true になります。GPSが省略されているデバイスが混在している場合は false になります | [Device][] |
 | <a name="DEVICE.INFO">                        DEVICE.INFO              | Object  | {}     | override.DEVICE_INFO の値です | [Spec][] |
 | <a name="OS.TYPE">                            OS.TYPE                  | String  | ""     | OS種別です。<br /> "Android", "iOS", "Windows Phone", "Windows", "Mac OS X", "Game" のいずれかになります | [UserAgent][] |
-| <a name="OS.VERSION.MAJOR">                   OS.VERSION.MAJOR         | Integer | 0      | UserAgent から求めた OS の Major バージョン番号です | [UserAgent][] |
+| <a name="OS.VERSION">                         OS.VERSION.*             |         |        | UserAgent から求めた OS のバージョン番号です | [UserAgent][] |
+| <a name="OS.VERSION.MAJOR">                   OS.VERSION.MAJOR         | Integer | 0      | 〃 Major バージョン号です | [UserAgent][] |
 | <a name="OS.VERSION.MINOR">                   OS.VERSION.MINOR         | Integer | 0      | 〃 Minor バージョン番号です | [UserAgent][] |
 | <a name="OS.VERSION.PATCH">                   OS.VERSION.PATCH         | Integer | 0      | 〃Patch バージョン番号です | [UserAgent][] |
 | <a name="OS.VERSION.PRE.MAJOR">               OS.VERSION.PRE.MAJOR     | Integer | 0      | 端末発売時の OS の Major バージョン番号です | [Device][] |
@@ -129,10 +130,11 @@ SpecObject には、通常の方法では得ることができないハードウ
 | <a name="BROWSER.MOBILE">                     BROWSER.MOBILE           | Boolean | false  | モバイルブラウザで true になります。<br />Android or iOS or Windows Phone で true になります | [Browser][] |
 | <a name="BROWSER.WEB_VIEW">                   BROWSER.WEB_VIEW         | Boolean | false  | WebView環境で動作している場合に true になります。<br />Android で true になる可能性があります。iOS では true になりません | [Browser][] |
 | <a name="BROWSER.LANGUAGE">                   BROWSER.LANGUAGE         | String  | ""     | ブラウザの表示言語です。<br /> en, ja などになります| [Browser][] |
-| <a name="BROWSER.VERSION.MAJOR">              BROWSER.VERSION.MAJOR    | Integer | 0      | UserAgent から求めた ブラウザの Major バージョン番号です | [Browser][] |
+| <a name="BROWSER.VERSION">                    BROWSER.VERSION          |         |        | UserAgent から求めた ブラウザのバージョン番号です | [Browser][] |
+| <a name="BROWSER.VERSION.MAJOR">              BROWSER.VERSION.MAJOR    | Integer | 0      | 〃 Major バージョン番号です | [Browser][] |
 | <a name="BROWSER.VERSION.MINOR">              BROWSER.VERSION.MINOR    | Integer | 0      | 〃 Minor バージョン番号です | [Browser][] |
 | <a name="BROWSER.VERSION.PATCH">              BROWSER.VERSION.PATCH    | Integer | 0      | 〃 Patch バージョン番号です | [Browser][] |
-|                                               BROWSER.FUNCTION.*       |         |        | ブラウザで利用可能な機能を調べた結果が格納されます | [Browser][] |
+| <a name="BROWSER.FUNCTION">                   BROWSER.FUNCTION         |         |        | ブラウザで利用可能な機能の一覧です | [Browser][] |
 | <a name="BROWSER.FUNCTION.WEB_AUDIO.READY">   .WEB_AUDIO.READY         | Boolean | false  | WebAudio が利用可能で true になります | [Browser][] |
 | <a name="BROWSER.FUNCTION.WEB_AUDIO.FORMAT">  .WEB_AUDIO.FORMAT        | String  | ""     | WebAudio で利用可能なフォーマット("MP4", "MP3", "OGG")の一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser][] |
 | <a name="BROWSER.FUNCTION.AUDIO.READY">       .AUDIO.READY             | Boolean | false  | Audio が利用可能で true になります | [Browser][] |
