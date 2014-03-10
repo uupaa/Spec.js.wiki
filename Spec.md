@@ -157,7 +157,9 @@ SpecObject には、通常の方法では得ることができないハードウ
 | BROWSER.FUNCTION.WEB_STORAGE.READY | Boolean | false | WebStorage が利用可能で true | [Browser.js][] |
 | BROWSER.FUNCTION.WEB_SQL.READY | Boolean | false | WebSQL が利用可能で true | [Browser.js][] |
 
- 
+
+## VERSIONS
+
 `OS.VERSION.*.MAJROR`, `OS.VERSION.*.MINOR`, `OS.VERSION.*.PATCH` からそれぞれのバージョン番号を直接取得することができます。
 
 ```js
