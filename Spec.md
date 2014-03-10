@@ -1,6 +1,6 @@
 # Spec.js
 
-Spec.js は、デフォルト値が設定された [SpecObject][] を生成します。  
+Spec.js は、初期化された状態の [SpecObject][] を生成します。  
 [SpecObject][] は、端末やブラウザのスペックを格納する構造体(オブジェクト)です。
 
 Spec.js は、[UserAgent.js][], [Device.js][], [Browser.js][] と連携して動作します。
