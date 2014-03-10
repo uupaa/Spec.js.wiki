@@ -136,7 +136,7 @@ SpecObject には、通常の方法では得ることができないハードウ
 | BROWSER.MOBILE     | Boolean | false      | モバイルブラウザなら true になります。<br />Android or iOS or Windows Phone で true になります | [Browser.js][] |
 | BROWSER.WEB_VIEW   | Boolean | false      | WebView環境で動作している場合に true になります。<br />Android で true になる可能性があります。iOS では true になりません | [Browser.js][] |
 | BROWSER.LANGUAGE   | String  | ""         | ブラウザの表示に利用される言語です。<br /> en, ja などになります| [Browser.js][] |
-| BROWSER.FUNCTION.* | Any     | falsy      | 機能が利用できる場合に true になります | [Browser.js][] |
+| BROWSER.FUNCTION   |         |            | ブラウザで利用可能な機能を調べた結果が格納されます | [Browser.js][] |
 | BROWSER.FUNCTION.WEB_AUDIO.READY  | Boolean | false | WebAudio が利用可能で true [Browser.js][] |
 | BROWSER.FUNCTION.WEB_AUDIO.FORMAT | String | "" | WebAudio で利用可能なフォーマットの一覧です。<br />スペース区切りの文字列です。<br />例: "MP4 MP3 OGG" [Browser.js][] |
 | BROWSER.FUNCTION.AUDIO.READY | Boolean | false | Audio が利用可能で true [Browser.js][] |
