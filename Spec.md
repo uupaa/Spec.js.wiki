@@ -84,7 +84,7 @@ function Spec(override) { // @arg Object(= null): { USER_AGENT, DEVICE_INFO }
 <a name="SpecObject">
 # SpecObject
 
-SpecObject は [Spec](#Spec) が返すオブジェクトです。  
+SpecObject は [Spec](#Spec)() が返すオブジェクトです。  
 SpecObject には、通常の方法では得ることができないハードウェアの静的な情報や OS, ブラウザ, ブラウザの機能に関する多数の情報が含まれており、  
 これらの情報を活用することで、より良い WebApplication を構築することが可能になります。
 
