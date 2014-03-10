@@ -35,6 +35,23 @@ if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
 
 Spec(override:Object = null):SpecObject は、[SpecObject][] を生成し返します。
 
+
+```js
+function Spec(override) { // @arg Object(= null): { USER_AGENT, DEVICE_INFO }
+                          //   override.USER_AGENT - String(= navigator.userAgent): override user agent.
+                          //   override.DEVICE_INFO - Object(= null): override device info. { screen, devicePixelRatio, ... }
+                          // @ret SpecObject: { DEVICE, OS, CPU, GPU, INPUT,
+                          //                    MEMORY, DISPLAY, NETWORK, BROWSER }
+                          // @help: Spec
+                          // @desc: Create SpecObject.
+    override = override || {};
+    var userAgent  = override["USER_AGENT"]  || (global["navigator"] || {})["userAgent"] || "";
+    var deviceInfo = override["DEVICE_INFO"] || {};
+
+    return _createSpecObject(userAgent, deviceInfo);
+}
+```
+
 override には、テスト用のパラメタを指定できます。  
 
 | property              | type   | default value |           |
@@ -58,21 +75,6 @@ DEVICE_INFO = {
 }
 ```
 
-```js
-function Spec(override) { // @arg Object(= null): { USER_AGENT, DEVICE_INFO }
-                          //   override.USER_AGENT - String(= navigator.userAgent): override user agent.
-                          //   override.DEVICE_INFO - Object(= null): override device info. { screen, devicePixelRatio, ... }
-                          // @ret SpecObject: { DEVICE, OS, CPU, GPU, INPUT,
-                          //                    MEMORY, DISPLAY, NETWORK, BROWSER }
-                          // @help: Spec
-                          // @desc: Create SpecObject.
-    override = override || {};
-    var userAgent  = override["USER_AGENT"]  || (global["navigator"] || {})["userAgent"] || "";
-    var deviceInfo = override["DEVICE_INFO"] || {};
-
-    return _createSpecObject(userAgent, deviceInfo);
-}
-```
 
 <a name="SpecObject">
 # SpecObject
