@@ -198,7 +198,7 @@ if (spec.OS == "Android") { // === ではなく == で比較すると、暗黙�
 }
 ```
 
-
+[specObject]: https://github.com/uupaa/Spec.js/wiki/Spec#wiki-specobject
 [UserAgent.js]:  https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 [Device.js]:  https://github.com/uupaa/Device.js/wiki/Device
 [Browser.js]: https://github.com/uupaa/Browser.js/wiki/Browser
