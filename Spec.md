@@ -138,9 +138,9 @@ SpecObject には、通常の方法では得ることができないハードウ
 | BROWSER.LANGUAGE   | String  | ""         | ブラウザの表示に利用される言語です。<br /> en, ja などになります| [Browser.js][] |
 | BROWSER.FUNCTION.* | Any     | falsy      | 機能が利用できる場合に true になります | [Browser.js][] |
 | BROWSER.FUNCTION.WEB_AUDIO.READY  | Boolean | false | WebAudio が利用可能で true [Browser.js][] |
-| BROWSER.FUNCTION.WEB_AUDIO.FORMAT | SpaceJointedString | "" | WebAudio で利用可能なフォーマットの一覧。<br />例: "MP4 MP3 OGG" [Browser.js][] |
+| BROWSER.FUNCTION.WEB_AUDIO.FORMAT | String | "" | WebAudio で利用可能なフォーマットの一覧です。<br />スペース区切りの文字列です。<br />例: "MP4 MP3 OGG" [Browser.js][] |
 | BROWSER.FUNCTION.AUDIO.READY | Boolean | false | Audio が利用可能で true [Browser.js][] |
-| BROWSER.FUNCTION.AUDIO.FORMAT | SpaceJointedString | "" | Audio で利用可能なフォーマットの一覧。<br />例: "MP4 MP3 OGG" [Browser.js][]  |
+| BROWSER.FUNCTION.AUDIO.FORMAT | String | "" | Audio で利用可能なフォーマットの一覧です。<br />スペース区切りの文字列です。<br />例: "MP4 MP3 OGG" [Browser.js][] |
 | BROWSER.FUNCTION.WEB_STORAGE.READY | Boolean | false | WebStorage が利用可能で true [Browser.js][] |
 | BROWSER.FUNCTION.WEB_SQL.READY | Boolean | false | WebSQL が利用可能で true [Browser.js][] |
 | BROWSER.VERSION.MAJOR | Integer | 0       | UserAgent から求めた ブラウザの Major バージョン番号です | [Browser.js][] |
