@@ -29,13 +29,6 @@ if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
 }
 ```
 
-## 関連リンク
-
-- https://github.com/uupaa/Spec.js/wiki/Spec
-- https://github.com/uupaa/UserAgent.js/wiki/UserAgent
-- https://github.com/uupaa/Device.js/wiki/Device
-- https://github.com/uupaa/Browser.js/wiki/Browser
-
 
 <a name="Spec">
 # Spec
@@ -197,6 +190,15 @@ if (spec.OS === "Android") { // このコードは常に false です。valueOf(
 if (spec.OS == "Android") { // === ではなく == で比較すると、暗黙の valueOf() が呼ばれます
 }
 ```
+
+
+## 関連リンク
+
+- https://github.com/uupaa/Spec.js/wiki/Spec
+- https://github.com/uupaa/UserAgent.js/wiki/UserAgent
+- https://github.com/uupaa/Device.js/wiki/Device
+- https://github.com/uupaa/Browser.js/wiki/Browser
+
 
 [specObject]: https://github.com/uupaa/Spec.js/wiki/Spec#wiki-specobject
 [UserAgent.js]:  https://github.com/uupaa/UserAgent.js/wiki/UserAgent
