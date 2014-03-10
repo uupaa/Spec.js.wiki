@@ -9,7 +9,7 @@ Spec.js は、[UserAgent.js][], [Device.js][], [Browser.js][] と連携して動
 
 1. [Spec](#Spec)() で 空の [SpecObject][] を生成し、[BROWSER.USER_AGENT](#BROWSER.USER_AGENT) を [SpecObject][] に設定します
 2. [UserAgent][]( [SpecObject][] ) で [BROWSER.USER_AGENT](#BROWSER.USER_AGENT) から [DEVICE.ID](#DEVICE.ID) と [OS.TYPE](#OS.TYPE), [OS.VERSION](#OS.VERSION) を特定し、[SpecObject][] に設定します
-3. [Device][]( [SpecObject][] ) で、デバイスカタログを [DEVICE.ID](#DEVICE.ID) で検索し、[SpecObject][] の DEVICE, [OS](#OS.TYPE), [CPU](#CPU.TYPE), [GPU](#GPU.TYPE), [INPUT](#INPUT.TOUCH), [MEMORY](#MEMORY.RAM), [DISPLAY](#DISPLAY.PPI), [NETWORK](#NETWORK.3G) を設定します
+3. [Device][]( [SpecObject][] ) で、デバイスカタログを [DEVICE.ID](#DEVICE.ID) で検索し、[SpecObject][] の [DEVICE](#DEVICE.BRAND), [OS](#OS.TYPE), [CPU](#CPU.TYPE), [GPU](#GPU.TYPE), [INPUT](#INPUT.TOUCH), [MEMORY](#MEMORY.RAM), [DISPLAY](#DISPLAY.PPI), [NETWORK](#NETWORK.3G) を設定します
 4. [Browser][]( [SpecObject][] ) で、ブラウザで利用可能な各種機能を検出し、[SpecObject][] の [BROWSER.FUNCTION](#BROWSER.FUNCTION) を設定します
 
 ```js
@@ -34,7 +34,7 @@ if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
 <a name="Spec">
 # Spec
 
-Spec(override:Object = null):SpecObject は、[SpecObject][] を生成し返します。
+Spec(override:Object = null):[SpecObject][] は、[SpecObject][] を生成し返します。
 
 
 ```js
@@ -53,14 +53,12 @@ function Spec(override) { // @arg Object(= null): { USER_AGENT, DEVICE_INFO }
 }
 ```
 
-override には、テスト用のパラメタを指定できます。  
+override には、ブラウザ以外の環境でテストするためのパラメタを指定できます。
 
 | property              | type   | default value |           |
 |-----------------------|--------|--------------|------------|
 | override.USER_AGENT   | String | navigator.userAgent | ユーザエージェント文字列を指定します |
-| override.DEVICE_INFO  | Object | {}                  | 環境エミュレート用の情報を指定します |  
-
-現在のところ override.DEVICE_INFO に指定可能なプロパティは以下の通りです。
+| override.DEVICE_INFO  | Object | {}                  | 環境エミュレート用の情報を指定します |
 
 ```js
 DEVICE_INFO = {
@@ -85,8 +83,8 @@ SpecObject には、通常の方法では得ることができないハードウ
 これらの情報を活用することで、より良い WebApplication を構築することが可能になります。
 
 
-| property                 | type    | default value | value                       | setter |
-|--------------------------|---------|--------|-----------------------------|--------------------|
+| property                                      | type    | default value | value                       | setter             |
+|-----------------------------------------------|---------|---------------|-----------------------------|--------------------|
 | <a name="DEVICE.ID">                          DEVICE.ID                | String  | ""     | DEVICE.ID です。<br /> DEVICE.MAYBE が true の場合は、代表的なデバイスの DEVICE.ID を格納しています | [UserAgent][] |
 | <a name="DEVICE.MAYBE">                       DEVICE.MAYBE             | Boolean | false  | DEVICE.ID が判別しきれない場合に true になります。 <br />iOS デバイスで true になる可能性があります | [Device][] |
 | <a name="DEVICE.BRAND">                       DEVICE.BRAND             | String  | ""     | 端末のブランド名またはメーカー名です。<br />Google, Apple, SONY, Nokia, MicroSoft, Nintendo ... になります。| [Device][] |
@@ -147,10 +145,10 @@ SpecObject には、通常の方法では得ることができないハードウ
 
 ## DEVICE.MAYBE
 
-iPhone や iPad などの iOS デバイスは、正しく DEVICE.ID を判別できず、ある程度の絞込しかできません。  
-DEVICE.ID を一意に特定できない場合に、 DEVICE.MAYBE の値は true になります。
+iPhone や iPad などの iOS デバイスは、UserAgent から正しく DEVICE.ID を判別できず、ある程度の絞込しかできません。  
+[DEVICE.ID](#DEVICE.ID) を一意に特定できない場合に、 [DEVICE.MAYBE](#DEVICE.MAYBE) の値は true になります。
 
-以下の表は、DEVICE.MAYBE が true になる場合に DEVICE.ID の候補となるデバイスの一覧です。
+以下の表は、[DEVICE.MAYBE](#DEVICE.MAYBE) が true になる場合に [DEVICE.ID](#DEVICE.ID) の候補となるデバイスの一覧です。
 
 | DEVICE.MAYBE | DEVICE.ID | 候補となるデバイス |
 |-----------|--------------|----------------------------------------------|
@@ -162,7 +160,7 @@ DEVICE.ID を一意に特定できない場合に、 DEVICE.MAYBE の値は true
 
 ## VERSIONS
 
-`OS.VERSION.*.MAJROR`, `OS.VERSION.*.MINOR`, `OS.VERSION.*.PATCH` からそれぞれのバージョン番号を直接取得することができます。
+[OS.VERSION.*.MAJROR](#OS.VERSION), [OS.VERSION.*.MINOR](#OS.VERSION), [OS.VERSION.*.PATCH](#OS.VERSION) からそれぞれのバージョン番号を直接取得することができます。
 
 ```js
 var spec = Device( UserAgent( Spec() ) );
@@ -176,16 +174,16 @@ if (spec.DEVICE.ID === "iPhone 5" && spec.OS.VERSION.MAJOR === 7) { // iPhone 5 
 [SpecObject][] の一部の項目には、利便性を高めるために、valueOf 演算子のサポートを付与しています。  
 valueOf 演算子は、`==`, `+`, `-`, `>=`, `<=`, `>`, `<` 演算子による比較や式で自動的に呼び出されます。
 
-| 簡略記法が可能な項目 | type    | default value | value                            |
-|--------------------|---------|-------------|-----------------------------|
-| DEVICE     | String | ""  | spec.DEVICE.valueOf() は spec.DEVICE.ID の値を返します |
-| OS         | String | ""  | spec.OS.valueOf() は spec.OS.TYPE の値を返します |
-| OS.VERSION | Number | 0.0  | spec.OS.VERSION.valueOf() は UserAgent から求めた OS の MAJOR.MINORの値です。 |
-| OS.VERSION.PRE | Number | 0.0 | spec.OS.VERSION.PRE.valueOf() は 端末発売時の OS の MAJOR.MINORの値です。<br /> MAJOR が 4, MINOR が 3 なら、この値は 4.3 になります |
-| OS.VERSION.HIGHEST | Number | 0.0 | spec.OS.VERSION.HIGHEST.valueOf() は 最終アップデートの OS の MAJOR.MINORの値です。<br /> メーカーがその端末を見放していない場合は 0 になります |
-| CPU          | String | ""         | spec.CPU.valueOf() は CPU.TYPE の値を返します |
-| GPU          | String | ""         | spec.GPU.valueOf() は GPU.TYPE の値を返します |
-| BROWSER      | String | ""         | spec.BROWSER.valueOf() は BROWSER.NAME の値を返します |
+| 簡略記法が可能な項目 | type | default value | value                       |
+|--------------------|--------|---------------|-----------------------------|
+| DEVICE             | String | ""            | DEVICE.valueOf() は [DEVICE.ID](#DEVICE.ID) の値を返します |
+| OS                 | String | ""            | OS.valueOf() は [OS.TYPE](#OS.TYPE) の値を返します |
+| OS.VERSION         | Number | 0.0           | OS.VERSION.valueOf() は UserAgent から求めた [OS.VERSION.MAJOR](#OS.VERSION.MAJOR) と MINORの値です。<br />MAJOR が 4, MINOR が 3 なら、この値は 4.3 になります |
+| OS.VERSION.PRE     | Number | 0.0           | OS.VERSION.PRE.valueOf() は 端末発売時の [OS.VERSION.PRE.MAJOR](#OS.VERSION.PRE.MAJOR) と MINORの値です。<br /> MAJOR が 4, MINOR が 3 なら、この値は 4.3 になります |
+| OS.VERSION.HIGHEST | Number | 0.0           | OS.VERSION.HIGHEST.valueOf() は 最終アップデートの [OS.VERSION.HIGHEST.MAJOR](#OS.VERSION.HIGHEST) と MINORの値です。<br /> メーカーがその端末を見放していない場合は 0 になります |
+| CPU                | String | ""            | CPU.valueOf() は [CPU.TYPE](#CPU.TYPE) の値を返します |
+| GPU                | String | ""            | GPU.valueOf() は [GPU.TYPE](#GPU.TYPE) の値を返します |
+| BROWSER            | String | ""            | BROWSER.valueOf() は [BROWSER.NAME](#BROWSER.NAME) の値を返します |
 
 暗黙の valueOf() 呼び出しを活用すると、OS のバージョン値などの値を手軽に取得/比較できます。
 
