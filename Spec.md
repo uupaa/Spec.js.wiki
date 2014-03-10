@@ -136,18 +136,26 @@ SpecObject には、通常の方法では得ることができないハードウ
 | BROWSER.MOBILE     | Boolean | false      | モバイルブラウザなら true になります。<br />Android or iOS or Windows Phone で true になります | [Browser.js][] |
 | BROWSER.WEB_VIEW   | Boolean | false      | WebView環境で動作している場合に true になります。<br />Android で true になる可能性があります。iOS では true になりません | [Browser.js][] |
 | BROWSER.LANGUAGE   | String  | ""         | ブラウザの表示に利用される言語です。<br /> en, ja などになります| [Browser.js][] |
-| BROWSER.FUNCTION   |         |            | ブラウザで利用可能な機能を調べた結果が格納されます | [Browser.js][] |
+| [BROWSER.FUNCTION](BROWSER.FUNCTION) |         |         | ブラウザで利用可能な機能を調べた結果が格納されます | [Browser.js][] |
+| BROWSER.VERSION.MAJOR | Integer | 0       | UserAgent から求めた ブラウザの Major バージョン番号です | [Browser.js][] |
+| BROWSER.VERSION.MINOR | Integer | 0       | Minor バージョン番号です | [Browser.js][] |
+| BROWSER.VERSION.PATCH | Integer | 0       | Patch バージョン番号です | [Browser.js][] |
+
+スペックが不明な場合や、情報が不足している箇所は、デフォルト値のままになります。
+
+<a name="BROWSER.FUNCTION">
+## BROWSER.FUNCTION
+
+ブラウザで利用可能な機能を調べた結果が格納されます。
+
+| property                          | type    | default value | value                  | setter |
+|-----------------------------------|---------|-------|-----------------------------------------|
 | BROWSER.FUNCTION.WEB_AUDIO.READY  | Boolean | false | WebAudio が利用可能で true [Browser.js][] |
 | BROWSER.FUNCTION.WEB_AUDIO.FORMAT | String | "" | WebAudio で利用可能なフォーマットの一覧です。<br />スペース区切りの文字列です。<br />例: "MP4 MP3 OGG" [Browser.js][] |
 | BROWSER.FUNCTION.AUDIO.READY | Boolean | false | Audio が利用可能で true [Browser.js][] |
 | BROWSER.FUNCTION.AUDIO.FORMAT | String | "" | Audio で利用可能なフォーマットの一覧です。<br />スペース区切りの文字列です。<br />例: "MP4 MP3 OGG" [Browser.js][] |
 | BROWSER.FUNCTION.WEB_STORAGE.READY | Boolean | false | WebStorage が利用可能で true [Browser.js][] |
 | BROWSER.FUNCTION.WEB_SQL.READY | Boolean | false | WebSQL が利用可能で true [Browser.js][] |
-| BROWSER.VERSION.MAJOR | Integer | 0       | UserAgent から求めた ブラウザの Major バージョン番号です | [Browser.js][] |
-| BROWSER.VERSION.MINOR | Integer | 0       | Minor バージョン番号です | [Browser.js][] |
-| BROWSER.VERSION.PATCH | Integer | 0       | Patch バージョン番号です | [Browser.js][] |
-
-スペックが不明な場合や、情報が不足している箇所は、デフォルト値のままになります。
 
  
 `OS.VERSION.*.MAJROR`, `OS.VERSION.*.MINOR`, `OS.VERSION.*.PATCH` からそれぞれのバージョン番号を直接取得することができます。
