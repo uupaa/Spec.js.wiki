@@ -7,9 +7,9 @@ Spec.js は、スペック情報( [SpecObject](#SpecObject) )の雛形を生成�
 Spec.js は、[UserAgent.js][], [Device.js][], [Browser.js][] と連携して動作します。
 
 1. Spec() で [SpecObject](#SpecObject) を生成します
-2. [UserAgent][]( [specObject][] ) で Device ID と OS を特定します
-3. [Device][]( [specObject][] ) で、デバイスの固有情報を取得します
-4. [Browser][]( [specObject][] ) で、ブラウザで利用できる機能の情報を取得します
+2. [UserAgent][]( [SpecObject][] ) で Device ID と OS を特定します
+3. [Device][]( [SpecObject][] ) で、デバイスの固有情報を取得します
+4. [Browser][]( [SpecObject][] ) で、ブラウザで利用できる機能の情報を取得します
 
 ```js
 var spec = Browser( Device( UserAgent( Spec() ) ) );
@@ -33,7 +33,7 @@ if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
 <a name="Spec">
 # Spec
 
-Spec(override:Object = null):SpecObject は、[SpecObject](#SpecObject) を生成し返します。
+Spec(override:Object = null):SpecObject は、[SpecObject][] を生成し返します。
 
 override には、テスト用のパラメタを指定できます。  
 
@@ -86,14 +86,14 @@ SpecObject には、通常の方法では得ることができないハードウ
 |--------------------|---------|-------------|-----------------------------|--------------------|
 | DEVICE.ID          | String  | ""         | 判別した device id を格納しています。<br /> DEVICE.MAYBE が true の場合は、代表的なデバイスの device id を格納しています | [UserAgent.js][] <a name="DEVICE.ID"> |
 | DEVICE.MAYBE       | Boolean | false      | device id が判別しきれない場合に true になります。 <br />iOS デバイスで true になる可能性があります | [Device.js][] <a name="DEVICE.MAYBE"> |
-| DEVICE.BRAND       | String  | ""         | 端末のブランドまたはメーカー名です。<br />Google, Apple, LG, Samsung, SONY, Fujitsu, NEC, Panasonic, Huawei, TOSHIBA, Kyocera, HTC, Motorola, Pantech, CASIO, DELL, ZTE, Acer, Nokia, MicroSoft, Nintendo のいずれかの値になります。| [Device.js][], [OS.js][] <a name="DEVICE.BRAND"> |
+| DEVICE.BRAND       | String  | ""         | 端末のブランドまたはメーカー名です。<br />Google, Apple, LG, Samsung, SONY, Fujitsu, NEC, Panasonic, Huawei, TOSHIBA, Kyocera, HTC, Motorola, Pantech, CASIO, DELL, ZTE, Acer, Nokia, MicroSoft, Nintendo のいずれかの値になります。| [Device.js][] <a name="DEVICE.BRAND"> |
 | DEVICE.SOC         | String  | ""         | 端末に搭載されている SoC(System on chip)の型番です。<br /> MSM8974 や  A5X といった値になります | [Device.js][] <a name="DEVICE.SOC"> |
 | DEVICE.GPS         | Boolean | false      | 端末に GPS が搭載されている場合は true になります | [Device.js][] <a name="DEVICE.GPS"> |
 | DEVICE.INFO        | Object  | {}         | Spec(override.DEVICE_INFO) の値です | [Spec.js][] <a name="DEVICE.INFO"> |
 | OS.TYPE            | String  | ""         | OS種別です。<br /> Android, iOS, "Windows Phone", Windows, "Mac OS X", Game のいずれかになります | [UserAgent.js][] <a name="OS.TYPE"> |
-| OS.VERSION.MAJOR   | Integer | 0          | UserAgent から求めた OS の Major バージョン番号です | [OS.js][] <a name="OS.VERSION.MAJOR"> |
-| OS.VERSION.MINOR   | Integer | 0          | Minor バージョン番号です | [OS.js][] <a name="OS.VERSION.MINOR"> |
-| OS.VERSION.PATCH   | Integer | 0          | Patch バージョン番号です | [OS.js][] <a name="OS.VERSION.PATCH"> |
+| OS.VERSION.MAJOR   | Integer | 0          | UserAgent から求めた OS の Major バージョン番号です | [UserAgent.js][] <a name="OS.VERSION.MAJOR"> |
+| OS.VERSION.MINOR   | Integer | 0          | Minor バージョン番号です | [UserAgent.js][] <a name="OS.VERSION.MINOR"> |
+| OS.VERSION.PATCH   | Integer | 0          | Patch バージョン番号です | [UserAgent.js][] <a name="OS.VERSION.PATCH"> |
 | OS.VERSION.PRE.MAJOR | Integer | 0        | 端末発売時の OS の Major バージョン番号です | [Device.js][] <a name="OS.VERSION.PRE.MAJOR"> |
 | OS.VERSION.PRE.MINOR | Integer | 0        | Minor バージョン番号です | [Device.js][] <a name="OS.VERSION.PRE.MINOR"> |
 | OS.VERSION.PRE.PATCH | Integer | 0        | Patch バージョン番号です | [Device.js][] <a name="OS.VERSION.PRE.PATCH"> |
@@ -107,7 +107,7 @@ SpecObject には、通常の方法では得ることができないハードウ
 | GPU.TYPE           | String  | ""        | GPU 種別です。<br /> "Adreno", "Tegra", "Tegra2", "PowerVR", "Mali", "Immersion" のいずれかになります。 <br /> Tegra3 以降は "Tegra" になります | [Device.js][] <a name="GPU.TYPE"> |
 | GPU.ID             | String  | ""        | GPU ID です | [Device.js][] <a name="GPU.ID"> |
 | INPUT.TOUCH        | Boolean | false     | 端末がタッチパネルをサポートしている場合に true になります | [Device.js][] <a name="INPUT.TOUCH"> |
-| INPUT.TOUCHES      | Integer | 0         | 端末がサポートするタッチポイントの数です。<br />5なら五本の指を同時にトラッキングできます。<br />  [AndroidBrowser 4.0 未満であれば、この値は常に 1 になります](https://code.google.com/p/android/issues/detail?id=11909) | [Device.js][] [OS.js][] <a name="INPUT.TOUCHES"> |
+| INPUT.TOUCHES      | Integer | 0         | 端末がサポートするタッチポイントの数です。<br />5なら五本の指を同時にトラッキングできます。<br />  [AndroidBrowser 4.0 未満であれば、この値は常に 1 になります](https://code.google.com/p/android/issues/detail?id=11909) | [Device.js][] <a name="INPUT.TOUCHES"> |
 | MEMORY.RAM         | Integer | 0         | 端末に搭載されている RAM サイズです。単位は MB です | [Device.js][] <a name="MEMORY.RAM"> |
 | DISPLAY.PPI        | Integer | 0         | pixel per Inch の値です。この値が大きいほど高精細になります | [Device.js][] <a name="DISPLAY.PPI"> |
 | DISPLAY.DPR        | Integer | 0         | Device Pixel Ratio (`window.devicePixelRatio`) の値です。 <br />Nexus 7 では近似値になります | [Device.js][] <a name="DISPLAY.DPR"> |
@@ -152,7 +152,7 @@ if (spec.DEVICE.ID === "iPhone 5" && spec.OS.VERSION.MAJOR === 7) { // iPhone 5 
 
 ## 簡略記法が可能な項目
 
-[SpecObject](#SpecObject) の一部の項目には、利便性を高めるために、valueOf 演算子のサポートを付与しています。  
+[SpecObject][] の一部の項目には、利便性を高めるために、valueOf 演算子のサポートを付与しています。  
 valueOf 演算子は、`==`, `+`, `-`, `>=`, `<=`, `>`, `<` 演算子による比較や式で自動的に呼び出されます。
 
 | 簡略記法が可能な項目 | type    | default value | value                            |
@@ -200,10 +200,13 @@ if (spec.OS == "Android") { // === ではなく == で比較すると、暗黙�
 - https://github.com/uupaa/Browser.js/wiki/Browser
 
 
-[specObject]: https://github.com/uupaa/Spec.js/wiki/Spec#wiki-specobject
+[SpecObject]: https://github.com/uupaa/Spec.js/wiki/Spec#wiki-specobject
+[Spec.js]:  https://github.com/uupaa/Spec.js/wiki/Spec
 [UserAgent.js]:  https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 [Device.js]:  https://github.com/uupaa/Device.js/wiki/Device
 [Browser.js]: https://github.com/uupaa/Browser.js/wiki/Browser
+
+[Spec]:  https://github.com/uupaa/Spec.js/wiki/Spec#Spec
 [UserAgent]:  https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 [Device]:  https://github.com/uupaa/Device.js/wiki/Device
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
