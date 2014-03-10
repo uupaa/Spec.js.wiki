@@ -84,7 +84,7 @@ SpecObject には、通常の方法では得ることができないハードウ
 
 | property           | type    | default value | value                       | setter |
 |--------------------|---------|-------------|-----------------------------|--------------------|
-| DEVICE.ID          | String  | ""         | 判別した device id を格納しています。<br /> DEVICE.MAYBE が true の場合は、代表的なデバイスの device id を格納しています | [UserAgent.js][] |
+| DEVICE.ID          | String  | ""         | 判別した device id を格納しています。<br /> DEVICE.MAYBE が true の場合は、代表的なデバイスの device id を格納しています | [UserAgent.js][] <a name="DEVICE.ID"> |
 | DEVICE.MAYBE       | Boolean | false      | device id が判別しきれない場合に true になります。 <br />iOS デバイスで true になる可能性があります | [Device.js][] |
 | DEVICE.BRAND       | String  | ""         | 端末のブランドまたはメーカー名です。<br />Google, Apple, LG, Samsung, SONY, Fujitsu, NEC, Panasonic, Huawei, TOSHIBA, Kyocera, HTC, Motorola, Pantech, CASIO, DELL, ZTE, Acer, Nokia, MicroSoft, Nintendo のいずれかの値になります。| [Device.js][], [OS.js][]  |
 | DEVICE.SOC         | String  | ""         | 端末に搭載されている SoC(System on chip)の型番です。<br /> MSM8974 や  A5X といった値になります | [Device.js][] |
