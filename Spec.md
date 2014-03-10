@@ -1,16 +1,16 @@
 # Spec.js
 
-Spec.js は、初期化された状態の [SpecObject][] を生成します。  
+Spec.js は、デフォルト値が設定された [SpecObject][] を生成します。  
 [SpecObject][] は、端末やブラウザのスペックを格納する構造体(オブジェクト)です。
 
 Spec.js は、[UserAgent.js][], [Device.js][], [Browser.js][] と連携して動作します。
 
 # 使い方
 
-1. [Spec](#Spec)() で 空の [SpecObject][] を生成し、BROWSER.USER_AGENT を [SpecObject][] に設定します
-2. [UserAgent][]( [SpecObject][] ) で BROWSER.USER_AGENT から DEVICE.ID と OS.TYPE, OS.VERSION を特定し、[SpecObject][] に設定します
-3. [Device][]( [SpecObject][] ) で、デバイスカタログを DEVICE.ID で検索し、[SpecObject][] の DEVICE, OS, CPU, GPU, INPUT, MEMORY, DISPLAY, NETWORK を設定します
-4. [Browser][]( [SpecObject][] ) で、ブラウザで利用可能な各種機能を検出し、[SpecObject][] の BROWSER.FUNCTION を設定します
+1. [Spec](#Spec)() で 空の [SpecObject][] を生成し、[BROWSER.USER_AGENT](#BROWSER.USER_AGENT) を [SpecObject][] に設定します
+2. [UserAgent][]( [SpecObject][] ) で [BROWSER.USER_AGENT](#BROWSER.USER_AGENT) から [DEVICE.ID](#DEVICE.ID) と [OS.TYPE](#OS.TYPE), [OS.VERSION](#OS.VERSION) を特定し、[SpecObject][] に設定します
+3. [Device][]( [SpecObject][] ) で、デバイスカタログを [DEVICE.ID](#DEVICE.ID) で検索し、[SpecObject][] の DEVICE, [OS](#OS.TYPE), [CPU](#CPU.TYPE), [GPU](#GPU.TYPE), [INPUT](#INPUT.TOUCH), [MEMORY](#MEMORY.RAM), [DISPLAY](#DISPLAY.PPI), [NETWORK](#NETWORK.3G) を設定します
+4. [Browser][]( [SpecObject][] ) で、ブラウザで利用可能な各種機能を検出し、[SpecObject][] の [BROWSER.FUNCTION](#BROWSER.FUNCTION) を設定します
 
 ```js
 var spec = Browser( Device( UserAgent( Spec() ) ) );
