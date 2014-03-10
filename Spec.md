@@ -52,12 +52,21 @@ override には、テスト用のパラメタを指定できます。
 | override.USER_AGENT   | String | navigator.userAgent | ユーザエージェント文字列を指定します |
 | override.DEVICE_INFO  | Object | {}                  | 環境エミュレート用の情報を指定します |  
 
-override.DEVICE_INFO に指定可能なプロパティは以下の通りです。組み合わせて指定もできます。
+現在のところ override.DEVICE_INFO に指定可能なプロパティは以下の通りです。
 
-|    |        |
-|----|--------|
-| { devicePixelRatio: 2 } | window.devicePixelRatio の値を上書きします |
-| { screen: { width: 320, height: 480 } } | window.screen.width と height の値を上書きします |
+```js
+DEVICE_INFO = {
+    screen: {
+        width: Number,          // window.screen.width の値を上書きします (UserAgent.js が参照します)
+        height: Number          // window.screen.height の値を上書きします (UserAgent.js が参照します)
+    },
+    devicePixelRatio: Number,   // window.devicePixelRatio の値を上書きします (UserAgent.js が参照します)
+    navigator: {
+        language: String,       // navigator.language の値を上書きします (Browser.js が参照します)
+        browserLanguage: String // navigator.browserLanguage の値を上書きします (Browser.js が参照します)
+    }
+}
+```
 
 ```js
 function Spec(override) { // @arg Object(= null): { USER_AGENT, DEVICE_INFO }
