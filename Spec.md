@@ -121,7 +121,7 @@ SpecObject には、通常の方法では得ることができないハードウ
 | <a name="NETWORK.NFC">                        NETWORK.NFC              | Boolean | false  | 端末に NFC が搭載されている場合に true になります  | [Device][] |
 | <a name="NETWORK.WIFI">                       NETWORK.WIFI             | Boolean | false  | 端末に WiFi が搭載されている場合に true になります | [Device][] |
 | <a name="NETWORK.BT">                       NETWORK.BT             | Boolean | false  | 端末に Bluetooth が搭載されている場合に true になります | [Device][] |
-| <a name="NETWORK.BTLE">                       NETWORK.BT             | Boolean | false  | 端末に Bluetooth low energy の機能が搭載されている場合に true になります | [Device][] |
+| <a name="NETWORK.BTLE">                       NETWORK.BTLE         | Boolean | false  | 端末に Bluetooth low energy の機能が搭載されている場合に true になります | [Device][] |
 | <a name="NETWORK.CONNECTION.MAX">             NETWORK.CONNECTION.MAX   | Boolean | false  | ブラウザが同時にリクエストできるコネクションの最大値( Max Connection )です | [Browser][] |
 | <a name="NETWORK.CONNECTION.HOST">            NETWORK.CONNECTION.HOST  | Boolean | false  | Host毎に同時にリクエストできるコネクションの最大値( Connection per host) です | [Browser][] |
 | <a name="BROWSER.USER_AGENT">                 BROWSER.USER_AGENT       | String  | ""     | override.USER_AGENT または navigator.userAgent の値です | [Spec][] |
