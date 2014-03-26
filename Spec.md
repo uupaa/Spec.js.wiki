@@ -185,8 +185,8 @@ if (spec.DEVICE.ID === "iPhone 5" && spec.OS.VERSION.MAJOR === 7) { // iPhone 5 
 }
 ```
 
-## 簡略記法が可能な項目
 
+<!--
 [SpecObject][] の一部の項目には、利便性を高めるために、valueOf 演算子のサポートを付与しています。  
 valueOf 演算子は、`==`, `+`, `-`, `>=`, `<=`, `>`, `<` 演算子による比較や式で自動的に呼び出されます。
 
@@ -225,7 +225,7 @@ if (spec.OS === "Android") { // このコードは常に false です。valueOf(
 if (spec.OS == "Android") { // === ではなく == で比較すると、暗黙の valueOf() が呼ばれます
 }
 ```
-
+-->
 
 ## 関連リンク
 
