@@ -156,6 +156,8 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 
 スペックが不明な場合や、情報が不足している箇所は、デフォルト値のままになります。
 
+BROWSER.FUNCTION.* の情報は今後拡充していきます。
+
 
 ## DEVICE.MAYBE
 
