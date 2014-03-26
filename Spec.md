@@ -49,7 +49,7 @@ if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
 <a name="Spec">
 # Spec
 
-Spec(override:Object = null):[SpecObject][] は、[SpecObject][] を生成し返します。
+Spec(override:Object = null):[SpecObject][] は、SpecObject を生成し返します。
 
 
 ```js
@@ -60,6 +60,7 @@ function Spec(override) { // @arg Object(= null): { USER_AGENT, DEVICE_INFO }
                           //                    MEMORY, DISPLAY, NETWORK, BROWSER }
                           // @help: Spec
                           // @desc: Create SpecObject.
+
     override = override || {};
     var userAgent  = override["USER_AGENT"]  || (global["navigator"] || {})["userAgent"] || "";
     var deviceInfo = override["DEVICE_INFO"] || {};
@@ -70,8 +71,8 @@ function Spec(override) { // @arg Object(= null): { USER_AGENT, DEVICE_INFO }
 
 override には、ブラウザ以外の環境でテストするためのパラメタを指定できます。
 
-| property              | type   | default value |           |
-|-----------------------|--------|--------------|------------|
+| property              | type   | default value       |            |
+|-----------------------|--------|---------------------|------------|
 | override.USER_AGENT   | String | navigator.userAgent | ユーザエージェント文字列を指定します |
 | override.DEVICE_INFO  | Object | {}                  | 環境エミュレート用の情報を指定します |
 
@@ -95,7 +96,8 @@ DEVICE_INFO = {
 
 SpecObject は [Spec](#Spec)() が返すオブジェクトです。  
 
-## DEVICE, OS, CPU, GPU, INPUT, MEMORY, DISPLAY, NETWORK
+## DEVICE
+
 | property                                                               | type    | default value | value     | setter             |
 |------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
 | <a name="DEVICE.ID">                          DEVICE.ID                | String  | ""     | DEVICE.ID です。<br /> DEVICE.MAYBE が true の場合は、代表的なデバイスの DEVICE.ID を格納しています | [UserAgent][] |
@@ -104,6 +106,11 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | <a name="DEVICE.SOC">                         DEVICE.SOC               | String  | ""     | 端末に搭載されている System on chip(SoC)の型番です。<br /> MSM8974 や A5X といった値になります | [Device][]  |
 | <a name="DEVICE.GPS">                         DEVICE.GPS               | Boolean | false  | GPS搭載端末で true になります。GPSが省略されているデバイスが混在している場合は false になります | [Device][] |
 | <a name="DEVICE.INFO">                        DEVICE.INFO              | Object  | {}     | override.DEVICE_INFO の値です | [Spec][] |
+
+## OS
+
+| property                                                               | type    | default value | value     | setter             |
+|------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
 | <a name="OS.TYPE">                            OS.TYPE                  | String  | ""     | OS種別です。<br /> "Android", "iOS", "Windows Phone", "Windows", "Mac OS X", "Game" のいずれかになります | [UserAgent][] |
 | <a name="OS.VERSION">                         OS.VERSION.*             |         |        | UserAgent から求めた OS のバージョン番号です | [UserAgent][] |
 | <a name="OS.VERSION.MAJOR">                   OS.VERSION.MAJOR         | Integer | 0      | 〃 Major バージョン号です | [UserAgent][] |
@@ -115,6 +122,11 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | <a name="OS.VERSION.HIGHEST.MAJOR">           OS.VERSION.HIGHEST.MAJOR | Integer | 0      | 最終アップデートの OS の Major バージョン番号です | [Device][] |
 | <a name="OS.VERSION.HIGHEST.MINOR">           OS.VERSION.HIGHEST.MINOR | Integer | 0      | 〃 Minor バージョン番号です | [Device][] |
 | <a name="OS.VERSION.HIGHEST.PATCH">           OS.VERSION.HIGHEST.PATCH | Integer | 0      | 〃 Patch バージョン番号です | [Device][] |
+
+## CPU, GPU, MEMORY
+
+| property                                                               | type    | default value | value     | setter             |
+|------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
 | <a name="CPU.TYPE">                           CPU.TYPE                 | String  | ""     | CPU 種別です。 ARM, ARM64, ATOM のいずれかになります | [Device][] |
 | <a name="CPU.CLOCK">                          CPU.CLOCK                | Number  | 0.0    | CPU クロックの値です。単位は GHzです | [Device][] |
 | <a name="CPU.CORES">                          CPU.CORES                | Integer | 0      | CPU コア数です。2 がデュアル, 4 はクアッドコアになります | [Device][] |
@@ -124,11 +136,21 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | <a name="INPUT.TOUCH">                        INPUT.TOUCH              | Boolean | false  | タッチパネル搭載端末で true になります | [Device][] |
 | <a name="INPUT.TOUCHES">                      INPUT.TOUCHES            | Integer | 0      | 同時に認識するタッチポイントの数です。<br />5なら五本の指を同時にトラッキングできます。<br />  [AndroidBrowser 4.0 未満であれば、この値は常に 1 になります](https://code.google.com/p/android/issues/detail?id=11909) | [Device][] |
 | <a name="MEMORY.RAM">                         MEMORY.RAM               | Integer | 0      | 端末に搭載されている RAM サイズです。単位は MB です | [Device][] |
+
+## DISPLAY
+
+| property                                                               | type    | default value | value     | setter             |
+|------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
 | <a name="DISPLAY.PPI">                        DISPLAY.PPI              | Integer | 0      | Pixel Per Inch の値です。この値が大きいほど高精細になります | [Device][] |
 | <a name="DISPLAY.DPR">                        DISPLAY.DPR              | Integer | 0      | Device Pixel Ratio (`window.devicePixelRatio`) の値です。 <br />Nexus 7 では近似値になります | [Device][] |
 | <a name="DISPLAY.INCH">                       DISPLAY.INCH             | Number  | 0.0    | ディスプレイサイズです。<br />UIやレイアウトを切り替える指標に使えます | [Device][] |
 | <a name="DISPLAY.LONG">                       DISPLAY.LONG             | Integer | 0      | ディスプレイの長辺の値(long edge)です。単位は Pixel です。 <br />縦または横の大きいほうの値になります | [Device][] |
 | <a name="DISPLAY.SHORT">                      DISPLAY.SHORT            | Integer | 0      | ディスプレイの短辺の値(short edge)です。単位は Pixel です。 <br />縦または横の小さいほうの値になります | [Device][] |
+
+## NETWORK
+
+| property                                                               | type    | default value | value     | setter             |
+|------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
 | <a name="NETWORK.3G">                         NETWORK.3G               | Boolean | false  | 端末に 3G が搭載されている場合に true になります   | [Device][] |
 | <a name="NETWORK.LTE">                        NETWORK.LTE              | Boolean | false  | 端末に LTE が搭載されている場合に true になります  | [Device][] |
 | <a name="NETWORK.NFC">                        NETWORK.NFC              | Boolean | false  | 端末に NFC が搭載されている場合に true になります  | [Device][] |
@@ -152,7 +174,7 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | <a name="BROWSER.VERSION.MINOR">              BROWSER.VERSION.MINOR    | Integer | 0      | 〃 Minor バージョン番号です | [Browser][] |
 | <a name="BROWSER.VERSION.PATCH">              BROWSER.VERSION.PATCH    | Integer | 0      | 〃 Patch バージョン番号です | [Browser][] |
 
-## BROWSER.FUNCTION
+### BROWSER.FUNCTION
 
 | property                                                               | type    | default value | value     | setter             |
 |------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
