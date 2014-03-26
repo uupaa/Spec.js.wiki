@@ -4,7 +4,7 @@ Spec.js は、[UserAgent.js][], [Device.js][], [Browser.js][] と連携して動
 
 Mobile WebApplication を構築すると、モバイルデバイスの情報(メモリや CPU のコア数など)が欲しくなりますが、通常の方法では取得できません。
 
-Spec.js, UserAgent.js, Device.js, Browser.js を組み合わせて使うことで、端末のスペックや、ブラウザで利用できる機能の一覧といった貴重な情報を提供します。
+Spec.js, UserAgent.js, Device.js, Browser.js を組み合わせて使うことで、端末のハードウェアスペックや、ブラウザで利用可能な機能の一覧といった貴重な情報を提供します。
 
 # 使い方
 
@@ -16,16 +16,17 @@ Spec.js, UserAgent.js, Device.js, Browser.js を組み合わせて使うこと�
     - [OS.TYPE](#OS.TYPE)
     - [OS.VERSION](#OS.VERSION)
 3. [Device][]( SpecObject ) を実行すると、[DEVICE.ID](#DEVICE.ID) の情報を元に、以下の情報を設定して返します。
-    - [DEVICE.*](#DEVICE.BRAND)
-    - [OS.*](#OS.TYPE)
-    - [CPU.*](#CPU.TYPE)
-    - [GPU.*](#GPU.TYPE)
-    - [INPUT.*](#INPUT.TOUCH)
-    - [MEMORY.*](#MEMORY.RAM)
-    - [DISPLAY.*](#DISPLAY.PPI)
-    - [NETWORK.*](#NETWORK.3G)
+    - [DEVICE](#DEVICE.BRAND)
+    - [OS](#OS.TYPE)
+    - [CPU](#CPU.TYPE)
+    - [GPU](#GPU.TYPE)
+    - [INPUT](#INPUT.TOUCH)
+    - [MEMORY](#MEMORY.RAM)
+    - [DISPLAY](#DISPLAY.PPI)
+    - [NETWORK](#NETWORK.3G)
 4. [Browser][]( SpecObject ) を実行すると、ブラウザで利用可能な機能を検出し、以下の情報を設定して返します。
-    - [BROWSER.FUNCTION.*](#BROWSER.FUNCTION)
+    - [BROWSER](#BROWSER)
+    - [BROWSER.FUNCTION](#BROWSER.FUNCTION)
 
 ```js
 var spec = Browser( Device( UserAgent( Spec() ) ) );
@@ -38,7 +39,7 @@ var spec = Browser( Device( UserAgent( Spec() ) ) );
 
 if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
     if (spec.BROWSER.ENGINE === "Blink" &&
-        spec.BROWSER.VERSION > 32 &&
+        parseFloat(spec.BROWSER.VERSION) > 32 &&
         spec.BROWSER.WEB_VIEW) {
         ;
     }
@@ -57,7 +58,7 @@ function Spec(override) { // @arg Object(= null): { USER_AGENT, DEVICE_INFO }
                           //   override.USER_AGENT - String(= navigator.userAgent): override user agent.
                           //   override.DEVICE_INFO - Object(= null): override device info. { screen, devicePixelRatio, ... }
                           // @ret SpecObject: { DEVICE, OS, CPU, GPU, INPUT,
-                          //                    MEMORY, DISPLAY, NETWORK, BROWSER }
+                          //                    MEMORY, DISPLAY, NETWORK, BROWSER, FUNCTION }
                           // @help: Spec
                           // @desc: Create SpecObject.
 
@@ -106,7 +107,6 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | <a name="DEVICE.MAYBE">                       MAYBE             | Boolean | false         | DEVICE.ID が判別しきれない場合に true になります。 <br />iOS デバイスで true になる可能性があります | [Device][] |
 | <a name="DEVICE.BRAND">                       BRAND             | String  | ""            | 端末のブランド名またはメーカー名です。<br />Google, Apple, SONY, Nokia, MicroSoft, Nintendo ... になります。| [Device][] |
 | <a name="DEVICE.SOC">                         SOC               | String  | ""            | 端末に搭載されている System on chip(SoC)の型番です。<br /> MSM8974 や A5X といった値になります | [Device][]  |
-| <a name="DEVICE.GPS">                         GPS               | Boolean | false         | GPS搭載端末で true になります。GPSが省略されているデバイスが混在している場合は false になります | [Device][] |
 | <a name="DEVICE.INFO">                        INFO              | Object  | {}            | override.DEVICE_INFO の値です | [Spec][] |
 
 ## OS
@@ -116,15 +116,9 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | property                                                            | type    | default value | value     | setter             |
 |---------------------------------------------------------------------|---------|---------------|-----------|--------------------|
 | <a name="OS.TYPE">                            TYPE                  | String  | ""            | OS種別です。<br /> "Android", "iOS", "Windows Phone", "Windows", "Mac OS X", "Firefox OS", "Game" のいずれかになります | [UserAgent][] |
-| <a name="OS.VERSION.MAJOR">                   VERSION.MAJOR         | Integer | 0             | UserAgent から求めた OS の Major バージョン号です | [UserAgent][] |
-| <a name="OS.VERSION.MINOR">                   VERSION.MINOR         | Integer | 0             | UserAgent から求めた OS の Minor バージョン番号です | [UserAgent][] |
-| <a name="OS.VERSION.PATCH">                   VERSION.PATCH         | Integer | 0             | UserAgent から求めた OS のPatch バージョン番号です | [UserAgent][] |
-| <a name="OS.VERSION.PRE.MAJOR">               VERSION.PRE.MAJOR     | Integer | 0             | 端末発売時の OS の Major バージョン番号です | [Device][] |
-| <a name="OS.VERSION.PRE.MINOR">               VERSION.PRE.MINOR     | Integer | 0             | 端末発売時の OS の Minor バージョン番号です | [Device][] |
-| <a name="OS.VERSION.PRE.PATCH">               VERSION.PRE.PATCH     | Integer | 0             | 端末発売時の OS の Patch バージョン番号です | [Device][] |
-| <a name="OS.VERSION.HIGHEST.MAJOR">           VERSION.HIGHEST.MAJOR | Integer | 0             | 最終アップデートの OS の Major バージョン番号です | [Device][] |
-| <a name="OS.VERSION.HIGHEST.MINOR">           VERSION.HIGHEST.MINOR | Integer | 0             | 最終アップデートの OS の Minor バージョン番号です | [Device][] |
-| <a name="OS.VERSION.HIGHEST.PATCH">           VERSION.HIGHEST.PATCH | Integer | 0             | 最終アップデートの OS の Patch バージョン番号です | [Device][] |
+| <a name="OS.VERSION">                         VERSION               | String  | "0.0.0"       | UserAgent から求めた OS の Major.Minor.Patch バージョン番号です | [UserAgent][] |
+| <a name="OS.RELEASE_VERSION">                 RELEASE_VERSION       | String  | "0.0.0"       | デバイスカタログから求めた端末発売時の OS の Major.Minor.Patch バージョン番号です | [Device][] |
+| <a name="OS.HIGHEST_VERSION">                 HIGHEST_VERSION       | String  | "0.0.0"       | デバイスカタログから求めた最終アップデートの OS の Major.Minor.Patch バージョン番号です | [Device][] |
 
 ## CPU
 
@@ -152,8 +146,7 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 
 | property                                                           | type    | default value | value     | setter             |
 |--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="INPUT.TOUCH">                        TOUCH                | Boolean | false         | タッチパネル搭載端末で true になります | [Device][] |
-| <a name="INPUT.TOUCHES">                      TOUCHES              | Integer | 0             | 同時に認識するタッチポイントの数です。<br />5なら五本の指を同時にトラッキングできます。<br />  [AndroidBrowser 4.0 未満であれば、この値は常に 1 になります](https://code.google.com/p/android/issues/detail?id=11909) | [Device][] |
+| <a name="INPUT.TOUCH">                        TOUCH                | Integer | 0             | 同時に認識するタッチポイントの数です。<br />5なら五本の指を同時にトラッキングできます。<br />  [AndroidBrowser 4.0 未満であれば、この値は 0 または 1 になります](https://code.google.com/p/android/issues/detail?id=11909) | [Device][] |
 
 ## MEMORY
 
@@ -181,6 +174,7 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 
 | property                                                           | type    | default value | value     | setter             |
 |--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
+| <a name="NETWORK.GPS">                        GPS                  | Boolean | false         | GPS搭載端末で true になります。GPSが省略された廉価版が混在している場合は false になります | [Device][] |
 | <a name="NETWORK.3G">                         3G                   | Boolean | false         | 端末に 3G が搭載されている場合に true になります   | [Device][] |
 | <a name="NETWORK.LTE">                        LTE                  | Boolean | false         | 端末に LTE が搭載されている場合に true になります  | [Device][] |
 | <a name="NETWORK.NFC">                        NFC                  | Boolean | false         | 端末に NFC が搭載されている場合に true になります  | [Device][] |
@@ -196,28 +190,25 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 
 | property                                                           | type    | default value | value     | setter             |
 |--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="BROWSER.USER_AGENT">                 USER_AGENT           | String  | ""            | override.USER_AGENT または navigator.userAgent の値です | [Spec][] |
-| <a name="BROWSER.NAME">                       NAME                 | String  | ""            | ブラウザ名です。<br />Chrome, Chromium(S Browser), Firfox, AndroidBrowser, IE, Safari, WebKit のいずれかです | [Browser][] |
+| <a name="BROWSER.USER_AGENT">                 USER_AGENT           | String  | ""            | navigator.userAgent または override.USER_AGENT の値です | [Spec][] |
+| <a name="BROWSER.NAME">                       NAME                 | String  | ""            | ブラウザ名です。<br />Chrome, Chromium, Firfox, AndroidBrowser, IE, Safari, WebKit のいずれかです | [Browser][] |
 | <a name="BROWSER.ENGINE">                     ENGINE               | String  | ""            | ブラウザのレンダリングエンジン名です。 <br/>Blink, Trident, Gecko, WebKit のいずれかです | [Browser][] |
-| <a name="BROWSER.MOBILE">                     MOBILE               | Boolean | false         | モバイルブラウザで true になります。<br />Android or iOS or Windows Phone で true になります | [Browser][] |
+| <a name="BROWSER.MOBILE">                     MOBILE               | Boolean | false         | モバイルブラウザで true になります。<br />Android, iOS, Windows Phone で true になります | [Browser][] |
 | <a name="BROWSER.LANGUAGE">                   LANGUAGE             | String  | ""            | ブラウザの表示言語です。<br /> en, ja などになります| [Browser][] |
-| <a name="BROWSER.VERSION.MAJOR">              VERSION.MAJOR        | Integer | 0             | UserAgent から求めた ブラウザの Major バージョン番号です | [Browser][] |
-| <a name="BROWSER.VERSION.MINOR">              VERSION.MINOR        | Integer | 0             | UserAgent から求めた ブラウザの Minor バージョン番号です | [Browser][] |
-| <a name="BROWSER.VERSION.PATCH">              VERSION.PATCH        | Integer | 0             | UserAgent から求めた ブラウザの Patch バージョン番号です | [Browser][] |
+| <a name="BROWSER.VERSION">                    VERSION              | String  | "0.0.0"       | UserAgent から求めた ブラウザの Major.Minor.Patch バージョン番号です | [Browser][] |
 
 ### BROWSER.FUNCTION
 
 ブラウザで利用可能な機能の一覧です。
 
-| property                                                               | type    | default value | value     | setter             |
-|------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="BROWSER.FUNCTION">                   BROWSER.FUNCTION         |         |        | ブラウザで利用可能な機能の一覧です | [Browser][] |
-| <a name="BROWSER.FUNCTION.WEB_AUDIO.READY">   BROWSER.FUNCTION.WEB_AUDIO.READY         | Boolean | false  | WebAudio が利用可能で true になります | [Browser][] |
-| <a name="BROWSER.FUNCTION.WEB_AUDIO.FORMAT">  BROWSER.FUNCTION.WEB_AUDIO.FORMAT        | String  | ""     | WebAudio で利用可能なフォーマット("MP4", "MP3", "OGG")の一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser][] |
-| <a name="BROWSER.FUNCTION.AUDIO.READY">       BROWSER.FUNCTION.AUDIO.READY             | Boolean | false  | Audio が利用可能で true になります | [Browser][] |
-| <a name="BROWSER.FUNCTION.AUDIO.FORMAT">      BROWSER.FUNCTION.AUDIO.FORMAT            | String  | ""     | Audio で利用可能なフォーマット("MP4", "MP3", "OGG")の一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser][] |
-| <a name="BROWSER.FUNCTION.WEB_STORAGE.READY"> BROWSER.FUNCTION.WEB_STORAGE.READY       | Boolean | false  | WebStorage が利用可能で true になります | [Browser][] |
-| <a name="BROWSER.FUNCTION.WEB_SQL.READY">     BROWSER.FUNCTION.WEB_SQL.READY           | Boolean | false  | WebSQL が利用可能で true になります | [Browser][] |
+| property                                                           | type    | default value | value     | setter             |
+|--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
+| <a name="BROWSER.FUNCTION.WEB_AUDIO.READY">   WEB_AUDIO.READY      | Boolean | false         | WebAudio が利用可能で true になります | [Browser][] |
+| <a name="BROWSER.FUNCTION.WEB_AUDIO.FORMAT">  WEB_AUDIO.FORMAT     | String  | ""            | WebAudio で利用可能なフォーマット("MP4", "MP3", "OGG")の一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser][] |
+| <a name="BROWSER.FUNCTION.AUDIO.READY">       AUDIO.READY          | Boolean | false         | Audio が利用可能で true になります | [Browser][] |
+| <a name="BROWSER.FUNCTION.AUDIO.FORMAT">      AUDIO.FORMAT         | String  | ""            | Audio で利用可能なフォーマット("MP4", "MP3", "OGG")の一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser][] |
+| <a name="BROWSER.FUNCTION.WEB_STORAGE.READY"> WEB_STORAGE.READY    | Boolean | false         | WebStorage が利用可能で true になります | [Browser][] |
+| <a name="BROWSER.FUNCTION.WEB_SQL.READY">     WEB_SQL.READY        | Boolean | false         | WebSQL が利用可能で true になります | [Browser][] |
 
 スペックが不明な場合や、情報が不足している箇所は、デフォルト値のままになります。
 
@@ -241,56 +232,15 @@ iPhone や iPad などの iOS デバイスは、UserAgent から正しく DEVICE
 
 ## VERSIONS
 
-[OS.VERSION.*.MAJROR](#OS.VERSION), [OS.VERSION.*.MINOR](#OS.VERSION), [OS.VERSION.*.PATCH](#OS.VERSION) からそれぞれのバージョン番号を直接取得することができます。
+[OS.VERSION](#OS.VERSION), [OS.RELEASE_VERSION](#OS.RELEASE_VERSION), [OS.HIGHEST_VERSION](#OS.HIGHEST_VERSION), [BROWSER.VERSION](#BROWSER.VERSION) は "0.0.0" な文字列で格納しています。  
+数値で取得する場合は、 parseFloat() を使います。
 
 ```js
 var spec = Device( UserAgent( Spec() ) );
 
-if (spec.DEVICE.ID === "iPhone 5" && spec.OS.VERSION.MAJOR === 7) { // iPhone 5 iOS 7.* なら…
+if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7.0
 }
 ```
-
-
-<!--
-[SpecObject][] の一部の項目には、利便性を高めるために、valueOf 演算子のサポートを付与しています。  
-valueOf 演算子は、`==`, `+`, `-`, `>=`, `<=`, `>`, `<` 演算子による比較や式で自動的に呼び出されます。
-
-| 簡略記法が可能な項目 | type | default value | value                       |
-|--------------------|--------|---------------|-----------------------------|
-| DEVICE             | String | ""            | DEVICE.valueOf() は [DEVICE.ID](#DEVICE.ID) の値を返します |
-| OS                 | String | ""            | OS.valueOf() は [OS.TYPE](#OS.TYPE) の値を返します |
-| OS.VERSION         | Number | 0.0           | OS.VERSION.valueOf() は UserAgent から求めた [OS.VERSION.MAJOR](#OS.VERSION.MAJOR) と MINORの値です。<br />MAJOR が 4, MINOR が 3 なら、この値は 4.3 になります |
-| OS.VERSION.PRE     | Number | 0.0           | OS.VERSION.PRE.valueOf() は 端末発売時の [OS.VERSION.PRE.MAJOR](#OS.VERSION.PRE.MAJOR) と MINORの値です。<br /> MAJOR が 4, MINOR が 3 なら、この値は 4.3 になります |
-| OS.VERSION.HIGHEST | Number | 0.0           | OS.VERSION.HIGHEST.valueOf() は 最終アップデートの [OS.VERSION.HIGHEST.MAJOR](#OS.VERSION.HIGHEST) と MINORの値です。<br /> メーカーがその端末を見放していない場合は 0 になります |
-| CPU                | String | ""            | CPU.valueOf() は [CPU.TYPE](#CPU.TYPE) の値を返します |
-| GPU                | String | ""            | GPU.valueOf() は [GPU.TYPE](#GPU.TYPE) の値を返します |
-| BROWSER            | String | ""            | BROWSER.valueOf() は [BROWSER.NAME](#BROWSER.NAME) の値を返します |
-
-暗黙の valueOf() 呼び出しを活用すると、OS のバージョン値などの値を手軽に取得/比較できます。
-
-```js
-var spec = Device( UserAgent( Spec() ) );
-
-if (spec.DEVICE.ID === "iPhone 5" && spec.OS.VERSION >= 7.1) { // iPhone 5 iOS 7.1 以上なら…
-}
-
-// これも同じ結果になります
-if (spec.DEVICE.ID === "iPhone 5" && spec.OS.VERSION.valueOf() >= 7.1) { // iPhone 5 iOS 7.1 以上なら…
-}
-```
-
-厳密比較演算子(`===`) では valueOf 演算子は呼ばれません、注意してください。これは JavaScript の仕様です。
-
-```js
-var spec = Device( UserAgent( Spec() ) );
-
-if (spec.OS === "Android") { // このコードは常に false です。valueOf() は呼ばれません
-}
-
-if (spec.OS == "Android") { // === ではなく == で比較すると、暗黙の valueOf() が呼ばれます
-}
-```
--->
 
 ## 関連リンク
 
