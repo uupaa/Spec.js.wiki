@@ -151,6 +151,11 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | <a name="BROWSER.VERSION.MAJOR">              BROWSER.VERSION.MAJOR    | Integer | 0      | 〃 Major バージョン番号です | [Browser][] |
 | <a name="BROWSER.VERSION.MINOR">              BROWSER.VERSION.MINOR    | Integer | 0      | 〃 Minor バージョン番号です | [Browser][] |
 | <a name="BROWSER.VERSION.PATCH">              BROWSER.VERSION.PATCH    | Integer | 0      | 〃 Patch バージョン番号です | [Browser][] |
+
+## BROWSER.FUNCTION
+
+| property                                                               | type    | default value | value     | setter             |
+|------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
 | <a name="BROWSER.FUNCTION">                   BROWSER.FUNCTION         |         |        | ブラウザで利用可能な機能の一覧です | [Browser][] |
 | <a name="BROWSER.FUNCTION.WEB_AUDIO.READY">   BROWSER.FUNCTION.WEB_AUDIO.READY         | Boolean | false  | WebAudio が利用可能で true になります | [Browser][] |
 | <a name="BROWSER.FUNCTION.WEB_AUDIO.FORMAT">  BROWSER.FUNCTION.WEB_AUDIO.FORMAT        | String  | ""     | WebAudio で利用可能なフォーマット("MP4", "MP3", "OGG")の一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser][] |
