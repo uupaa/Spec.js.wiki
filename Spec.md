@@ -95,8 +95,9 @@ DEVICE_INFO = {
 
 SpecObject は [Spec](#Spec)() が返すオブジェクトです。  
 
-| property                                      | type    | default value | value                       | setter             |
-|-----------------------------------------------|---------|---------------|-----------------------------|--------------------|
+## DEVICE, OS, CPU, GPU, INPUT, MEMORY, DISPLAY, NETWORK
+| property                                                               | type    | default value | value     | setter             |
+|------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
 | <a name="DEVICE.ID">                          DEVICE.ID                | String  | ""     | DEVICE.ID です。<br /> DEVICE.MAYBE が true の場合は、代表的なデバイスの DEVICE.ID を格納しています | [UserAgent][] |
 | <a name="DEVICE.MAYBE">                       DEVICE.MAYBE             | Boolean | false  | DEVICE.ID が判別しきれない場合に true になります。 <br />iOS デバイスで true になる可能性があります | [Device][] |
 | <a name="DEVICE.BRAND">                       DEVICE.BRAND             | String  | ""     | 端末のブランド名またはメーカー名です。<br />Google, Apple, SONY, Nokia, MicroSoft, Nintendo ... になります。| [Device][] |
@@ -132,15 +133,19 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | <a name="NETWORK.LTE">                        NETWORK.LTE              | Boolean | false  | 端末に LTE が搭載されている場合に true になります  | [Device][] |
 | <a name="NETWORK.NFC">                        NETWORK.NFC              | Boolean | false  | 端末に NFC が搭載されている場合に true になります  | [Device][] |
 | <a name="NETWORK.WIFI">                       NETWORK.WIFI             | Boolean | false  | 端末に WiFi が搭載されている場合に true になります | [Device][] |
-| <a name="NETWORK.BT">                       NETWORK.BT             | Boolean | false  | 端末に Bluetooth が搭載されている場合に true になります | [Device][] |
-| <a name="NETWORK.BTLE">                       NETWORK.BTLE         | Boolean | false  | 端末に Bluetooth low energy の機能が搭載されている場合に true になります | [Device][] |
+| <a name="NETWORK.BT">                         NETWORK.BT               | Boolean | false  | 端末に Bluetooth が搭載されている場合に true になります | [Device][] |
+| <a name="NETWORK.BTLE">                       NETWORK.BTLE             | Boolean | false  | 端末に Bluetooth low energy の機能が搭載されている場合に true になります | [Device][] |
 | <a name="NETWORK.CONNECTION.MAX">             NETWORK.CONNECTION.MAX   | Boolean | false  | ブラウザが同時にリクエストできるコネクションの最大値( Max Connection )です | [Browser][] |
 | <a name="NETWORK.CONNECTION.HOST">            NETWORK.CONNECTION.HOST  | Boolean | false  | Host毎に同時にリクエストできるコネクションの最大値( Connection per host) です | [Browser][] |
+
+## BROWSER
+
+| property                                                               | type    | default value | value     | setter             |
+|------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
 | <a name="BROWSER.USER_AGENT">                 BROWSER.USER_AGENT       | String  | ""     | override.USER_AGENT または navigator.userAgent の値です | [Spec][] |
 | <a name="BROWSER.NAME">                       BROWSER.NAME             | String  | ""     | ブラウザ名です。<br />Chrome, Chromium(S Browser), Firfox, AndroidBrowser, IE, Safari, WebKit のいずれかです | [Browser][] |
 | <a name="BROWSER.ENGINE">                     BROWSER.ENGINE           | String  | ""     | ブラウザのレンダリングエンジン名です。 <br/>Blink, Trident, Gecko, WebKit のいずれかです | [Browser][] |
 | <a name="BROWSER.MOBILE">                     BROWSER.MOBILE           | Boolean | false  | モバイルブラウザで true になります。<br />Android or iOS or Windows Phone で true になります | [Browser][] |
-| <a name="BROWSER.WEB_VIEW">                   BROWSER.WEB_VIEW         | Boolean | false  | WebView環境で動作している場合に true になります。<br />Android で true になる可能性があります。iOS では true になりません | [Browser][] |
 | <a name="BROWSER.LANGUAGE">                   BROWSER.LANGUAGE         | String  | ""     | ブラウザの表示言語です。<br /> en, ja などになります| [Browser][] |
 | <a name="BROWSER.VERSION">                    BROWSER.VERSION          |         |        | UserAgent から求めた ブラウザのバージョン番号です | [Browser][] |
 | <a name="BROWSER.VERSION.MAJOR">              BROWSER.VERSION.MAJOR    | Integer | 0      | 〃 Major バージョン番号です | [Browser][] |
