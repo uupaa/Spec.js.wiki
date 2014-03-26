@@ -1,16 +1,29 @@
 # Spec.js
 
-Spec.js は、デフォルト値が設定された [SpecObject][] を生成します。  
-[SpecObject][] は、端末やブラウザのスペックを格納する構造体(オブジェクト)です。
+Spec.js は、[UserAgent.js][], [Device.js][], [Browser.js][] と連携して動作するライブラリです。
 
-Spec.js は、[UserAgent.js][], [Device.js][], [Browser.js][] と連携して動作します。
+Spec.js, UserAgent.js, Device.js, Browser.js は、それぞれを組み合わせて使うことで、端末のスペック情報や、ブラウザで利用できる機能の一覧といった情報を提供します。
 
-# HOW TO USE
+# 使い方
 
-1. [Spec](#Spec)() で 空の [SpecObject][] を生成し、[BROWSER.USER_AGENT](#BROWSER.USER_AGENT) を [SpecObject][] に設定します
-2. [UserAgent][]( [SpecObject][] ) で [BROWSER.USER_AGENT](#BROWSER.USER_AGENT) から [DEVICE.ID](#DEVICE.ID), [OS.TYPE](#OS.TYPE), [OS.VERSION](#OS.VERSION) を特定し、[SpecObject][] に設定します
-3. [Device][]( [SpecObject][] ) で、デバイスカタログを [DEVICE.ID](#DEVICE.ID) で検索し、[SpecObject][] の [DEVICE](#DEVICE.BRAND), [OS](#OS.TYPE), [CPU](#CPU.TYPE), [GPU](#GPU.TYPE), [INPUT](#INPUT.TOUCH), [MEMORY](#MEMORY.RAM), [DISPLAY](#DISPLAY.PPI), [NETWORK](#NETWORK.3G) を設定します
-4. [Browser][]( [SpecObject][] ) で、ブラウザで利用可能な各種機能を検出し、[SpecObject][] の [BROWSER.FUNCTION](#BROWSER.FUNCTION) を設定します
+1. [Spec](#Spec)() を実行すると、空の [SpecObject][] を生成して返します。
+    - この段階の SpecObject には以下の情報が設定されています
+    - [BROWSER.USER_AGENT](#BROWSER.USER_AGENT) に navigator.userAgent の情報を設定します
+2. [UserAgent][]( [SpecObject][] ) を実行すると、BROWSER.USER_AGENT の情報を元に、以下の情報を設定して返します。
+    - [DEVICE.ID](#DEVICE.ID)
+    - [OS.TYPE](#OS.TYPE)
+    - [OS.VERSION](#OS.VERSION)
+3. [Device][]( [SpecObject][] ) を実行すると、[DEVICE.ID](#DEVICE.ID) の情報を元に、以下の情報を設定して返します。
+    - [DEVICE](#DEVICE.BRAND)
+    - [OS](#OS.TYPE)
+    - [CPU](#CPU.TYPE)
+    - [GPU](#GPU.TYPE)
+    - [INPUT](#INPUT.TOUCH)
+    - [MEMORY](#MEMORY.RAM)
+    - [DISPLAY](#DISPLAY.PPI)
+    - [NETWORK](#NETWORK.3G)
+4. [Browser][]( [SpecObject][] ) を実行すると、ブラウザで利用可能な機能を検出し、以下の情報を設定して返します。
+    - [BROWSER.FUNCTION](#BROWSER.FUNCTION)
 
 ```js
 var spec = Browser( Device( UserAgent( Spec() ) ) );
