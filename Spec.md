@@ -129,8 +129,8 @@ iPhone や iPad などの iOS デバイスは、UserAgent から正しく DEVICE
 |---------------------------------------------------------------------|---------|---------------|-----------|--------------------|
 | <a name="OS.TYPE">                            OS.TYPE                  | String  | ""            | OS種別です。<br /> "Android", "iOS", "Windows Phone", "Windows", <br />"Mac OS X", "Firefox OS", "Game" のいずれかになります | [UserAgent][] |
 | <a name="OS.VERSION">                         OS.VERSION               | String  | "0.0.0"       | UserAgent から求めた OS の [バージョン番号](#VERSIONS)です | [UserAgent][] |
-| <a name="OS.RELEASE_VERSION">                 OS.RELEASE_VERSION       | String  | "0.0.0"       | 端末発売時の OS の [バージョン番号](#VERSIONS)です | [Device][] |
-| <a name="OS.HIGHEST_VERSION">                 OS.HIGHEST_VERSION       | String  | "0.0.0"       | 最終アップデート時の OS の [バージョン番号](#VERSIONS)です | [Device][] |
+| <a name="OS.RELEASE_VERSION">                 OS.RELEASE_VERSION       | String  | "0.0.0"       | 端末発売時の [バージョン番号](#VERSIONS)です | [Device][] |
+| <a name="OS.HIGHEST_VERSION">                 OS.HIGHEST_VERSION       | String  | "0.0.0"       | 最も大きな(最後の) [バージョン番号](#VERSIONS)です | [Device][] |
 
 <a name="VERSIONS">
 ### VERSIONS
@@ -264,4 +264,3 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 [UserAgent]:  https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 [Device]:  https://github.com/uupaa/Device.js/wiki/Device
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
-
