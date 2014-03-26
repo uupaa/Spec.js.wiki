@@ -107,7 +107,7 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | <a name="DEVICE.MAYBE">                       DEVICE.MAYBE             | Boolean | false         | DEVICE.ID が判別しきれない場合に true になります。 <br />iOS デバイスで true になる可能性があります | [Device][] |
 | <a name="DEVICE.BRAND">                       DEVICE.BRAND             | String  | ""            | 端末のブランド名またはメーカー名です。<br />Google, Apple, SONY, Nokia, MicroSoft, Nintendo ... になります。| [Device][] |
 | <a name="DEVICE.SOC">                         DEVICE.SOC               | String  | ""            | 端末に搭載されている System on chip(SoC)の型番です。<br /> MSM8974 や A5X といった値になります | [Device][]  |
-| <a name="DEVICE.INFO">                        DEVICE.INFO              | Object  | {}            | override.DEVICE_INFO の値です | [Spec][] |
+| <a name="DEVICE.INFO">                        DEVICE.INFO              | Object  | {}            | Spec() の第二引数で指定した override.DEVICE_INFO の値が格納されます | [Spec][] |
 
 ## OS
 
@@ -116,9 +116,9 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | property                                                            | type    | default value | value     | setter             |
 |---------------------------------------------------------------------|---------|---------------|-----------|--------------------|
 | <a name="OS.TYPE">                            OS.TYPE                  | String  | ""            | OS種別です。<br /> "Android", "iOS", "Windows Phone", "Windows", "Mac OS X", "Firefox OS", "Game" のいずれかになります | [UserAgent][] |
-| <a name="OS.VERSION">                         OS.VERSION               | String  | "0.0.0"       | UserAgent から求めた OS の Major.Minor.Patch バージョン番号です | [UserAgent][] |
-| <a name="OS.RELEASE_VERSION">                 OS.RELEASE_VERSION       | String  | "0.0.0"       | デバイスカタログから求めた端末発売時の OS の Major.Minor.Patch バージョン番号です | [Device][] |
-| <a name="OS.HIGHEST_VERSION">                 OS.HIGHEST_VERSION       | String  | "0.0.0"       | デバイスカタログから求めた最終アップデートの OS の Major.Minor.Patch バージョン番号です | [Device][] |
+| <a name="OS.VERSION">                         OS.VERSION               | String  | "0.0.0"       | UserAgent から求めた OS の [バージョン番号](#VERSIONS)です | [UserAgent][] |
+| <a name="OS.RELEASE_VERSION">                 OS.RELEASE_VERSION       | String  | "0.0.0"       | デバイスカタログから求めた端末発売時の OS の [バージョン番号](#VERSIONS)です | [Device][] |
+| <a name="OS.HIGHEST_VERSION">                 OS.HIGHEST_VERSION       | String  | "0.0.0"       | デバイスカタログから求めた最終アップデートの OS の [バージョン番号](#VERSIONS)です | [Device][] |
 
 ## CPU
 
@@ -199,7 +199,7 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | <a name="BROWSER.ENGINE">                     BROWSER.ENGINE               | String  | ""            | ブラウザのレンダリングエンジン名です。 <br/>Blink, Trident, Gecko, WebKit のいずれかです | [Browser][] |
 | <a name="BROWSER.MOBILE">                     BROWSER.MOBILE               | Boolean | false         | モバイルブラウザで true になります。<br />Android, iOS, Windows Phone で true になります | [Browser][] |
 | <a name="BROWSER.LANGUAGE">                   BROWSER.LANGUAGE             | String  | ""            | ブラウザの表示言語です。<br /> en, ja などになります| [Browser][] |
-| <a name="BROWSER.VERSION">                    BROWSER.VERSION              | String  | "0.0.0"       | UserAgent から求めた ブラウザの Major.Minor.Patch バージョン番号です | [Browser][] |
+| <a name="BROWSER.VERSION">                    BROWSER.VERSION              | String  | "0.0.0"       | UserAgent から求めた ブラウザの [バージョン番号](#VERSIONS)です | [Browser][] |
 
 <a name="BROWSER.FUNCTION">
 ### BROWSER.FUNCTION
@@ -235,10 +235,14 @@ iPhone や iPad などの iOS デバイスは、UserAgent から正しく DEVICE
 | true | "iPhone 4"  | Retina 対応で iPhone 5 より小さいディスプレイのデバイス ( iPhone 4, iPhone 4S ) |
 | true | "iPod touch 5" | Retina 対応の iPod デバイス (iPod touch 5, 最新の iPod touch) |
 
+<a name="VERSIONS">
 ## VERSIONS
 
-[OS.VERSION](#OS.VERSION), [OS.RELEASE_VERSION](#OS.RELEASE_VERSION), [OS.HIGHEST_VERSION](#OS.HIGHEST_VERSION), [BROWSER.VERSION](#BROWSER.VERSION) は "0.0.0" な文字列で格納しています。  
-数値で取得する場合は、 parseFloat() を使います。
+[OS.VERSION](#OS.VERSION), [OS.RELEASE_VERSION](#OS.RELEASE_VERSION), [OS.HIGHEST_VERSION](#OS.HIGHEST_VERSION), [BROWSER.VERSION](#BROWSER.VERSION) には、"1.2.3" といったバージョン番号が文字列で格納されています。
+
+"1.2.3" は、Major バージョンが 1, Minor バージョンが 2, Patch バージョンが 3 という意味になります。
+
+バージョン番号を数値(Major.Minor)として取り出す場合は、 parseFloat() を使ってください。
 
 ```js
 var spec = Device( UserAgent( Spec() ) );
@@ -265,3 +269,4 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 [UserAgent]:  https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 [Device]:  https://github.com/uupaa/Device.js/wiki/Device
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
+
