@@ -9,11 +9,11 @@ Spec.js, UserAgent.js, Device.js, Browser.js は、それぞれを組み合わ�
 1. [Spec](#Spec)() を実行すると、空の [SpecObject][] を生成して返します。
     - この段階の SpecObject には以下の情報が設定されています
     - [BROWSER.USER_AGENT](#BROWSER.USER_AGENT) に navigator.userAgent の情報を設定します
-2. [UserAgent][]( [SpecObject][] ) を実行すると、BROWSER.USER_AGENT の情報を元に、以下の情報を設定して返します。
+2. [UserAgent][]( SpecObject ) を実行すると、BROWSER.USER_AGENT の情報を元に、以下の情報を設定して返します。
     - [DEVICE.ID](#DEVICE.ID)
     - [OS.TYPE](#OS.TYPE)
     - [OS.VERSION](#OS.VERSION)
-3. [Device][]( [SpecObject][] ) を実行すると、[DEVICE.ID](#DEVICE.ID) の情報を元に、以下の情報を設定して返します。
+3. [Device][]( SpecObject ) を実行すると、[DEVICE.ID](#DEVICE.ID) の情報を元に、以下の情報を設定して返します。
     - [DEVICE.*](#DEVICE.BRAND)
     - [OS.*](#OS.TYPE)
     - [CPU.*](#CPU.TYPE)
@@ -22,7 +22,7 @@ Spec.js, UserAgent.js, Device.js, Browser.js は、それぞれを組み合わ�
     - [MEMORY.*](#MEMORY.RAM)
     - [DISPLAY.*](#DISPLAY.PPI)
     - [NETWORK.*](#NETWORK.3G)
-4. [Browser][]( [SpecObject][] ) を実行すると、ブラウザで利用可能な機能を検出し、以下の情報を設定して返します。
+4. [Browser][]( SpecObject ) を実行すると、ブラウザで利用可能な機能を検出し、以下の情報を設定して返します。
     - [BROWSER.FUNCTION.*](#BROWSER.FUNCTION)
 
 ```js
