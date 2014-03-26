@@ -98,83 +98,116 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 
 ## DEVICE
 
-| property                                                               | type    | default value | value     | setter             |
-|------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="DEVICE.ID">                          DEVICE.ID                | String  | ""     | DEVICE.ID です。<br /> DEVICE.MAYBE が true の場合は、代表的なデバイスの DEVICE.ID を格納しています | [UserAgent][] |
-| <a name="DEVICE.MAYBE">                       DEVICE.MAYBE             | Boolean | false  | DEVICE.ID が判別しきれない場合に true になります。 <br />iOS デバイスで true になる可能性があります | [Device][] |
-| <a name="DEVICE.BRAND">                       DEVICE.BRAND             | String  | ""     | 端末のブランド名またはメーカー名です。<br />Google, Apple, SONY, Nokia, MicroSoft, Nintendo ... になります。| [Device][] |
-| <a name="DEVICE.SOC">                         DEVICE.SOC               | String  | ""     | 端末に搭載されている System on chip(SoC)の型番です。<br /> MSM8974 や A5X といった値になります | [Device][]  |
-| <a name="DEVICE.GPS">                         DEVICE.GPS               | Boolean | false  | GPS搭載端末で true になります。GPSが省略されているデバイスが混在している場合は false になります | [Device][] |
-| <a name="DEVICE.INFO">                        DEVICE.INFO              | Object  | {}     | override.DEVICE_INFO の値です | [Spec][] |
+端末の ID や デバイスに関する情報です。
+
+| property                                                        | type    | default value | value     | setter             |
+|-----------------------------------------------------------------|---------|---------------|-----------|--------------------|
+| <a name="DEVICE.ID">                          ID                | String  | ""            | DEVICE.ID です。<br /> DEVICE.MAYBE が true の場合は、代表的なデバイスの DEVICE.ID を格納しています | [UserAgent][] |
+| <a name="DEVICE.MAYBE">                       MAYBE             | Boolean | false         | DEVICE.ID が判別しきれない場合に true になります。 <br />iOS デバイスで true になる可能性があります | [Device][] |
+| <a name="DEVICE.BRAND">                       BRAND             | String  | ""            | 端末のブランド名またはメーカー名です。<br />Google, Apple, SONY, Nokia, MicroSoft, Nintendo ... になります。| [Device][] |
+| <a name="DEVICE.SOC">                         SOC               | String  | ""            | 端末に搭載されている System on chip(SoC)の型番です。<br /> MSM8974 や A5X といった値になります | [Device][]  |
+| <a name="DEVICE.GPS">                         GPS               | Boolean | false         | GPS搭載端末で true になります。GPSが省略されているデバイスが混在している場合は false になります | [Device][] |
+| <a name="DEVICE.INFO">                        INFO              | Object  | {}            | override.DEVICE_INFO の値です | [Spec][] |
 
 ## OS
 
-| property                                                               | type    | default value | value     | setter             |
-|------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="OS.TYPE">                            OS.TYPE                  | String  | ""     | OS種別です。<br /> "Android", "iOS", "Windows Phone", "Windows", "Mac OS X", "Game" のいずれかになります | [UserAgent][] |
-| <a name="OS.VERSION">                         OS.VERSION.*             |         |        | UserAgent から求めた OS のバージョン番号です | [UserAgent][] |
-| <a name="OS.VERSION.MAJOR">                   OS.VERSION.MAJOR         | Integer | 0      | 〃 Major バージョン号です | [UserAgent][] |
-| <a name="OS.VERSION.MINOR">                   OS.VERSION.MINOR         | Integer | 0      | 〃 Minor バージョン番号です | [UserAgent][] |
-| <a name="OS.VERSION.PATCH">                   OS.VERSION.PATCH         | Integer | 0      | 〃Patch バージョン番号です | [UserAgent][] |
-| <a name="OS.VERSION.PRE.MAJOR">               OS.VERSION.PRE.MAJOR     | Integer | 0      | 端末発売時の OS の Major バージョン番号です | [Device][] |
-| <a name="OS.VERSION.PRE.MINOR">               OS.VERSION.PRE.MINOR     | Integer | 0      | 〃 Minor バージョン番号です | [Device][] |
-| <a name="OS.VERSION.PRE.PATCH">               OS.VERSION.PRE.PATCH     | Integer | 0      | 〃 Patch バージョン番号です | [Device][] |
-| <a name="OS.VERSION.HIGHEST.MAJOR">           OS.VERSION.HIGHEST.MAJOR | Integer | 0      | 最終アップデートの OS の Major バージョン番号です | [Device][] |
-| <a name="OS.VERSION.HIGHEST.MINOR">           OS.VERSION.HIGHEST.MINOR | Integer | 0      | 〃 Minor バージョン番号です | [Device][] |
-| <a name="OS.VERSION.HIGHEST.PATCH">           OS.VERSION.HIGHEST.PATCH | Integer | 0      | 〃 Patch バージョン番号です | [Device][] |
+端末の OS に関する情報です。
 
-## CPU, GPU, MEMORY
+| property                                                            | type    | default value | value     | setter             |
+|---------------------------------------------------------------------|---------|---------------|-----------|--------------------|
+| <a name="OS.TYPE">                            TYPE                  | String  | ""            | OS種別です。<br /> "Android", "iOS", "Windows Phone", "Windows", "Mac OS X", "Firefox OS", "Game" のいずれかになります | [UserAgent][] |
+| <a name="OS.VERSION.MAJOR">                   VERSION.MAJOR         | Integer | 0             | UserAgent から求めた OS の Major バージョン号です | [UserAgent][] |
+| <a name="OS.VERSION.MINOR">                   VERSION.MINOR         | Integer | 0             | UserAgent から求めた OS の Minor バージョン番号です | [UserAgent][] |
+| <a name="OS.VERSION.PATCH">                   VERSION.PATCH         | Integer | 0             | UserAgent から求めた OS のPatch バージョン番号です | [UserAgent][] |
+| <a name="OS.VERSION.PRE.MAJOR">               VERSION.PRE.MAJOR     | Integer | 0             | 端末発売時の OS の Major バージョン番号です | [Device][] |
+| <a name="OS.VERSION.PRE.MINOR">               VERSION.PRE.MINOR     | Integer | 0             | 端末発売時の OS の Minor バージョン番号です | [Device][] |
+| <a name="OS.VERSION.PRE.PATCH">               VERSION.PRE.PATCH     | Integer | 0             | 端末発売時の OS の Patch バージョン番号です | [Device][] |
+| <a name="OS.VERSION.HIGHEST.MAJOR">           VERSION.HIGHEST.MAJOR | Integer | 0             | 最終アップデートの OS の Major バージョン番号です | [Device][] |
+| <a name="OS.VERSION.HIGHEST.MINOR">           VERSION.HIGHEST.MINOR | Integer | 0             | 最終アップデートの OS の Minor バージョン番号です | [Device][] |
+| <a name="OS.VERSION.HIGHEST.PATCH">           VERSION.HIGHEST.PATCH | Integer | 0             | 最終アップデートの OS の Patch バージョン番号です | [Device][] |
 
-| property                                                               | type    | default value | value     | setter             |
-|------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="CPU.TYPE">                           CPU.TYPE                 | String  | ""     | CPU 種別です。 ARM, ARM64, ATOM のいずれかになります | [Device][] |
-| <a name="CPU.CLOCK">                          CPU.CLOCK                | Number  | 0.0    | CPU クロックの値です。単位は GHzです | [Device][] |
-| <a name="CPU.CORES">                          CPU.CORES                | Integer | 0      | CPU コア数です。2 がデュアル, 4 はクアッドコアになります | [Device][] |
-| <a name="CPU.SIMD">                           CPU.SIMD                 | Boolean | false  | SIMD(NEON) をサポートしている場合に true になります。 <br /> Tegra2 では false です | [Device][] |
-| <a name="GPU.TYPE">                           GPU.TYPE                 | String  | ""     | GPU 種別です。<br /> "Adreno", "Tegra", "Tegra2", "PowerVR", "Mali", "Immersion" のいずれかになります。 <br /> Tegra3 以降は "Tegra" になります | [Device][] |
-| <a name="GPU.ID">                             GPU.ID                   | String  | ""     | GPU ID です | [Device][] |
-| <a name="INPUT.TOUCH">                        INPUT.TOUCH              | Boolean | false  | タッチパネル搭載端末で true になります | [Device][] |
-| <a name="INPUT.TOUCHES">                      INPUT.TOUCHES            | Integer | 0      | 同時に認識するタッチポイントの数です。<br />5なら五本の指を同時にトラッキングできます。<br />  [AndroidBrowser 4.0 未満であれば、この値は常に 1 になります](https://code.google.com/p/android/issues/detail?id=11909) | [Device][] |
-| <a name="MEMORY.RAM">                         MEMORY.RAM               | Integer | 0      | 端末に搭載されている RAM サイズです。単位は MB です | [Device][] |
+## CPU
+
+端末の CPU に関する情報です。
+
+| property                                                           | type    | default value | value     | setter             |
+|--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
+| <a name="CPU.TYPE">                           TYPE                 | String  | ""            | CPU 種別です。 ARM, ARM64, ATOM のいずれかになります | [Device][] |
+| <a name="CPU.CLOCK">                          CLOCK                | Number  | 0.0           | CPU クロックの値です。単位は GHzです | [Device][] |
+| <a name="CPU.CORES">                          CORES                | Integer | 0             | CPU コア数です。2 がデュアル, 4 はクアッドコアになります | [Device][] |
+| <a name="CPU.SIMD">                           SIMD                 | Boolean | false         | SIMD(NEON) をサポートしている場合に true になります。 <br /> Tegra 2 では false です | [Device][] |
+
+## GPU
+
+端末の GPU に関する情報です。
+
+| property                                                           | type    | default value | value     | setter             |
+|--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
+| <a name="GPU.TYPE">                           TYPE                 | String  | ""            | GPU 種別です。<br /> "Adreno", "Tegra", "PowerVR", "Mali", "Immersion", ... になります。 <br /> Tegra3 以降は "Tegra" になります | [Device][] |
+| <a name="GPU.ID">                             ID                   | String  | ""            | GPU ID です | [Device][] |
+
+## INPUT
+
+端末のインプットデバイスに関する情報です。
+
+| property                                                           | type    | default value | value     | setter             |
+|--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
+| <a name="INPUT.TOUCH">                        TOUCH                | Boolean | false         | タッチパネル搭載端末で true になります | [Device][] |
+| <a name="INPUT.TOUCHES">                      TOUCHES              | Integer | 0             | 同時に認識するタッチポイントの数です。<br />5なら五本の指を同時にトラッキングできます。<br />  [AndroidBrowser 4.0 未満であれば、この値は常に 1 になります](https://code.google.com/p/android/issues/detail?id=11909) | [Device][] |
+
+## MEMORY
+
+端末のメモリに関する情報です。
+
+| property                                                           | type    | default value | value     | setter             |
+|--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
+| <a name="MEMORY.RAM">                         RAM                  | Integer | 0             | 端末に搭載されている RAM サイズです。単位は MB です | [Device][] |
 
 ## DISPLAY
 
-| property                                                               | type    | default value | value     | setter             |
-|------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="DISPLAY.PPI">                        DISPLAY.PPI              | Integer | 0      | Pixel Per Inch の値です。この値が大きいほど高精細になります | [Device][] |
-| <a name="DISPLAY.DPR">                        DISPLAY.DPR              | Integer | 0      | Device Pixel Ratio (`window.devicePixelRatio`) の値です。 <br />Nexus 7 では近似値になります | [Device][] |
-| <a name="DISPLAY.INCH">                       DISPLAY.INCH             | Number  | 0.0    | ディスプレイサイズです。<br />UIやレイアウトを切り替える指標に使えます | [Device][] |
-| <a name="DISPLAY.LONG">                       DISPLAY.LONG             | Integer | 0      | ディスプレイの長辺の値(long edge)です。単位は Pixel です。 <br />縦または横の大きいほうの値になります | [Device][] |
-| <a name="DISPLAY.SHORT">                      DISPLAY.SHORT            | Integer | 0      | ディスプレイの短辺の値(short edge)です。単位は Pixel です。 <br />縦または横の小さいほうの値になります | [Device][] |
+端末のディスプレイに関する情報です。
+
+| property                                                           | type    | default value | value     | setter             |
+|--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
+| <a name="DISPLAY.PPI">                        PPI                  | Integer | 0             | Pixel Per Inch の値です。この値が大きいほど高精細になります | [Device][] |
+| <a name="DISPLAY.DPR">                        DPR                  | Integer | 0             | Device Pixel Ratio (`window.devicePixelRatio`) の値です。 <br />Nexus 7 では近似値になります | [Device][] |
+| <a name="DISPLAY.INCH">                       INCH                 | Number  | 0.0           | ディスプレイサイズです。<br />UIやレイアウトを切り替える指標に使えます | [Device][] |
+| <a name="DISPLAY.LONG">                       LONG                 | Integer | 0             | ディスプレイの長辺の値(long edge)です。単位は Pixel です。 <br />縦または横の大きいほうの値になります | [Device][] |
+| <a name="DISPLAY.SHORT">                      SHORT                | Integer | 0             | ディスプレイの短辺の値(short edge)です。単位は Pixel です。 <br />縦または横の小さいほうの値になります | [Device][] |
 
 ## NETWORK
 
-| property                                                               | type    | default value | value     | setter             |
-|------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="NETWORK.3G">                         NETWORK.3G               | Boolean | false  | 端末に 3G が搭載されている場合に true になります   | [Device][] |
-| <a name="NETWORK.LTE">                        NETWORK.LTE              | Boolean | false  | 端末に LTE が搭載されている場合に true になります  | [Device][] |
-| <a name="NETWORK.NFC">                        NETWORK.NFC              | Boolean | false  | 端末に NFC が搭載されている場合に true になります  | [Device][] |
-| <a name="NETWORK.WIFI">                       NETWORK.WIFI             | Boolean | false  | 端末に WiFi が搭載されている場合に true になります | [Device][] |
-| <a name="NETWORK.BT">                         NETWORK.BT               | Boolean | false  | 端末に Bluetooth が搭載されている場合に true になります | [Device][] |
-| <a name="NETWORK.BTLE">                       NETWORK.BTLE             | Boolean | false  | 端末に Bluetooth low energy の機能が搭載されている場合に true になります | [Device][] |
-| <a name="NETWORK.CONNECTION.MAX">             NETWORK.CONNECTION.MAX   | Boolean | false  | ブラウザが同時にリクエストできるコネクションの最大値( Max Connection )です | [Browser][] |
-| <a name="NETWORK.CONNECTION.HOST">            NETWORK.CONNECTION.HOST  | Boolean | false  | Host毎に同時にリクエストできるコネクションの最大値( Connection per host) です | [Browser][] |
+端末で利用できるネットワークに関する情報です。
+
+| property                                                           | type    | default value | value     | setter             |
+|--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
+| <a name="NETWORK.3G">                         3G                   | Boolean | false         | 端末に 3G が搭載されている場合に true になります   | [Device][] |
+| <a name="NETWORK.LTE">                        LTE                  | Boolean | false         | 端末に LTE が搭載されている場合に true になります  | [Device][] |
+| <a name="NETWORK.NFC">                        NFC                  | Boolean | false         | 端末に NFC が搭載されている場合に true になります  | [Device][] |
+| <a name="NETWORK.WIFI">                       WIFI                 | Boolean | false         | 端末に WiFi が搭載されている場合に true になります | [Device][] |
+| <a name="NETWORK.BT">                         BT                   | Boolean | false         | 端末に Bluetooth が搭載されている場合に true になります | [Device][] |
+| <a name="NETWORK.BTLE">                       BTLE                 | Boolean | false         | 端末に Bluetooth low energy の機能が搭載されている場合に true になります | [Device][] |
+| <a name="NETWORK.CONNECTION.MAX">             CONNECTION.MAX       | Boolean | false         | ブラウザが同時にリクエストできるコネクションの最大値( Max Connection )です | [Browser][] |
+| <a name="NETWORK.CONNECTION.HOST">            CONNECTION.HOST      | Boolean | false         | Host毎に同時にリクエストできるコネクションの最大値( Connection per host) です | [Browser][] |
 
 ## BROWSER
 
-| property                                                               | type    | default value | value     | setter             |
-|------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="BROWSER.USER_AGENT">                 BROWSER.USER_AGENT       | String  | ""     | override.USER_AGENT または navigator.userAgent の値です | [Spec][] |
-| <a name="BROWSER.NAME">                       BROWSER.NAME             | String  | ""     | ブラウザ名です。<br />Chrome, Chromium(S Browser), Firfox, AndroidBrowser, IE, Safari, WebKit のいずれかです | [Browser][] |
-| <a name="BROWSER.ENGINE">                     BROWSER.ENGINE           | String  | ""     | ブラウザのレンダリングエンジン名です。 <br/>Blink, Trident, Gecko, WebKit のいずれかです | [Browser][] |
-| <a name="BROWSER.MOBILE">                     BROWSER.MOBILE           | Boolean | false  | モバイルブラウザで true になります。<br />Android or iOS or Windows Phone で true になります | [Browser][] |
-| <a name="BROWSER.LANGUAGE">                   BROWSER.LANGUAGE         | String  | ""     | ブラウザの表示言語です。<br /> en, ja などになります| [Browser][] |
-| <a name="BROWSER.VERSION">                    BROWSER.VERSION          |         |        | UserAgent から求めた ブラウザのバージョン番号です | [Browser][] |
-| <a name="BROWSER.VERSION.MAJOR">              BROWSER.VERSION.MAJOR    | Integer | 0      | 〃 Major バージョン番号です | [Browser][] |
-| <a name="BROWSER.VERSION.MINOR">              BROWSER.VERSION.MINOR    | Integer | 0      | 〃 Minor バージョン番号です | [Browser][] |
-| <a name="BROWSER.VERSION.PATCH">              BROWSER.VERSION.PATCH    | Integer | 0      | 〃 Patch バージョン番号です | [Browser][] |
+ブラウザの機能に関する情報です。
+
+| property                                                           | type    | default value | value     | setter             |
+|--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
+| <a name="BROWSER.USER_AGENT">                 USER_AGENT           | String  | ""            | override.USER_AGENT または navigator.userAgent の値です | [Spec][] |
+| <a name="BROWSER.NAME">                       NAME                 | String  | ""            | ブラウザ名です。<br />Chrome, Chromium(S Browser), Firfox, AndroidBrowser, IE, Safari, WebKit のいずれかです | [Browser][] |
+| <a name="BROWSER.ENGINE">                     ENGINE               | String  | ""            | ブラウザのレンダリングエンジン名です。 <br/>Blink, Trident, Gecko, WebKit のいずれかです | [Browser][] |
+| <a name="BROWSER.MOBILE">                     MOBILE               | Boolean | false         | モバイルブラウザで true になります。<br />Android or iOS or Windows Phone で true になります | [Browser][] |
+| <a name="BROWSER.LANGUAGE">                   LANGUAGE             | String  | ""            | ブラウザの表示言語です。<br /> en, ja などになります| [Browser][] |
+| <a name="BROWSER.VERSION.MAJOR">              VERSION.MAJOR        | Integer | 0             | UserAgent から求めた ブラウザの Major バージョン番号です | [Browser][] |
+| <a name="BROWSER.VERSION.MINOR">              VERSION.MINOR        | Integer | 0             | UserAgent から求めた ブラウザの Minor バージョン番号です | [Browser][] |
+| <a name="BROWSER.VERSION.PATCH">              VERSION.PATCH        | Integer | 0             | UserAgent から求めた ブラウザの Patch バージョン番号です | [Browser][] |
 
 ### BROWSER.FUNCTION
+
+ブラウザで利用可能な機能の一覧です。
 
 | property                                                               | type    | default value | value     | setter             |
 |------------------------------------------------------------------------|---------|---------------|-----------|--------------------|
