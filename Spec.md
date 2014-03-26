@@ -2,9 +2,9 @@
 
 Spec.js は、[UserAgent.js][], [Device.js][], [Browser.js][] と連携して動作するライブラリです。  
 
-Mobile WebApplication を構築すると、モバイルデバイスの情報(メモリや CPU のコア数など)が欲しくなりますが、ブラウザからこれらの情報は取得することができません。
+Mobile WebApplication を構築すると、モバイルデバイスの情報(メモリや CPU のコア数など)が欲しくなりますが、通常の方法では取得できません。
 
-Spec.js, UserAgent.js, Device.js, Browser.js を組み合わせて使うことで、端末のスペック情報や、ブラウザで利用できる機能の一覧といった、ブラウザからは取得できない情報を提供します。
+Spec.js, UserAgent.js, Device.js, Browser.js を組み合わせて使うことで、端末のスペックや、ブラウザで利用できる機能の一覧といった貴重な情報を提供します。
 
 # 使い方
 
