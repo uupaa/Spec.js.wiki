@@ -14,16 +14,16 @@ Spec.js, UserAgent.js, Device.js, Browser.js は、それぞれを組み合わ�
     - [OS.TYPE](#OS.TYPE)
     - [OS.VERSION](#OS.VERSION)
 3. [Device][]( [SpecObject][] ) を実行すると、[DEVICE.ID](#DEVICE.ID) の情報を元に、以下の情報を設定して返します。
-    - [DEVICE](#DEVICE.BRAND)
-    - [OS](#OS.TYPE)
-    - [CPU](#CPU.TYPE)
-    - [GPU](#GPU.TYPE)
-    - [INPUT](#INPUT.TOUCH)
-    - [MEMORY](#MEMORY.RAM)
-    - [DISPLAY](#DISPLAY.PPI)
-    - [NETWORK](#NETWORK.3G)
+    - [DEVICE.*](#DEVICE.BRAND)
+    - [OS.*](#OS.TYPE)
+    - [CPU.*](#CPU.TYPE)
+    - [GPU.*](#GPU.TYPE)
+    - [INPUT.*](#INPUT.TOUCH)
+    - [MEMORY.*](#MEMORY.RAM)
+    - [DISPLAY.*](#DISPLAY.PPI)
+    - [NETWORK.*](#NETWORK.3G)
 4. [Browser][]( [SpecObject][] ) を実行すると、ブラウザで利用可能な機能を検出し、以下の情報を設定して返します。
-    - [BROWSER.FUNCTION](#BROWSER.FUNCTION)
+    - [BROWSER.FUNCTION.*](#BROWSER.FUNCTION)
 
 ```js
 var spec = Browser( Device( UserAgent( Spec() ) ) );
