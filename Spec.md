@@ -184,6 +184,7 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | <a name="NETWORK.CONNECTION.MAX">             CONNECTION.MAX       | Boolean | false         | ブラウザが同時にリクエストできるコネクションの最大値( Max Connection )です | [Browser][] |
 | <a name="NETWORK.CONNECTION.HOST">            CONNECTION.HOST      | Boolean | false         | Host毎に同時にリクエストできるコネクションの最大値( Connection per host) です | [Browser][] |
 
+<a name="BROWSER">
 ## BROWSER
 
 ブラウザの機能に関する情報です。
@@ -197,6 +198,7 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | <a name="BROWSER.LANGUAGE">                   LANGUAGE             | String  | ""            | ブラウザの表示言語です。<br /> en, ja などになります| [Browser][] |
 | <a name="BROWSER.VERSION">                    VERSION              | String  | "0.0.0"       | UserAgent から求めた ブラウザの Major.Minor.Patch バージョン番号です | [Browser][] |
 
+<a name="BROWSER.FUNCTION">
 ### BROWSER.FUNCTION
 
 ブラウザで利用可能な機能の一覧です。
