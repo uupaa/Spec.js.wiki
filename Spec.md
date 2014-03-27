@@ -26,7 +26,6 @@ Spec.js, UserAgent.js, Device.js, Browser.js を組み合わせて使うこと�
     - [NETWORK](#NETWORK.3G)
 4. [Browser][]( SpecObject ) を実行すると、ブラウザで利用可能な機能を検出し、以下の情報を設定して返します。
     - [BROWSER](#BROWSER)
-    - [FUNCTION](#FUNCTION)
 
 ```js
 var spec = Browser( Device( UserAgent( Spec() ) ) );
@@ -237,11 +236,7 @@ navigator.userAgent が取得できない環境(Node.js) では、Spec({ USER_AG
 ブラウザで利用可能な機能の一覧です。
 
 | property                                                           | type    | default value | value     | setter             |
-|--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="FUNCTION.WEB_AUDIO.READY">           FUNCTION.WEB_AUDIO.READY      | Boolean | false         | WebAudio が利用可能で true になります | [Browser][] |
-| <a name="FUNCTION.WEB_AUDIO.FORMAT">          FUNCTION.WEB_AUDIO.FORMAT     | String  | ""            | WebAudio で利用可能なフォーマット("MP4", "MP3", "OGG")の一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser][] |
-| <a name="FUNCTION.AUDIO.READY">               FUNCTION.AUDIO.READY          | Boolean | false         | Audio が利用可能で true になります | [Browser][] |
-| <a name="FUNCTION.AUDIO.FORMAT">              FUNCTION.AUDIO.FORMAT         | String  | ""            | Audio で利用可能なフォーマット("MP4", "MP3", "OGG")の一覧がスペース区切りの文字列で格納されます。<br />例: "MP4 MP3 OGG" | [Browser][] |
+|--------------------------------------------------------------------|---------|---------------|-----------| [Browser][] |
 | <a name="FUNCTION.WEB_STORAGE.READY">         FUNCTION.WEB_STORAGE.READY    | Boolean | false         | WebStorage が利用可能で true になります | [Browser][] |
 | <a name="FUNCTION.WEB_SQL.READY">             FUNCTION.WEB_SQL.READY        | Boolean | false         | WebSQL が利用可能で true になります | [Browser][] |
 
