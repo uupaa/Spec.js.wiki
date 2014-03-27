@@ -8,10 +8,9 @@ Spec.js, UserAgent.js, Device.js, Browser.js を組み合わせて使うこと�
 
 # SpecObject の使い方
 
-1. [Spec](#Spec)() を実行すると、新たに [SpecObject][] を生成して返します。
-    - 生成した SpecObject には以下の値が設定されています
-    - [BROWSER.USER_AGENT](#BROWSER.USER_AGENT) に navigator.userAgent の値を設定します。この値は override.USER_AGENT を指定することで上書きできます。
-    - [DEVICE.INFO](#DEVICE.INFO) に 空オブジェクトを設定します。この値は override.DEVICE_INFO を指定することで上書きできます。
+1. [Spec](#Spec)() を実行すると、新たに [SpecObject][] を生成し、以下の項目を設定した状態で返します。
+    - [BROWSER.USER_AGENT](#BROWSER.USER_AGENT)
+    - [DEVICE.INFO](#DEVICE.INFO)
 2. [UserAgent][]( SpecObject ) を実行すると、BROWSER.USER_AGENT の情報を元に、以下の項目を設定します。
     - [DEVICE.ID](#DEVICE.ID)
     - [OS.TYPE](#OS.TYPE)
@@ -106,7 +105,7 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | <a name="DEVICE.MAYBE">                       DEVICE.MAYBE             | Boolean | false         | DEVICE.ID が判別しきれない場合に true になります | [Device][] |
 | <a name="DEVICE.BRAND">                       DEVICE.BRAND             | String  | ""            | 端末のブランド名またはメーカー名です。<br />Google, Apple, SONY, Nokia, MicroSoft, Nintendo ... などの値になります。| [Device][] |
 | <a name="DEVICE.SOC">                         DEVICE.SOC               | String  | ""            | 端末に搭載されている System on chip(SoC)の型番です。<br /> MSM8974 や A5X といった値になります | [Device][]  |
-| <a name="DEVICE.INFO">                        DEVICE.INFO              | Object  | {}            | Spec() の第二引数で指定した override.DEVICE_INFO の値です | [Spec][] |
+| <a name="DEVICE.INFO">                        DEVICE.INFO              | Object  | {}            | Spec({ DEVICE_INFO: ... }) の値です | [Spec][] |
 
 ### DEVICE.MAYBE
 
@@ -219,9 +218,11 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 
 ブラウザの機能に関する情報です。
 
+navigator.userAgent が取得できない環境(Node.js) では、Spec({ USER_AGENT: ... }) を指定した状態で SpecObject を作成します。
+
 | property                                                           | type    | default value | value     | setter             |
 |--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="BROWSER.USER_AGENT">                 BROWSER.USER_AGENT   | String  | ""            | navigator.userAgent または override.USER_AGENT の値です | [Spec][] |
+| <a name="BROWSER.USER_AGENT">                 BROWSER.USER_AGENT   | String  | ""            | navigator.userAgent または Spec({ USER_AGENT: ... }) の値です | [Spec][] |
 | <a name="BROWSER.NAME">                       BROWSER.NAME         | String  | ""            | ブラウザ名です。<br />Chrome, Chromium, Firfox, AndroidBrowser, IE, Safari, WebKit のいずれかです | [Browser][] |
 | <a name="BROWSER.ENGINE">                     BROWSER.ENGINE       | String  | ""            | ブラウザのレンダリングエンジン名です。 <br/>Blink, Trident, Gecko, WebKit のいずれかです | [Browser][] |
 | <a name="BROWSER.MOBILE">                     BROWSER.MOBILE       | Boolean | false         | モバイルブラウザで true になります。<br />Android, iOS, Windows Phone で true になります | [Browser][] |
