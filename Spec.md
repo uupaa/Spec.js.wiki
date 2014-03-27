@@ -68,7 +68,7 @@ function Spec(override) { // @arg Object(= null): { USER_AGENT, DEVICE_INFO }
 }
 ```
 
-override には、ブラウザ以外の環境でテストするためのパラメタを指定できます。
+override はテスト用です。実行環境をエミュレートすることができます。  
 
 | property              | type   | default value       |            |
 |-----------------------|--------|---------------------|------------|
