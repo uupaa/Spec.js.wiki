@@ -236,7 +236,7 @@ navigator.userAgent が取得できない環境(Node.js) では、Spec({ USER_AG
 ブラウザで利用可能な機能の一覧です。
 
 | property                                                           | type    | default value | value     | setter             |
-|--------------------------------------------------------------------|---------|---------------|-----------| [Browser][] |
+|--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
 | <a name="FUNCTION.WEB_STORAGE.READY">         FUNCTION.WEB_STORAGE.READY    | Boolean | false         | WebStorage が利用可能で true になります | [Browser][] |
 | <a name="FUNCTION.WEB_SQL.READY">             FUNCTION.WEB_SQL.READY        | Boolean | false         | WebSQL が利用可能で true になります | [Browser][] |
 
