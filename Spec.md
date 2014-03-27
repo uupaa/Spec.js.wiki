@@ -76,7 +76,7 @@ override はテスト用です。実行環境をエミュレートすること�
 | override.DEVICE_INFO  | Object | {}                  | 環境エミュレート用の情報を指定します |
 
 ```js
-DEVICE_INFO = {
+var DEVICE_INFO = {
     screen: {
         width: Number,          // window.screen.width の値を上書きします (UserAgent.js が参照します)
         height: Number          // window.screen.height の値を上書きします (UserAgent.js が参照します)
@@ -86,7 +86,9 @@ DEVICE_INFO = {
         language: String,       // navigator.language の値を上書きします (Browser.js が参照します)
         browserLanguage: String // navigator.browserLanguage の値を上書きします (Browser.js が参照します)
     }
-}
+};
+
+Spec({ DEVICE_INFO: DEVICE_INFO });
 ```
 
 
