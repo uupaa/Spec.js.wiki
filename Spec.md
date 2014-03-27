@@ -230,15 +230,6 @@ navigator.userAgent が取得できない環境(Node.js) では、Spec({ USER_AG
 | <a name="BROWSER.LANGUAGE">                   BROWSER.LANGUAGE     | String  | ""            | ブラウザの表示言語です。<br /> en, ja などになります| [Browser][] |
 | <a name="BROWSER.VERSION">                    BROWSER.VERSION      | String  | "0.0.0"       | UserAgent から求めた ブラウザの [バージョン番号](#VERSIONS)です | [Browser][] |
 
-<a name="FUNCTION">
-## FUNCTION
-
-ブラウザで利用可能な機能の一覧です。
-
-| property                                                           | type    | default value | value     | setter             |
-|--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="FUNCTION.WEB_STORAGE.READY">         FUNCTION.WEB_STORAGE.READY    | Boolean | false         | WebStorage が利用可能で true になります | [Browser][] |
-| <a name="FUNCTION.WEB_SQL.READY">             FUNCTION.WEB_SQL.READY        | Boolean | false         | WebSQL が利用可能で true になります | [Browser][] |
 
 スペックが不明な場合や、情報が不足している箇所は、デフォルト値のままになります。
 
