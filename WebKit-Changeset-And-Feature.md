@@ -221,12 +221,14 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
     - [未検証] http://trac.webkit.org/changeset/155008 Structured clone アルゴリズムが ES6::Map と ES6::Set をサポートしました (WebKit 537.69)
     - [未検証] http://trac.webkit.org/changeset/154992 XHR.responseType = "json" を実装しました (WebKit 537.68)
     - [未検証] navigator.hardwareConcurrency が実装されました。ENABLE_NAVIGATOR_HWCONCURRENCY でガードされています
+
         ```js
         var concurrency = navigator.hardwareConcurrency;
         if (concurrency > 0) {
             alert("navigator.hardwareConcurrency = " + concurrency);
         }
         ```
+
     - [未検証] Web Timing API が実装されました。ENABLE_WEB_TIMING でガードされています
     - [未検証] IndexedDB が実装されました。ENABLE_INDEXED_DATABASE でガードされています
         - Indexed DB のバックエンドは SQLite で実装されています(Blink の IndexedDB のバッエンドは LevelDB で実装されています)
@@ -1024,8 +1026,8 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
 
 ### UI
 - WebKit 538.38
-    - アドレスバーにIPアドレスを入力可能になりました
-        - iOS 6 では出来ていましたが、iOS 7 では http://192.168.1.1 の形で入力しないとアクセスできずデグレードしていました
+    - iOS 8 β1 ではアドレスバーにIPアドレスを直接入力可能になりました
+        - iOS 6 では正しく機能していたのですが、iOS 7 では http://192.168.1.1 の形で入力しないとアクセスできませんでした
     - http://trac.webkit.org/changeset/169245 [iOS][WK2] Add support for minimal-ui viewports
     - http://trac.webkit.org/changeset/167916 [UI][iOS][WK2] Restore the scroll position and scale from the HistoryItem (mostly)
     - http://trac.webkit.org/changeset/167517 [UI] REGRESSION ([r155700](http://trac.webkit.org/changeset/155700)): Pasting an image into content-editable regions is broken.
