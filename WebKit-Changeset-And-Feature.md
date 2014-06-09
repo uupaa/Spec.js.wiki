@@ -1,4 +1,3 @@
-
 ## WebKit Changeset and feature
 
 このエントリは、[WebKit Changeset](http://trac.webkit.org/) から得られる情報をぎゅっと濃縮したものです。
@@ -26,13 +25,14 @@ tag が付けられたバージョンを列挙するには、 http://trac.webkit
 Mobile Safari は iOS のメジャーバージョンアップ(iOS 6 → iOS 7)のタイミングで機能追加が行われ、
 マイナーバージョンアップ(iOS 7.0 → iOS 7.1)のタイミングでは、機能追加はほぼ行われません。
 
-iOS 8 や iOS 9 の Mobile Safari がどのような機能を搭載してくるかは、2014-07 や 2015-07 のどこかで決定されるようです。
-どのような機能が実装されるかは、Changeset をトレースすることである程度垣間見ることが可能です。
+iOS デバイスに搭載される Mobile Safari (WebKit)のバージョンは、デバイスが発売されるおよそ2ヶ月前のものになります(iOS 8 なら 2014-07, iOS 9 なら 2015-07 頃のバージョンになります)。
+
+このような状況にあるため、新しく発売される iPhone にどのような機能が実装されるかは、WebKit Changeset を watch することである程度の予測を立てる事ができます
 
 
-## コンパイルフラグと、そこから推測される機能について
+## コンパイルフラグ(feature define)と、そこから推測される機能について
 
-WebKit では、仕様や実装が安定するまでの間は、試験的な機能をコンパイルフラグ(feature define)を伴った形で実装しています。
+WebKit では、仕様や実装が安定するまでの間は、試験的な機能をコンパイルフラグを伴った形で実装しています。
 
 コンパイルフラグがOFFになっていると、リポジトリ上では機能が実装されているように見えても、実機では利用できません。  
 リリース直前で(不幸にも)不具合が発覚した場合はコンパイルフラグが OFF の状態でリリースされる事があります。
@@ -1141,4 +1141,3 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
     - http://trac.webkit.org/changeset/148439 Schedule rendering at regular interval (60fps)
     - http://trac.webkit.org/changeset/147470 [Skia] Enable GPU-accelerated Skia path for FEComposite filter.
     - http://trac.webkit.org/changeset/144043 Implement JIT on Windows 64 bits
-
