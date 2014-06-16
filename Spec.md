@@ -1,21 +1,20 @@
 # Spec.js
 
-Spec.js は、[UserAgent.js][], [Device.js][], [Browser.js][] と連携して動作するライブラリです。  
+Spec.js は、[Device.js][], [Browser.js][] と連携して動作するライブラリです。  
 
 Mobile WebApplication を構築すると、モバイルデバイスの情報(メモリや CPU のコア数など)が欲しくなりますが、通常の方法では取得できません。
 
-Spec.js, UserAgent.js, Device.js, Browser.js を組み合わせて使うことで、端末のハードウェアスペックや、ブラウザで利用可能な機能の一覧といった貴重な情報を提供します。
+Spec.js, Device.js, Browser.js を組み合わせて使うことで、端末のハードウェアスペックや、ブラウザで利用可能な機能の一覧といった貴重な情報を提供します。
 
 # SpecObject の使い方
 
 1. [Spec](#Spec)() を実行すると、新たに [SpecObject][] を生成し、以下の項目を設定した状態で返します。
     - [BROWSER.USER_AGENT](#BROWSER.USER_AGENT)
     - [DEVICE.INFO](#DEVICE.INFO)
-2. [UserAgent][]( SpecObject ) を実行すると、BROWSER.USER_AGENT の情報を元に、以下の項目を設定します。
     - [DEVICE.ID](#DEVICE.ID)
     - [OS.TYPE](#OS.TYPE)
     - [OS.VERSION](#OS.VERSION)
-3. [Device][]( SpecObject ) を実行すると、[DEVICE.ID](#DEVICE.ID) の情報を元に、以下の情報を設定して返します。
+2. [Device][]( SpecObject ) を実行すると、[DEVICE.ID](#DEVICE.ID) の情報を元に、以下の情報を設定して返します。
     - [DEVICE](#DEVICE.BRAND)
     - [OS](#OS.TYPE)
     - [CPU](#CPU.TYPE)
@@ -24,17 +23,17 @@ Spec.js, UserAgent.js, Device.js, Browser.js を組み合わせて使うこと�
     - [MEMORY](#MEMORY.RAM)
     - [DISPLAY](#DISPLAY.PPI)
     - [NETWORK](#NETWORK.3G)
-4. [Browser][]( SpecObject ) を実行すると、ブラウザで利用可能な機能を検出し、以下の情報を設定して返します。
+3. [Browser][]( SpecObject ) を実行すると、ブラウザで利用可能な機能を検出し、以下の情報を設定して返します。
     - [BROWSER](#BROWSER)
 
 ```js
-var spec = Browser( Device( UserAgent( Spec() ) ) );
+var spec = Browser( Device( Spec() ) );
 
 console.log( spec.DEVICE.ID ); // "iPhone 5s"
 ```
 
 ```js
-var spec = Browser( Device( UserAgent( Spec() ) ) );
+var spec = Browser( Device( Spec() ) );
 
 if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
     if (spec.BROWSER.ENGINE === "Blink" && parseFloat(spec.BROWSER.VERSION) > 32) {
@@ -51,47 +50,47 @@ Spec(override:Object = null):[SpecObject][] は、SpecObject を生成し返し�
 
 
 ```js
-function Spec(override) { // @arg Object(= null): { USER_AGENT, DEVICE_INFO }
-                          //   override.USER_AGENT - String(= navigator.userAgent): override user agent.
-                          //   override.DEVICE_INFO - Object(= {}): override device info. { screen, devicePixelRatio, ... }
-                          // @ret SpecObject: { DEVICE, OS, CPU, GPU, INPUT,
-                          //                    MEMORY, DISPLAY, NETWORK, BROWSER, FUNCTION }
-                          // @help: Spec
-                          // @desc: Create SpecObject.
+function Spec(override) { // @arg Object = {} - { USER_AGENT, SCREEN_WIDTH, SCREEN_HEIGHT, DEVICE_PIXEL_RATIO }
+                          // @override.USER_AGENT String = ""
+                          // @override.SCREEN_WIDTH Integer = 0
+                          // @override.SCREEN_HEIGHT Integer = 0
+                          // @override.DEVICE_PIXEL_RATIO Number = 1
+                          // @ret SpecObject - { DEVICE, OS, CPU, GPU, INPUT,
+                          //                     MEMORY, DISPLAY, NETWORK, BROWSER }
+                          // @desc Create SpecObject.
+//{@dev
+    $valid($type(override, "Object|omit"), Spec, "override");
+    $valid($keys(override, "USER_AGENT,SCREEN_WIDTH,SCREEN_HEIGHT,DEVICE_PIXEL_RATIO"), Spec, "override");
+//}@dev
 
     override = override || {};
-    var userAgent  = override["USER_AGENT"]  || (global["navigator"] || {})["userAgent"] || "";
-    var deviceInfo = override["DEVICE_INFO"] || {};
 
-    return _createSpecObject(userAgent, deviceInfo);
+    var userAgent        = override["USER_AGENT"] || (global["navigator"] || 0)["userAgent"] || "";
+    var screenWidth      = override["SCREEN_WIDTH"] || (global["screen"]  || 0)["width"]     || 0;
+    var screenHeight     = override["SCREEN_HEIGHT"] || (global["screen"] || 0)["height"]    || 0;
+    var devicePixelRatio = override["DEVICE_PIXEL_RATIO"] || global["devicePixelRatio"]      || 1;
+    var deviceInfo = {
+            "SCREEN_WIDTH":       screenWidth,
+            "SCREEN_HEIGHT":      screenHeight,
+            "DEVICE_PIXEL_RATIO": devicePixelRatio
+        };
+
+    return _detectDeviceID(
+                _detectOSTypeAndVersion(
+                    _createSpecObject(userAgent, deviceInfo)));
 }
 ```
 
-override はテスト用です。実行環境をエミュレートすることができます。  
+override にはブラウザ以外の環境でもテストを可能にするための情報を渡す事が可能になっています。  
 
 | property              | type   | default value       |            |
 |-----------------------|--------|---------------------|------------|
-| override.USER_AGENT   | String | navigator.userAgent | ユーザエージェント文字列を指定します |
-| override.DEVICE_INFO  | Object | {}                  | 環境エミュレート用の情報を指定します |
-
-```js
-var DEVICE_INFO = {
-    screen: {
-        width: Number,          // window.screen.width の値を上書きします (UserAgent.js が参照します)
-        height: Number          // window.screen.height の値を上書きします (UserAgent.js が参照します)
-    },
-    devicePixelRatio: Number,   // window.devicePixelRatio の値を上書きします (UserAgent.js が参照します)
-    navigator: {
-        language: String,       // navigator.language の値を上書きします (Browser.js が参照します)
-        browserLanguage: String // navigator.browserLanguage の値を上書きします (Browser.js が参照します)
-    }
-};
-
-Spec({ DEVICE_INFO: DEVICE_INFO });
-```
+| override.USER_AGENT   | String | window.navigator.userAgent または "" | ユーザエージェント文字列 |
+| override.SCREEN_WIDTH  | Integer | window.screen.width または 0 | 画面の幅 |
+| override.SCREEN_HEIGHT | Integer | window.screen.height または 0 | 画面の高さ |
+| override.DEVICE_PIXEL_RATIO | Number | window.devicePixelRatio または 1 | 画面の解像度, Retina Display では 2 になります  |
 
 
-<a name="SpecObject">
 # SpecObject
 
 SpecObject は [Spec](#Spec)() が返すオブジェクトです。  
@@ -102,11 +101,12 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 
 | property                                                        | type    | default value | value     | setter             |
 |-----------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="DEVICE.ID">                          DEVICE.ID                | String  | ""            | デバイス固有のIDです。<br /> DEVICE.MAYBE が true の場合は、<br />代表的なデバイスの ID になります | [UserAgent][] |
-| <a name="DEVICE.MAYBE">                       DEVICE.MAYBE             | Boolean | false         | DEVICE.ID が判別しきれない場合に true になります | [Device][] |
-| <a name="DEVICE.BRAND">                       DEVICE.BRAND             | String  | ""            | 端末のブランド名またはメーカー名です。<br />Google, Apple, SONY, Nokia, MicroSoft, Nintendo ... などの値になります。| [Device][] |
-| <a name="DEVICE.SOC">                         DEVICE.SOC               | String  | ""            | 端末に搭載されている System on chip(SoC)の型番です。<br /> MSM8974 や A5X といった値になります | [Device][]  |
-| <a name="DEVICE.INFO">                        DEVICE.INFO              | Object  | {}            | Spec({ DEVICE_INFO: ... }) の値です | [Spec][] |
+| <a name="DEVICE.ID">                          DEVICE.ID         | String  | ""            | デバイス固有のIDです。<br /> DEVICE.MAYBE が true の場合は、<br />代表的なデバイスの ID になります | [Spec][] |
+| <a name="DEVICE.MAYBE">                       DEVICE.MAYBE      | Boolean | false         | DEVICE.ID が曖昧で判別しきれない場合に true になります | [Device][] |
+| <a name="DEVICE.UNKNOWN">                     DEVICE.UNKNOWN    | Boolean | true          | DEVICE.ID が Device.js のカタログに存在しない場合に true になります | [Device][] |
+| <a name="DEVICE.BRAND">                       DEVICE.BRAND      | String  | ""            | 端末のブランド名またはメーカー名です。<br />Google, Apple, SONY, Nokia, MicroSoft, Nintendo ... などの値になります。| [Device][] |
+| <a name="DEVICE.SOC">                         DEVICE.SOC        | String  | ""            | 端末に搭載されている System on chip(SoC)の型番です。<br /> MSM8974 や A5X といった値になります | [Device][]  |
+| <a name="DEVICE.INFO">                        DEVICE.INFO       | Object  | {}            | `{ SCREEN_WIDTH, SCREEN_HEIGHT, DEVICE_PIXEL_RATIO }` | [Spec][] |
 
 ### DEVICE.MAYBE
 
@@ -127,10 +127,10 @@ iPhone や iPad などの iOS デバイスは、UserAgent から正しく DEVICE
 
 | property                                                            | type    | default value | value     | setter             |
 |---------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="OS.TYPE">                            OS.TYPE                  | String  | ""            | OS種別です。<br /> "Android", "iOS", "Windows Phone", "Windows", <br />"Mac OS X", "Firefox OS", "Game" のいずれかになります | [UserAgent][] |
-| <a name="OS.VERSION">                         OS.VERSION               | String  | "0.0.0"       | UserAgent から求めた OS の [バージョン番号](#VERSIONS)です | [UserAgent][] |
-| <a name="OS.RELEASE_VERSION">                 OS.RELEASE_VERSION       | String  | "0.0.0"       | 端末発売時の [バージョン番号](#VERSIONS)です | [Device][] |
-| <a name="OS.HIGHEST_VERSION">                 OS.HIGHEST_VERSION       | String  | "0.0.0"       | 最も大きな(最後の) [バージョン番号](#VERSIONS)です | [Device][] |
+| <a name="OS.TYPE">                            OS.TYPE               | String  | ""            | OS種別です。<br /> "Android", "iOS", "Windows Phone", "Windows", <br />"Mac OS X", "Firefox OS", "Game" のいずれかになります | [UserAgent][] |
+| <a name="OS.VERSION">                         OS.VERSION            | String  | "0.0.0"       | UserAgent から求めた OS の [バージョン番号](#VERSIONS)です | [UserAgent][] |
+| <a name="OS.RELEASE_VERSION">                 OS.RELEASE_VERSION    | String  | "0.0.0"       | 端末発売時の [バージョン番号](#VERSIONS)です | [Device][] |
+| <a name="OS.HIGHEST_VERSION">                 OS.HIGHEST_VERSION    | String  | "0.0.0"       | 最も大きな(最後の) [バージョン番号](#VERSIONS)です | [Device][] |
 
 <a name="VERSIONS">
 ### VERSIONS
@@ -154,10 +154,10 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 
 | property                                                           | type    | default value | value     | setter             |
 |--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="CPU.TYPE">                           CPU.TYPE                 | String  | ""            | CPU 種別です。 ARM, ARM64, ATOM のいずれかになります | [Device][] |
-| <a name="CPU.CLOCK">                          CPU.CLOCK                | Number  | 0.0           | CPU クロックの値です。単位は GHzです | [Device][] |
-| <a name="CPU.CORES">                          CPU.CORES                | Integer | 0             | CPU コア数です。2 がデュアル, 4 はクアッドコアになります | [Device][] |
-| <a name="CPU.SIMD">                           CPU.SIMD                 | Boolean | false         | SIMD(NEON) をサポートしている場合に true になります。 <br /> Tegra 2 では false です | [Device][] |
+| <a name="CPU.TYPE">                           CPU.TYPE             | String  | ""            | CPU 種別です。 ARM, ARM64, ATOM のいずれかになります | [Device][] |
+| <a name="CPU.CLOCK">                          CPU.CLOCK            | Number  | 0.0           | CPU クロックの値です。単位は GHzです | [Device][] |
+| <a name="CPU.CORES">                          CPU.CORES            | Integer | 0             | CPU コア数です。2 がデュアル, 4 はクアッドコアになります | [Device][] |
+| <a name="CPU.SIMD">                           CPU.SIMD             | Boolean | false         | SIMD(NEON) をサポートしている場合に true になります。 <br /> Tegra 2 では false です | [Device][] |
 
 ## GPU
 
@@ -165,8 +165,8 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 
 | property                                                           | type    | default value | value     | setter             |
 |--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="GPU.TYPE">                           GPU.TYPE                 | String  | ""            | GPU 種別です。<br /> "Adreno", "Tegra", "PowerVR", "Mali", "Immersion", ... になります | [Device][] |
-| <a name="GPU.ID">                             GPU.ID                   | String  | ""            | GPU ID です | [Device][] |
+| <a name="GPU.TYPE">                           GPU.TYPE             | String  | ""            | GPU 種別です。<br /> "Adreno", "Tegra", "PowerVR", "Mali", "Immersion", ... になります | [Device][] |
+| <a name="GPU.ID">                             GPU.ID               | String  | ""            | GPU ID です | [Device][] |
 
 ## INPUT
 
@@ -174,7 +174,7 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 
 | property                                                           | type    | default value | value     | setter             |
 |--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="INPUT.TOUCH">                        INPUT.TOUCH                | Integer | 0             | 同時に認識するタッチポイントの数です。<br />5なら五本の指を同時にトラッキングできます。<br />  [AndroidBrowser 4.0 未満であれば、この値は 0 または 1 になります](https://code.google.com/p/android/issues/detail?id=11909) | [Device][] |
+| <a name="INPUT.TOUCH">                        INPUT.TOUCH          | Integer | 0             | 同時に認識するタッチポイントの数です。<br />5なら五本の指を同時にトラッキングできます。<br />  [AndroidBrowser 4.0 未満であれば、この値は 0 または 1 になります](https://code.google.com/p/android/issues/detail?id=11909) | [Device][] |
 
 ## MEMORY
 
@@ -182,7 +182,7 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 
 | property                                                           | type    | default value | value     | setter             |
 |--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="MEMORY.RAM">                         MEMORY.RAM                  | Integer | 0             | 端末に搭載されている RAM サイズです。単位は MB です | [Device][] |
+| <a name="MEMORY.RAM">                         MEMORY.RAM           | Integer | 0             | 端末に搭載されている RAM サイズです。単位は MB です | [Device][] |
 
 ## DISPLAY
 
@@ -190,11 +190,11 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 
 | property                                                           | type    | default value | value     | setter             |
 |--------------------------------------------------------------------|---------|---------------|-----------|--------------------|
-| <a name="DISPLAY.PPI">                        DISPLAY.PPI                  | Integer | 0             | Pixel Per Inch の値です。この値が大きいほど高精細になります | [Device][] |
-| <a name="DISPLAY.DPR">                        DISPLAY.DPR                  | Integer | 0             | Device Pixel Ratio (`window.devicePixelRatio`) の値です | [Device][] |
-| <a name="DISPLAY.INCH">                       DISPLAY.INCH                 | Number  | 0.0           | ディスプレイサイズです | [Device][] |
-| <a name="DISPLAY.LONG">                       DISPLAY.LONG                 | Integer | 0             | ディスプレイの長辺の値(long edge)です。単位は Pixel です。 <br />縦または横の大きいほうの値になります | [Device][] |
-| <a name="DISPLAY.SHORT">                      DISPLAY.SHORT                | Integer | 0             | ディスプレイの短辺の値(short edge)です。単位は Pixel です。 <br />縦または横の小さいほうの値になります | [Device][] |
+| <a name="DISPLAY.PPI">                        DISPLAY.PPI          | Integer | 0             | Pixel Per Inch の値です。この値が大きいほど高精細になります | [Device][] |
+| <a name="DISPLAY.DPR">                        DISPLAY.DPR          | Integer | 0             | Device Pixel Ratio (`window.devicePixelRatio`) の値です | [Device][] |
+| <a name="DISPLAY.INCH">                       DISPLAY.INCH         | Number  | 0.0           | ディスプレイサイズです | [Device][] |
+| <a name="DISPLAY.LONG">                       DISPLAY.LONG         | Integer | 0             | ディスプレイの長辺の値(long edge)です。単位は Pixel です。 <br />縦または横の大きいほうの値になります | [Device][] |
+| <a name="DISPLAY.SHORT">                      DISPLAY.SHORT        | Integer | 0             | ディスプレイの短辺の値(short edge)です。単位は Pixel です。 <br />縦または横の小さいほうの値になります | [Device][] |
 
 ## NETWORK
 
@@ -238,18 +238,15 @@ navigator.userAgent が取得できない環境(Node.js) では、Spec({ USER_AG
 ## 関連リンク
 
 - https://github.com/uupaa/Spec.js/wiki/Spec
-- https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 - https://github.com/uupaa/Device.js/wiki/Device
 - https://github.com/uupaa/Browser.js/wiki/Browser
 
 
 [SpecObject]: https://github.com/uupaa/Spec.js/wiki/Spec#wiki-specobject
 [Spec.js]:  https://github.com/uupaa/Spec.js/wiki/Spec
-[UserAgent.js]:  https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 [Device.js]:  https://github.com/uupaa/Device.js/wiki/Device
 [Browser.js]: https://github.com/uupaa/Browser.js/wiki/Browser
 
 [Spec]:  https://github.com/uupaa/Spec.js/wiki/Spec#Spec
-[UserAgent]:  https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 [Device]:  https://github.com/uupaa/Device.js/wiki/Device
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
