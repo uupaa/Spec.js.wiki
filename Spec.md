@@ -1,10 +1,6 @@
-# Spec.js
+Spec.js は、[Device.js][], [Browser.js][] と組み合わせて機能するライブラリです。  
 
-Spec.js は、[Device.js][], [Browser.js][] と連携して動作するライブラリです。  
-
-Mobile WebApplication を構築すると、モバイルデバイスの情報(メモリや CPU のコア数など)が欲しくなりますが、通常の方法では取得できません。
-
-Spec.js, Device.js, Browser.js を組み合わせて使うことで、端末のハードウェアスペックや、ブラウザで利用可能な機能の一覧といった貴重な情報を提供します。
+通常の手段では取得できない端末のハードウェアスペックや、ブラウザで利用可能な機能の一覧といった情報を提供します。
 
 # SpecObject の使い方
 
@@ -14,7 +10,7 @@ Spec.js, Device.js, Browser.js を組み合わせて使うことで、端末の�
     - [DEVICE.ID](#DEVICE.ID)
     - [OS.TYPE](#OS.TYPE)
     - [OS.VERSION](#OS.VERSION)
-2. [Device][]( SpecObject ) を実行すると、[DEVICE.ID](#DEVICE.ID) の情報を元に、以下の情報を設定して返します。
+2. [Device][]( SpecObject ) を実行すると、さらに以下の情報が設定されます。
     - [DEVICE](#DEVICE.BRAND)
     - [OS](#OS.TYPE)
     - [CPU](#CPU.TYPE)
@@ -23,7 +19,7 @@ Spec.js, Device.js, Browser.js を組み合わせて使うことで、端末の�
     - [MEMORY](#MEMORY.RAM)
     - [DISPLAY](#DISPLAY.PPI)
     - [NETWORK](#NETWORK.3G)
-3. [Browser][]( SpecObject ) を実行すると、ブラウザで利用可能な機能を検出し、以下の情報を設定して返します。
+3. [Browser][]( SpecObject ) を実行すると、ブラウザで利用可能な機能についての情報が設定されます。
     - [BROWSER](#BROWSER)
 
 ```js
@@ -43,10 +39,18 @@ if ( spec.DEVICE.ID === "Nexus 7(2013)" ) {
 ```
 
 
-<a name="Spec">
 # Spec
 
-Spec(override:Object = null):[SpecObject][] は、SpecObject を生成し返します。
+Spec(override:Object = {}):[SpecObject][] は、SpecObject を生成し返します。
+
+override はデバッグ用です。ブラウザ以外の環境でテストを行うために必要となる以下の情報を指定します。  
+
+| property                    | default |            |
+|-----------------------------|---------|------------|
+| override.USER_AGENT         | window.navigator.userAgent または "" | ユーザエージェント文字列 |
+| override.SCREEN_WIDTH       | window.screen.width または 0 | 画面の幅 |
+| override.SCREEN_HEIGHT      | window.screen.height または 0 | 画面の高さ |
+| override.DEVICE_PIXEL_RATIO | window.devicePixelRatio または 1.0 | 画面の解像度, Retina Display では 2.0 になります  |
 
 
 ```js
@@ -81,21 +85,11 @@ function Spec(override) { // @arg Object = {} - { USER_AGENT, SCREEN_WIDTH, SCRE
 }
 ```
 
-override にはブラウザ以外の環境でもテストを可能にするための情報を渡す事が可能になっています。  
-
-| property                    | default |            |
-|-----------------------------|---------|------------|
-| override.USER_AGENT         | window.navigator.userAgent または "" | ユーザエージェント文字列 |
-| override.SCREEN_WIDTH       | window.screen.width または 0 | 画面の幅 |
-| override.SCREEN_HEIGHT      | window.screen.height または 0 | 画面の高さ |
-| override.DEVICE_PIXEL_RATIO | window.devicePixelRatio または 1.0 | 画面の解像度, Retina Display では 2.0 になります  |
-
-
 # SpecObject
 
 SpecObject は [Spec](#Spec)() が返すオブジェクトです。  
 
-## DEVICE
+## spec.DEVICE
 
 端末の ID や デバイスに関する情報です。
 
@@ -108,7 +102,7 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 | <a name="DEVICE.SOC">                         DEVICE.SOC        | ""      | 端末に搭載されている System on chip(SoC)の型番です。<br /> MSM8974 や A5X といった値になります | [Device][]  |
 | <a name="DEVICE.INFO">                        DEVICE.INFO       | {}      | { SCREEN_WIDTH, SCREEN_HEIGHT, DEVICE_PIXEL_RATIO } | [Spec][] |
 
-### DEVICE.MAYBE
+### spec.DEVICE.MAYBE
 
 iPhone や iPad などの iOS デバイスは、UserAgent から正しく DEVICE.ID を判別できず、ある程度の絞込しかできません。  
 以下の表は、[DEVICE.MAYBE](#DEVICE.MAYBE) が true になる場合の [DEVICE.ID](#DEVICE.ID) の一覧です。
@@ -121,7 +115,7 @@ iPhone や iPad などの iOS デバイスは、UserAgent から正しく DEVICE
 | "iPhone 4"     | Retina 対応で iPhone 5 より小さいディスプレイのデバイス <br />( iPhone 4, iPhone 4S ) |
 | "iPod touch 5" | Retina 対応の iPod デバイス <br />(iPod touch 5, 最新の iPod touch) |
 
-## OS
+## spec.OS
 
 端末の OS に関する情報です。
 
@@ -132,8 +126,7 @@ iPhone や iPad などの iOS デバイスは、UserAgent から正しく DEVICE
 | <a name="OS.RELEASE_VERSION">                 OS.RELEASE_VERSION    | "0.0.0" | 端末発売時の [バージョン番号](#VERSIONS)です | [Device][] |
 | <a name="OS.HIGHEST_VERSION">                 OS.HIGHEST_VERSION    | "0.0.0" | 最も大きな(最後の) [バージョン番号](#VERSIONS)です | [Device][] |
 
-<a name="VERSIONS">
-### VERSIONS
+### spec.VERSIONS
 
 [OS.VERSION](#OS.VERSION), [OS.RELEASE_VERSION](#OS.RELEASE_VERSION), [OS.HIGHEST_VERSION](#OS.HIGHEST_VERSION), [BROWSER.VERSION](#BROWSER.VERSION) には、"1.2.3" といったバージョン番号が文字列で格納されています。
 
@@ -148,7 +141,7 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 }
 ```
 
-## CPU
+## spec.CPU
 
 端末の CPU に関する情報です。
 
@@ -159,7 +152,7 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 | <a name="CPU.CORES">                          CPU.CORES            | 0       | CPU コア数です。2 がデュアル, 4 はクアッドコアになります | [Device][] |
 | <a name="CPU.SIMD">                           CPU.SIMD             | false   | SIMD(NEON) をサポートしている場合に true になります。 <br /> Tegra 2 では false です | [Device][] |
 
-## GPU
+## spec.GPU
 
 端末の GPU に関する情報です。
 
@@ -168,7 +161,7 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 | <a name="GPU.TYPE">                           GPU.TYPE             | ""      | GPU 種別です。<br /> "Adreno", "Tegra", "PowerVR", "Mali", "Immersion", ... になります | [Device][] |
 | <a name="GPU.ID">                             GPU.ID               | ""      | GPU ID です | [Device][] |
 
-## INPUT
+## spec.INPUT
 
 端末の入力デバイスに関する情報です。
 
@@ -176,7 +169,7 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 |--------------------------------------------------------------------|---------|-----------|--------------------|
 | <a name="INPUT.TOUCH">                        INPUT.TOUCH          | 0       | 同時に認識するタッチポイントの数です。<br />5なら五本の指を同時にトラッキングできます。<br />  [AndroidBrowser 4.0 未満であれば、この値は 0 または 1 になります](https://code.google.com/p/android/issues/detail?id=11909) | [Device][] |
 
-## MEMORY
+## spec.MEMORY
 
 端末のメモリに関する情報です。
 
@@ -184,7 +177,7 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 |--------------------------------------------------------------------|---------|-----------|--------------------|
 | <a name="MEMORY.RAM">                         MEMORY.RAM           | 0       | 端末に搭載されている RAM サイズです。単位は MB です | [Device][] |
 
-## DISPLAY
+## spec.DISPLAY
 
 端末のディスプレイに関する情報です。
 
@@ -196,7 +189,7 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 | <a name="DISPLAY.LONG">                       DISPLAY.LONG         | 0       | ディスプレイの長辺の値(long edge)です。単位は Pixel です。 <br />縦または横の大きいほうの値になります | [Device][] |
 | <a name="DISPLAY.SHORT">                      DISPLAY.SHORT        | 0       | ディスプレイの短辺の値(short edge)です。単位は Pixel です。 <br />縦または横の小さいほうの値になります | [Device][] |
 
-## NETWORK
+## spec.NETWORK
 
 端末に搭載されているネットワーク機能に関する情報です。  
 端末に機能が存在しても、OFFにされている場合は利用できませんので注意してください。
@@ -213,9 +206,7 @@ if ( spec.OS.TYPE === "iOS" && parseFloat( spec.OS.VERSION ) === 7.0) { // iOS 7
 | <a name="NETWORK.MAX_CONNECTION">             MAX_CONNECTION       | false   | ブラウザが同時にリクエストできるコネクションの最大値です | [Browser][] |
 | <a name="NETWORK.CONNECTION_PER_HOST">        CONNECTION_PER_HOST  | false   | ホスト毎に同時にリクエストできるコネクションの最大値です | [Browser][] |
 
-
-<a name="BROWSER">
-## BROWSER
+## spec.BROWSER
 
 ブラウザの機能に関する情報です。
 
@@ -250,5 +241,4 @@ navigator.userAgent が取得できない環境(Node.js) では、Spec({ USER_AG
 [Spec]:  https://github.com/uupaa/Spec.js/wiki/Spec#Spec
 [Device]:  https://github.com/uupaa/Device.js/wiki/Device
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
-
 
