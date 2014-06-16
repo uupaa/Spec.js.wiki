@@ -113,13 +113,13 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 iPhone や iPad などの iOS デバイスは、UserAgent から正しく DEVICE.ID を判別できず、ある程度の絞込しかできません。  
 以下の表は、[DEVICE.MAYBE](#DEVICE.MAYBE) が true になる場合の [DEVICE.ID](#DEVICE.ID) の一覧です。
 
-| DEVICE.MAYBE | DEVICE.ID      | 候補となるデバイス |
-|--------------|----------------|----------------------------------------------|
-| true         | "iPad 3"       | Retina 対応の iPad デバイス ( iPad 3, iPad 4, iPad Air, iPad mini retina, 最新の iPad ) |
-| true         | "iPad 2"       | Retina 非対応の iPad デバイス ( iPad 2, iPad mini ) |
-| true         | "iPhone 5"     | Retina 対応の iPhone デバイス ( iPhone 5, iPhone 5c, iPhone 5s, 最新の iPhone ) |
-| true         | "iPhone 4"     | Retina 対応で iPhone 5 より小さいディスプレイのデバイス ( iPhone 4, iPhone 4S ) |
-| true         | "iPod touch 5" | Retina 対応の iPod デバイス (iPod touch 5, 最新の iPod touch) |
+| DEVICE.ID      | 候補となるデバイス |
+|----------------|----------------------------------------------|
+| "iPad 3"       | Retina 対応の iPad デバイス ( iPad 3, iPad 4, iPad Air, iPad mini retina, 最新の iPad ) |
+| "iPad 2"       | Retina 非対応の iPad デバイス ( iPad 2, iPad mini ) |
+| "iPhone 5"     | Retina 対応の iPhone デバイス ( iPhone 5, iPhone 5c, iPhone 5s, 最新の iPhone ) |
+| "iPhone 4"     | Retina 対応で iPhone 5 より小さいディスプレイのデバイス ( iPhone 4, iPhone 4S ) |
+| "iPod touch 5" | Retina 対応の iPod デバイス (iPod touch 5, 最新の iPod touch) |
 
 ## OS
 
