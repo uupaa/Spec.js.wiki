@@ -8,11 +8,12 @@ SpecObject は、 [Spec][]() が生成する Object です。
 [Device][]() や [Browser][]() は [Spec][]() で生成した SpecObject にデータを追加/上書きしていきます。
 
 1. [Spec][]() を実行すると、新たに [SpecObject][] を生成し、以下の項目を設定した状態で返します
-    - [BROWSER.USER_AGENT](#BROWSER.USER_AGENT)
     - [DEVICE.INFO](#DEVICE.INFO)
     - [DEVICE.ID](#DEVICE.ID)
     - [OS.TYPE](#OS.TYPE)
     - [OS.VERSION](#OS.VERSION)
+    - [BROWSER.USER_AGENT](#BROWSER.USER_AGENT)
+    - [BROWSER.*](#BROWSER)
 2. [Device][]( SpecObject ) を実行すると、デバイスの静的な情報が SpecObject に追加されます
     - [DEVICE](#DEVICE.BRAND)
     - [OS](#OS.TYPE)
@@ -23,7 +24,7 @@ SpecObject は、 [Spec][]() が生成する Object です。
     - [DISPLAY](#DISPLAY.PPI)
     - [NETWORK](#NETWORK.3G)
 3. [Browser][]( SpecObject ) を実行すると、ブラウザで利用可能な機能についての情報が SpecObject に追加されます
-    - [BROWSER](#BROWSER)
+    - [BROWSER.*](#BROWSER)
 
 ```js
 var spec = Browser( Device( Spec() ) );
@@ -230,11 +231,11 @@ navigator.userAgent が取得できない環境(Node.js) では、Spec({ USER_AG
 | property                                                           | default | value     | setter             |
 |--------------------------------------------------------------------|---------|-----------|--------------------|
 | <a name="BROWSER.USER_AGENT">                 BROWSER.USER_AGENT   | ""      | navigator.userAgent または Spec({ USER_AGENT: ... }) の値です | [Spec][] |
-| <a name="BROWSER.NAME">                       BROWSER.NAME         | ""      | ブラウザ名です。<br />Chrome, ChromiumBased, Firfox, AndroidBrowser, IE, Safari, WebKit, Kindle のいずれかです | [Browser][] |
-| <a name="BROWSER.ENGINE">                     BROWSER.ENGINE       | ""      | ブラウザのレンダリングエンジン名です。 <br/>Blink, Trident, Gecko, WebKit のいずれかです | [Browser][] |
-| <a name="BROWSER.MOBILE">                     BROWSER.MOBILE       | false   | モバイルブラウザで true になります。<br />Android, iOS, Windows Phone で true になります | [Browser][] |
-| <a name="BROWSER.LANGUAGE">                   BROWSER.LANGUAGE     | ""      | ブラウザの表示言語です。<br /> en, ja などになります| [Browser][] |
-| <a name="BROWSER.VERSION">                    BROWSER.VERSION      | "0.0.0" | UserAgent から求めた ブラウザの [バージョン番号](#VERSIONS)です | [Browser][] |
+| <a name="BROWSER.NAME">                       BROWSER.NAME         | ""      | ブラウザ名です。<br />Chrome, ChromiumBased, Firfox, AndroidBrowser, IE, Safari, WebKit, Kindle のいずれかです | [Spec][] |
+| <a name="BROWSER.ENGINE">                     BROWSER.ENGINE       | ""      | ブラウザのレンダリングエンジン名です。 <br/>Blink, Trident, Gecko, WebKit のいずれかです | [Spec][] |
+| <a name="BROWSER.MOBILE">                     BROWSER.MOBILE       | false   | モバイルブラウザで true になります。<br />Android, iOS, Windows Phone で true になります | [Spec][] |
+| <a name="BROWSER.LANGUAGE">                   BROWSER.LANGUAGE     | ""      | ブラウザの表示言語です。<br /> en, ja などになります| [Spec][] |
+| <a name="BROWSER.VERSION">                    BROWSER.VERSION      | "0.0.0" | UserAgent から求めた ブラウザの [バージョン番号](#VERSIONS)です | [Spec][] |
 
 Chromium を由来のメーカー独自のブラウザ(S Browser など)は、ChromiumBased に分類しています。
 
