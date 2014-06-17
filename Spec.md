@@ -12,8 +12,12 @@ SpecObject は、 [Spec][]() が生成する Object です。
     - [DEVICE.ID](#DEVICE.ID)
     - [OS.TYPE](#OS.TYPE)
     - [OS.VERSION](#OS.VERSION)
+    - [BROWSER.NAME](#BROWSER.NAME)
+    - [BROWSER.ENGINE](#BROWSER.ENGINE)
+    - [BROWSER.MOBILE](#BROWSER.MOBILE)
+    - [BROWSER.VERSION](#BROWSER.VERSION)
+    - [BROWSER.LANGUAGE](#BROWSER.LANGUAGE)
     - [BROWSER.USER_AGENT](#BROWSER.USER_AGENT)
-    - [BROWSER.*](#BROWSER)
 2. [Device][]( SpecObject ) を実行すると、デバイスの静的な情報が SpecObject に追加されます
     - [DEVICE](#DEVICE.BRAND)
     - [OS](#OS.TYPE)
