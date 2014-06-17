@@ -100,8 +100,8 @@ function _createSpecObject() {
         "BRAND":                "",     // [D] Brand name or maker name. eg: Google, Apple, SONY, Nokia, MicroSoft, Nintendo...
                                         //     端末のブランド名またはメーカー名です。
         "MOBILE":               false,  // [S] Mobile/Tablet Device. Maybe Android or iOS or Windows Phone
-        "UNKNOWN":              true,   // [D] Unknown Device.
-                                        //     デバイスID が Device.js のカタログに存在しない場合に true になります。
+        "DETECTED":             false,  // [D] Device detected.
+                                        //     デバイスID が Device.js のカタログに存在し、特定済みの場合に true になります。
         "LANGUAGE":             "",     // [S] Device/Browser language. "en", "ja", ...
                                         //     デバイスの表示言語です
         // --- OS ---
