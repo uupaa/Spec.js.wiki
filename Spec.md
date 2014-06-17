@@ -115,7 +115,7 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 
 | property                                                        | default | value     | setter             |
 |-----------------------------------------------------------------|---------|-----------|--------------------|
-| <a name="DEVICE.ID">                          DEVICE.ID         | ""      | デバイス固有のIDです。<br /> DEVICE.MAYBE が true の場合は、<br />代表的なデバイスの ID になります | [Spec][] |
+| <a name="DEVICE.ID">                          DEVICE.ID         | ""      | デバイスを識別するためのID (または userAgent の一部)です。<br />Nexus 7 は "Nexus 7" に<br />2013年に発売された Nexus 7 は "Nexus 7 (2013)" になります<br /> DEVICE.MAYBE が true の場合は、<br />代表的なデバイスの ID になります | [Spec][] |
 | <a name="DEVICE.MAYBE">                       DEVICE.MAYBE      | false   | DEVICE.ID が曖昧で判別しきれない場合に true になります | [Device][] |
 | <a name="DEVICE.UNKNOWN">                     DEVICE.UNKNOWN    | true    | DEVICE.ID が Device.js のカタログに存在しない場合に true になります | [Device][] |
 | <a name="DEVICE.BRAND">                       DEVICE.BRAND      | ""      | 端末のブランド名またはメーカー名です。<br />Google, Apple, SONY, Nokia, MicroSoft, Nintendo ... などの値になります。| [Device][] |
