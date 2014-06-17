@@ -92,21 +92,21 @@ function _createSpecObject() {
         // --- DEVICE ---
         "ID":                   "",     // [S] Device ID picked up from the UserAgent string.
                                         //     デバイスのIDです。
-                                        //     2012年に発売された Nexus 7 は "Nexus 7" に、2013年に発売された Nexus 7 は "Nexus 7 (2013)" になります。
-        "ID_CANDIDATE":         [],     // [S] Device ID candidate. eg: ["iPhone 4", "iPhone 4S"]
-                                        //     デバイスID が一つに特定できない場合に候補のデバイスIDを提示します。例: ["iPhone 5", "iPhone 5c", "iPhone 5s"]
+                                        //     2012年に発売された Nexus 7 は "Nexus 7" に、2013年モデルの Nexus 7 は "Nexus 7 (2013)" になります。
+        "ID_CANDIDATE":         [],     // [S] Device ID candidate. eg: ["iPhone 5", "iPhone 5c", "iPhone 5s"]
+                                        //     デバイスID が特定できない場合に候補のデバイスIDのリストを提示します。
         "SOC":                  "",     // [D] System on chip name. eg: "MSM8974"
-                                        //     端末に搭載されている System on chip(SoC)の型番です。MSM8974 や A5X といった値になります。
-        "BRAND":                "",     // [D] Brand name or maker name. eg: "Google", "SONY"
-                                        //     端末のブランド名またはメーカー名です。Google, Apple, SONY, Nokia, MicroSoft, Nintendo ... などの値になります。
+                                        //     端末に搭載されている SoC の型番です。MSM8974 や A5X といった値になります。
+        "BRAND":                "",     // [D] Brand name or maker name. eg: Google, Apple, SONY, Nokia, MicroSoft, Nintendo...
+                                        //     端末のブランド名またはメーカー名です。
         "MOBILE":               false,  // [S] Mobile/Tablet Device. Maybe Android or iOS or Windows Phone
         "UNKNOWN":              true,   // [D] Unknown Device.
                                         //     デバイスID が Device.js のカタログに存在しない場合に true になります。
         "LANGUAGE":             "",     // [S] Device/Browser language. "en", "ja", ...
                                         //     デバイスの表示言語です
         // --- OS ---
-        "OS_TYPE":              "",     // [S] OS type. "Android", "iOS", "Windows Phone", "Windows", "Mac OS X", "Game"
-                                        //     OS種別です。"Android", "iOS", "Windows Phone", "Windows", "Mac OS X", "Firefox OS", "Game" のいずれかになります。
+        "OS_TYPE":              "",     // [S] OS type. "Android", "iOS", "Windows Phone", "Windows", "Mac OS X", "Firefox OS", "Game"
+                                        //     OS種別です。
         "OS_VERSION":           "0.0.0",// [S] Current OS version.
                                         //     UserAgent から求めた OS のバージョン(Major, Minor, Patch)番号です。
                                         //     Major.Minor を数値として取り出すには、parseFloat(spec["OS_VERSION"]) を使ってください。
@@ -116,7 +116,7 @@ function _createSpecObject() {
                                         //     OSの更新が停止したバージョン(Major, Minor, Patch)番号です。
         // --- CPU ---
         "CPU_TYPE":             "",     // [D] CPU type. "ARM", "ARM64", "ATOM"
-                                        //     CPU 種別です。 ARM, ARM64, ATOM のいずれかになります。
+                                        //     CPU 種別です。
         "CPU_CLOCK":            0.0,    // [D] CPU clock (GHz).
                                         //     CPU クロックの値です。単位は GHzです。
         "CPU_CORES":            0,      // [D] CPU cores. 1(single), 2(dual), 4(quad)
@@ -124,8 +124,8 @@ function _createSpecObject() {
         "CPU_SIMD":             false,  // [D] Enable SIMD (aka ARM-NEON). Tegra 2 is false.
                                         //     SIMD(NEON) をサポートしている場合に true になります。Tegra 2 では false です。
         // --- GPU ---
-        "GPU_TYPE":             "",     // [D] GPU type. eg: "Adreno"
-                                        //     GPU 種別です。"Adreno", "Tegra", "PowerVR", "Mali", "Immersion", ... になります。
+        "GPU_TYPE":             "",     // [D] GPU type. eg: "Adreno", "Tegra", "PowerVR", "Mali", "Immersion", ...
+                                        //     GPU 種別です。
         "GPU_ID":               "",     // [D] GPU ID. eg: "330"
         // --- MEMORY ---
         "RAM":                  0.0,    // [D] RAM size. eg: 2048 (2GB)
