@@ -19,14 +19,14 @@ SpecObject は、 [Spec][]() が生成する Object です。
     - [BROWSER.LANGUAGE](#BROWSER.LANGUAGE)
     - [BROWSER.USER_AGENT](#BROWSER.USER_AGENT)
 2. [Device][]( SpecObject ) を実行すると、デバイスの静的な情報が SpecObject に追加されます
-    - [DEVICE](#DEVICE.BRAND)
-    - [OS](#OS.TYPE)
-    - [CPU](#CPU.TYPE)
-    - [GPU](#GPU.TYPE)
-    - [INPUT](#INPUT.TOUCH)
-    - [MEMORY](#MEMORY.RAM)
-    - [DISPLAY](#DISPLAY.PPI)
-    - [NETWORK](#NETWORK.3G)
+    - [DEVICE.*](#DEVICE.BRAND)
+    - [OS.*](#OS.TYPE)
+    - [CPU.*](#CPU.TYPE)
+    - [GPU.*](#GPU.TYPE)
+    - [INPUT.*](#INPUT.TOUCH)
+    - [MEMORY.*](#MEMORY.RAM)
+    - [DISPLAY.*](#DISPLAY.PPI)
+    - [NETWORK.*](#NETWORK.3G)
 3. [Browser][]( SpecObject ) を実行すると、ブラウザで利用可能な機能についての情報が SpecObject に追加されます
     - [BROWSER.*](#BROWSER)
 
