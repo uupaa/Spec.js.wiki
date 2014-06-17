@@ -236,6 +236,7 @@ navigator.userAgent が取得できない環境(Node.js) では、Spec({ USER_AG
 | <a name="BROWSER.LANGUAGE">                   BROWSER.LANGUAGE     | ""      | ブラウザの表示言語です。<br /> en, ja などになります| [Browser][] |
 | <a name="BROWSER.VERSION">                    BROWSER.VERSION      | "0.0.0" | UserAgent から求めた ブラウザの [バージョン番号](#VERSIONS)です | [Browser][] |
 
+Chromium を由来のメーカー独自のブラウザ(S Browser など)は、ChromiumBased に分類しています。
 
 スペックが不明な場合や、情報が不足している箇所は、デフォルト値のままになります。
 
