@@ -1,16 +1,19 @@
-Spec.js は、[Device.js][], [Browser.js][] と組み合わせて機能するライブラリです。  
+Spec.js は、[Device.js][], [Browser.js][] と組み合わせて機能するライブラリです。
 
 通常の手段では取得できない端末のハードウェアスペックや、ブラウザで利用可能な機能の一覧といった情報を提供します。
 
-# SpecObject の使い方
+# SpecObject
 
-1. [Spec](#Spec)() を実行すると、新たに [SpecObject][] を生成し、以下の項目を設定した状態で返します。
+SpecObject は、 [Spec][]() が生成する Object です。  
+[Device][]() や [Browser][]() は [Spec][]() で生成した SpecObject にデータを追加/上書きしていきます。
+
+1. [Spec][]() を実行すると、新たに [SpecObject][] を生成し、以下の項目を設定した状態で返します
     - [BROWSER.USER_AGENT](#BROWSER.USER_AGENT)
     - [DEVICE.INFO](#DEVICE.INFO)
     - [DEVICE.ID](#DEVICE.ID)
     - [OS.TYPE](#OS.TYPE)
     - [OS.VERSION](#OS.VERSION)
-2. [Device][]( SpecObject ) を実行すると、さらに以下の情報が設定されます。
+2. [Device][]( SpecObject ) を実行すると、デバイスの静的な情報が SpecObject に追加されます
     - [DEVICE](#DEVICE.BRAND)
     - [OS](#OS.TYPE)
     - [CPU](#CPU.TYPE)
@@ -19,7 +22,7 @@ Spec.js は、[Device.js][], [Browser.js][] と組み合わせて機能するラ
     - [MEMORY](#MEMORY.RAM)
     - [DISPLAY](#DISPLAY.PPI)
     - [NETWORK](#NETWORK.3G)
-3. [Browser][]( SpecObject ) を実行すると、ブラウザで利用可能な機能についての情報が設定されます。
+3. [Browser][]( SpecObject ) を実行すると、ブラウザで利用可能な機能についての情報が SpecObject に追加されます
     - [BROWSER](#BROWSER)
 
 ```js
@@ -50,38 +53,50 @@ override はデバッグ用です。ブラウザ以外の環境でテストを�
 | override.USER_AGENT         | window.navigator.userAgent または "" | ユーザエージェント文字列 |
 | override.SCREEN_WIDTH       | window.screen.width または 0 | 画面の幅 |
 | override.SCREEN_HEIGHT      | window.screen.height または 0 | 画面の高さ |
+| override.BROWSER_LANGUAGE   | window.navigator.language または "en" | ブラウザのコンテンツ表示用言語 |
 | override.DEVICE_PIXEL_RATIO | window.devicePixelRatio または 1.0 | 画面の解像度, Retina Display では 2.0 になります  |
 
 
 ```js
-function Spec(override) { // @arg Object = {} - { USER_AGENT, SCREEN_WIDTH, SCREEN_HEIGHT, DEVICE_PIXEL_RATIO }
+function Spec(override) { // @arg Object = {} - { USER_AGENT, SCREEN_WIDTH, SCREEN_HEIGHT, BROWSER_LANGUAGE, DEVICE_PIXEL_RATIO }
                           // @override.USER_AGENT String = ""
                           // @override.SCREEN_WIDTH Integer = 0
                           // @override.SCREEN_HEIGHT Integer = 0
+                          // @override.BROWSER_LANGUAGE String = "en"
                           // @override.DEVICE_PIXEL_RATIO Number = 1
                           // @ret SpecObject - { DEVICE, OS, CPU, GPU, INPUT,
                           //                     MEMORY, DISPLAY, NETWORK, BROWSER }
                           // @desc Create SpecObject.
 //{@dev
     $valid($type(override, "Object|omit"), Spec, "override");
-    $valid($keys(override, "USER_AGENT,SCREEN_WIDTH,SCREEN_HEIGHT,DEVICE_PIXEL_RATIO"), Spec, "override");
+    $valid($keys(override, "USER_AGENT,SCREEN_WIDTH,SCREEN_HEIGHT,DEVICE_PIXEL_RATIO,BROWSER_LANGUAGE"), Spec, "override");
 //}@dev
 
     override = override || {};
 
-    var userAgent        = override["USER_AGENT"] || (global["navigator"] || 0)["userAgent"] || "";
-    var screenWidth      = override["SCREEN_WIDTH"] || (global["screen"]  || 0)["width"]     || 0;
-    var screenHeight     = override["SCREEN_HEIGHT"] || (global["screen"] || 0)["height"]    || 0;
-    var devicePixelRatio = override["DEVICE_PIXEL_RATIO"] || global["devicePixelRatio"]      || 1;
+    var screen           = global["screen"]    || {};
+    var navigator        = global["navigator"] || {};
+    var userAgent        = override["USER_AGENT"]         || navigator["userAgent"]     || "";
+    var screenWidth      = override["SCREEN_WIDTH"]       || screen["width"]            || 0;
+    var screenHeight     = override["SCREEN_HEIGHT"]      || screen["height"]           || 0;
+    var browserLanguage  = override["BROWSER_LANGUAGE"]   || navigator["language"]      || "en";
+    var devicePixelRatio = override["DEVICE_PIXEL_RATIO"] || global["devicePixelRatio"] || 1;
     var deviceInfo = {
             "SCREEN_WIDTH":       screenWidth,
             "SCREEN_HEIGHT":      screenHeight,
+            "BROWSER_LANGUAGE":   browserLanguage.split("-", 1)[0], // "en-us" -> "en"
             "DEVICE_PIXEL_RATIO": devicePixelRatio
         };
 
-    return _detectDeviceID(
-                _detectOSTypeAndVersion(
-                    _createSpecObject(userAgent, deviceInfo)));
+    var spec = _createSpecObject();
+
+    spec["DEVICE"]["INFO"] = deviceInfo;
+
+    _detectOSTypeAndVersion(spec, userAgent);
+    _detectDeviceID(spec, userAgent, deviceInfo);
+    _detectBrowser(spec, userAgent, deviceInfo);
+
+    return spec;
 }
 ```
 
@@ -215,7 +230,7 @@ navigator.userAgent が取得できない環境(Node.js) では、Spec({ USER_AG
 | property                                                           | default | value     | setter             |
 |--------------------------------------------------------------------|---------|-----------|--------------------|
 | <a name="BROWSER.USER_AGENT">                 BROWSER.USER_AGENT   | ""      | navigator.userAgent または Spec({ USER_AGENT: ... }) の値です | [Spec][] |
-| <a name="BROWSER.NAME">                       BROWSER.NAME         | ""      | ブラウザ名です。<br />Chrome, Chromium, Firfox, AndroidBrowser, IE, Safari, WebKit のいずれかです | [Browser][] |
+| <a name="BROWSER.NAME">                       BROWSER.NAME         | ""      | ブラウザ名です。<br />Chrome, ChromiumBased, Firfox, AndroidBrowser, IE, Safari, WebKit, Kindle のいずれかです | [Browser][] |
 | <a name="BROWSER.ENGINE">                     BROWSER.ENGINE       | ""      | ブラウザのレンダリングエンジン名です。 <br/>Blink, Trident, Gecko, WebKit のいずれかです | [Browser][] |
 | <a name="BROWSER.MOBILE">                     BROWSER.MOBILE       | false   | モバイルブラウザで true になります。<br />Android, iOS, Windows Phone で true になります | [Browser][] |
 | <a name="BROWSER.LANGUAGE">                   BROWSER.LANGUAGE     | ""      | ブラウザの表示言語です。<br /> en, ja などになります| [Browser][] |
@@ -241,4 +256,3 @@ navigator.userAgent が取得できない環境(Node.js) では、Spec({ USER_AG
 [Spec]:  https://github.com/uupaa/Spec.js/wiki/Spec#Spec
 [Device]:  https://github.com/uupaa/Device.js/wiki/Device
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
-
