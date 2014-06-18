@@ -277,7 +277,7 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
             - http://jsperf.com/canvas-path2d/2
     - [未検証] http://trac.webkit.org/changeset/165455 利用可能なフォント名に "System Font" が追加になりました
         - 使用可能なフォントの[一覧]( http://trac.webkit.org/browser/trunk/Tools/WebKitTestRunner/InjectedBundle/mac/ActivateFonts.mm ) も参照してください
-    - [検証済] http://trac.webkit.org/changeset/163208 window.URL API が実装されました。`new URL("http://user:pass@example.com/path?query#fragment")` が利用できます
+    - http://trac.webkit.org/changeset/163208 window.URL API が実装されました。`new URL("http://user:pass@example.com/path?query#fragment")` が利用できます
     - [未検証] http://trac.webkit.org/changeset/155178 -webkit-filter() で SVG filters をサボートしました `background-image: -webkit-filter(url(image.svg), url(#filter));`
     - [未検証] http://trac.webkit.org/changeset/162582 [CSS] WebSelections (`::selection` 擬似要素) を iOS 上でサポートしました。`::selection` はユーザが選択した部分にルールを適用します
     - http://trac.webkit.org/changeset/154673 DOM3 wheel event を実装しました (WebKit 537.66)
