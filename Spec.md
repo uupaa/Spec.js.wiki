@@ -160,14 +160,14 @@ function Spec_create() {
             MAX: 0,                     //     max connections. ホスト毎に同時にリクエストできるコネクションの最大値です
             CPH: 0                      //     connection per host. 同時にリクエストできるコネクションの最大値です
         },
-        // --- BROWSER ---
         "USER_AGENT":           "",     // [S] navigator.userAgent string.
                                         //     navigator.userAgent または Spec({ userAgent }) の値です。
         "BROWSER_NAME":         "",     // [B] Browser name. "Chrome", "Firfox", "Browser", "IE", "Safari", "WebKit"
                                         //     ブラウザ名です。
-                                        //     Kindle は "Browser" になります。S Browser は "Chrome" になります
-        "BROWSER_SUBNAME":      "",     // [B] Brorser sub-name. "" or "SBrowser" or "Kindle"
-                                        //     ブラウザのサブネームです。"SBrowser" または "Kindle" が設定される可能性があります
+                                        //     Kindle は "Browser" になります。S Browser は "Chrome" になります。
+                                        //     Android WebView は "Browser", Chrome WebView は "Chrome" になります。
+        "BROWSER_SUBNAME":      "",     // [B] Brorser sub-name. "" or "S Browser" or "Kindle"
+                                        //     ブラウザのサブネームです。"S Browser" または "Kindle" が設定される可能性があります
         "BROWSER_ENGINE":       "",     // [B] Browser render engine. "Blink", "Trident", "Gecko", "WebKit"
         "BROWSER_VERSION":      "0.0.0" // [B] Browser Version.
                                         //     UserAgent から求めた ブラウザのバージョン番号(Major, Minor, Patch)番号です
