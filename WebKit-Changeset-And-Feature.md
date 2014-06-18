@@ -10,7 +10,7 @@
 
 以下の表は iOS Version, WebKit Version に該当するタグと Changeset の略歴です。
 
-| iOS Version  | WebKit Version | Tag Date      | Changeset                               |
+| iOS          | WebKit         | Tag Date      | Changeset                               |
 |--------------|----------------|---------------|-----------------------------------------|
 |              | 538.41.0       | 2014-06-18    | [latest](http://trac.webkit.org/changeset/169895) |
 | iOS 8        | 538.3x.x       | 2014-07-xx    | http://trac.webkit.org/changeset/169xxx |
