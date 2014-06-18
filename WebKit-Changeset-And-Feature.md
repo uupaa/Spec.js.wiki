@@ -54,11 +54,11 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
     - WebKit から Blink が fork したタイミングで、幾つかの重要な機能がドロップしています
 
 
-| feature define                            | 537.51 (iOS 7) | 538.38 (ここ後で更新します) |
+| feature define                            | 537.51 (iOS 7) | 538.42 |
 |-------------------------------------------|-----------|-----------|
 | ENABLE_3D_RENDERING                       | ON        | ON        |
 | ENABLE_ACCELERATED_2D_CANVAS              | OFF       | OFF       |
-| ENABLE_ACCELERATED_OVERFLOW_SCROLLING     |           | **ON**    |
+| ENABLE_ACCELERATED_OVERFLOW_SCROLLING     |           | OFF       |
 | ENABLE_AVF_CAPTIONS                       |           | **ON**    |
 | ENABLE_BLOB                               | ON        | (STABLE)  |
 | ENABLE_CACHE_PARTITIONING                 |           | **ON**    |
@@ -91,6 +91,7 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 | ENABLE_DATA_TRANSFER_ITEMS                |           | OFF       |
 | ENABLE_DETAILS_ELEMENT                    |           | **ON**    |
 | ENABLE_DEVICE_ORIENTATION                 | ON        | ON        |
+| ENABLE_DOM4_EVENTS_CONSTRUCTOR            |           | **ON**    |
 | ENABLE_DIRECTORY_UPLOAD                   | OFF       | (REMOVED) |
 | ENABLE_DOM4_EVENTS_CONSTRUCTOR            | ON        | ON        |
 | // ENABLE_ENCRYPTED_MEDIA                 |           |           |
