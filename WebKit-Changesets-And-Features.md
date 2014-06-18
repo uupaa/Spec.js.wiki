@@ -10,16 +10,15 @@
 
 以下の表は iOS Version, WebKit Version に該当するタグと Changeset の略歴です。
 
-| iOS       | WebKit         | Tag Date      | Changeset                               |
-|-----------|----------------|---------------|-----------------------------------------|
-|           | 538.42.0       | 2014-06-18    | [latest](http://trac.webkit.org/changeset/170098) |
-| 8         | 538.--.-       | 2014-07-xx    | http://trac.webkit.org/changeset/169xxx |
-| 8 β3     | 538.42.1       | 2014-06-18 ?  | http://trac.webkit.org/changeset/170098 |
-| 8 β2     | 538.39.2       | 2014-06-09    | http://trac.webkit.org/changeset/169722 |
-| 8 β1     | 538.34.9       | 2014-05-19    | http://trac.webkit.org/changeset/169083 |
-| 7.1.1     | 537.51.2       | 2013-07-18    | http://trac.webkit.org/changeset/152851 |
-| 7 β6     | 537.51.1       | 2013-07-15    | http://trac.webkit.org/changeset/152697 |
-| 6.1.4     | 536.26.0       | 2012-07-01    | http://trac.webkit.org/changeset/121654 |
+| iOS Version  | Release    | WebKit    | Changeset                               |
+|--------------|------------|-----------|-----------------------------------------|
+| iOS 8        |            |           |                                         |
+| iOS 8 beta 3 |            | 538.--.-  |                                         |
+| iOS 8 beta 2 | 2014-06-18 | 538.39.2  | [2014-06-09](http://trac.webkit.org/changeset/169722) |
+| iOS 8 beta 1 | 2014-06-04 | 538.34.9  | [2014-05-19](http://trac.webkit.org/changeset/169083) |
+| iOS 7.1.1    | 2014-04-23 | 537.51.2  | [2013-07-18](http://trac.webkit.org/changeset/152851) |
+| iOS 7 beta 6 | 2013-08-15 | 537.51.1  | [2013-07-15](http://trac.webkit.org/changeset/152697) |
+| iOS 6.1.3    | 2013-03-20 | 536.26.0  | [2012-07-01](http://trac.webkit.org/changeset/121654) |
 
 tag が付けられたバージョンを列挙するには、 http://trac.webkit.org/search?q=Versioning を検索してください。
 
@@ -27,7 +26,7 @@ tag が付けられたバージョンを列挙するには、 http://trac.webkit
 Mobile Safari は iOS のメジャーバージョンアップ(iOS 6 → iOS 7)のタイミングで機能追加が行われ、
 マイナーバージョンアップ(iOS 7.0 → iOS 7.1)のタイミングでは、機能追加はほぼ行われません。
 
-iOS デバイスに搭載される Mobile Safari (WebKit)のバージョンは、デバイスが発売されるおよそ2ヶ月前のものになります(iOS 8 なら 2014-07, iOS 9 なら 2015-07 頃のバージョンになります)。
+iOS デバイスに搭載される Mobile Safari (WebKit)のバージョンは、デバイスが発売されるおよそ1〜2ヶ月前のものになります。
 
 このような状況にあるため、新しく発売される iPhone にどのような機能が実装されるかは、WebKit Changeset を watch することである程度の予測を立てる事ができます。
 
