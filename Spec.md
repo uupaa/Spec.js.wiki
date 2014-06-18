@@ -163,9 +163,9 @@ function Spec_create() {
         // --- BROWSER ---
         "USER_AGENT":           "",     // [S] navigator.userAgent string.
                                         //     navigator.userAgent または Spec({ userAgent }) の値です。
-        "BROWSER_NAME":         "",     // [B] Browser name. "Chrome", "Firfox", "AndroidBrowser", "IE", "Safari", "WebKit"
+        "BROWSER_NAME":         "",     // [B] Browser name. "Chrome", "Firfox", "Browser", "IE", "Safari", "WebKit"
                                         //     ブラウザ名です。
-                                        //     Kindle は AndroidBrowser になります。S Browser は Chrome になります
+                                        //     Kindle は "Browser" になります。S Browser は "Chrome" になります
         "BROWSER_SUBNAME":      "",     // [B] Brorser sub-name. "" or "SBrowser" or "Kindle"
                                         //     ブラウザのサブネームです。"SBrowser" または "Kindle" が設定される可能性があります
         "BROWSER_ENGINE":       "",     // [B] Browser render engine. "Blink", "Trident", "Gecko", "WebKit"
