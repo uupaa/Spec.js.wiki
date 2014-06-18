@@ -74,7 +74,6 @@ function Spec(param) { // @arg Object = {} - { dpr, width, height, language, use
     _detectOS(spec, userAgent);
     _detectID(spec, userAgent);
     _detectBrowser(spec, userAgent);
-    _detectNetwork(spec);
 
     return spec;
 }
@@ -88,6 +87,7 @@ SpecObject は [Spec](#Spec)() が返すオブジェクトです。
 function _createSpecObject() {
     // [S] = Set in Spec.js
     // [D] = Set in Device.js
+    // [B] = Set in Browser.js
     return {
         // --- DEVICE ---
         "ID":                   "",     // [S] Device ID picked up from the UserAgent string.
@@ -99,7 +99,7 @@ function _createSpecObject() {
                                         //     端末に搭載されている SoC の型番です。MSM8974 や A5X といった値になります。
         "BRAND":                "",     // [D] Brand name or maker name. eg: Google, Apple, SONY, Nokia, MicroSoft, Nintendo...
                                         //     端末のブランド名またはメーカー名です。
-        "MOBILE":               false,  // [S] Mobile/Tablet Device. Maybe Android or iOS or Windows Phone
+        "MOBILE":               false,  // [B] Mobile/Tablet Device. Maybe Android or iOS or Windows Phone
         "DETECTED":             false,  // [D] Device detected.
                                         //     デバイスID が Device.js のカタログに存在し、特定済みの場合に true になります。
         "LANGUAGE":             "",     // [S] Device/Browser language. "en", "ja", ...
@@ -158,9 +158,9 @@ function _createSpecObject() {
                                         //     デバイスに Bluetooth low energy が搭載されている場合に true になります。
         "NETWORK_DIRECT":       false,  // [D] Enable Wi-Fi Direct.
                                         //     デバイスに Wi-Fi Direct が搭載されている場合に true になります。
-        "NETWORK_CPH":          0,      // [S] Device/Browser connection per host.
+        "NETWORK_CPH":          0,      // [B] Device/Browser connection per host.
                                         //     デバイス(ブラウザ)がホスト毎に同時にリクエストできるコネクションの最大値です
-        "NETWORK_MAX_CONNECTION": 0,    // [S] Device/Browser max connections.
+        "NETWORK_MAX_CONNECTION": 0,    // [B] Device/Browser max connections.
                                         //     デバイス(ブラウザ)が同時にリクエストできるコネクションの最大値です
         // --- BROWSER ---
         "USER_AGENT":           "",     // [S] navigator.userAgent string.
