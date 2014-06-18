@@ -156,16 +156,18 @@ function Spec_create() {
                                         //     デバイスに Bluetooth low energy が搭載されている場合に true になります。
         "NETWORK_DIRECT":       false,  // [D] Enable Wi-Fi Direct.
                                         //     デバイスに Wi-Fi Direct が搭載されている場合に true になります。
-        "NETWORK_CPH":          0,      // [B] Device/Browser connection per host.
-                                        //     デバイス(ブラウザ)がホスト毎に同時にリクエストできるコネクションの最大値です
-        "NETWORK_MAX_CONNECTION": 0,    // [B] Device/Browser max connections.
-                                        //     デバイス(ブラウザ)が同時にリクエストできるコネクションの最大値です
+        "NETWORK_CONNECTION": {         // [B] Device/Browser
+            MAX: 0,                     //     max connections. ホスト毎に同時にリクエストできるコネクションの最大値です
+            CPH: 0                      //     connection per host. 同時にリクエストできるコネクションの最大値です
+        },
         // --- BROWSER ---
         "USER_AGENT":           "",     // [S] navigator.userAgent string.
                                         //     navigator.userAgent または Spec({ userAgent }) の値です。
         "BROWSER_NAME":         "",     // [B] Browser name. "Chrome", "Firfox", "AndroidBrowser", "IE", "Safari", "WebKit"
                                         //     ブラウザ名です。
-                                        //     Kindle は AndroidBrowser に、S Browser は Chrome になります。
+                                        //     Kindle は AndroidBrowser になります。S Browser は Chrome になります
+        "BROWSER_SUBNAME":      "",     // [B] Brorser sub-name. "" or "SBrowser" or "Kindle"
+                                        //     ブラウザのサブネームです。"SBrowser" または "Kindle" が設定される可能性があります
         "BROWSER_ENGINE":       "",     // [B] Browser render engine. "Blink", "Trident", "Gecko", "WebKit"
         "BROWSER_VERSION":      "0.0.0" // [B] Browser Version.
                                         //     UserAgent から求めた ブラウザのバージョン番号(Major, Minor, Patch)番号です
