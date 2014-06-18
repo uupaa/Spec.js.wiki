@@ -15,7 +15,7 @@
 |           | 538.42.0       | 2014-06-18    | [latest](http://trac.webkit.org/changeset/170098) |
 | 8         | 538.--.-       | 2014-07-xx    | http://trac.webkit.org/changeset/169xxx |
 | 8 β3     | 538.42.1       | 2014-06-18 ?  | http://trac.webkit.org/changeset/170098 |
-| 8 β2     | 538.39.2       | 2014-06-05    | http://trac.webkit.org/changeset/169608 |
+| 8 β2     | 538.39.2       | 2014-06-09    | http://trac.webkit.org/changeset/169722 |
 | 8 β1     | 538.34.9       | 2014-05-19    | http://trac.webkit.org/changeset/169083 |
 | 7.1.1     | 537.51.2       | 2013-07-18    | http://trac.webkit.org/changeset/152851 |
 | 7 β6     | 537.51.1       | 2013-07-15    | http://trac.webkit.org/changeset/152697 |
@@ -206,6 +206,7 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
     - ENABLE_WEB_ANIMATIONS が削除されました(Blink fork)
 
 - 利用可能になった機能
+    - CSS JIT on iOS
     - CanvasRenderingContext2D.prototype
         ```js
   // 一部メソッド(setXxx系)は iOS 6 の時点で既に実装済みでした
@@ -415,6 +416,7 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
 
 ### ES6
 - WebKit 538.42.1
+    - http://trac.webkit.org/changeset/169751 [ES6] In a certain app state, Array.prototype.filter() returns incorrect results
 - WebKit 538.39.2
     - http://trac.webkit.org/changeset/169598 [ES6] ArrayIterator should not be exposed in Safari 8
 - WebKit 538.38
@@ -542,6 +544,7 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
 
 ### Media/Video/Audio
 - WebKit 538.42.1
+    - http://trac.webkit.org/changeset/169743 [MediaStream] Add getTracks() support to MediaStream.
 - WebKit 538.39.2
     - http://trac.webkit.org/changeset/169611 [MediaStream] MediaStream.addTrack should not check for tracks ended state.
     - http://trac.webkit.org/changeset/169596 [Media][iOS] allow UA to specify network interface
@@ -664,8 +667,10 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
 
 ### WebGL
 - WebKit 538.42.1
-    - http://trac.webkit.org/changeset/169654 [iOS][WebGL] Float texture extension has a slightly different name
+    - http://trac.webkit.org/changeset/169730 [iOS][WebGL] Fix EXT_shader_texture_lod.
 - WebKit 538.39.2
+    - http://trac.webkit.org/changeset/169714 [iOS][WebGL] Implement OES_vertex_array_object for iOS.
+    - http://trac.webkit.org/changeset/169654 [iOS][WebGL] Float texture extension has a slightly different name
     - http://trac.webkit.org/changeset/169601 [WebGL] Enable WebGL on Windows.
 - WebKit 538.38
     - http://trac.webkit.org/changeset/168639 [WebGL] Implement EXT_shader_texture_lod in WebGL.
@@ -708,9 +713,9 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
 
 ### HTML
 - WebKit 538.42.1
+- WebKit 538.39.2
     - http://trac.webkit.org/changeset/169660 [HTML][iOS] Support pasting HTML
     - http://trac.webkit.org/changeset/169637 [HTML] Align srcset parser with recent spec changes
-- WebKit 538.39.2
     - http://trac.webkit.org/changeset/169570 [HTML][META][iOS] Start ignoring common bogus viewport parameters
         - http://trac.webkit.org/changeset/169570/trunk/Source/WebCore/dom/ViewportArguments.cpp
 
@@ -744,6 +749,7 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
 ### Render
 - WebKit 538.42.1
 - WebKit 538.39.2
+    - http://trac.webkit.org/changeset/169715 REGRESSION: missing underline under CJK text
 - WebKit 538.38
     - http://trac.webkit.org/changeset/169300 [Render] [iOS][WK2] The page scale factor randomly resets to initial scale when editing
     - http://trac.webkit.org/changeset/168830 [Render] GIF animations don't restart after scrolling on iOS WebKit1
@@ -866,6 +872,8 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
 
 ### CSS JIT
 - WebKit 538.42.1
+    - http://trac.webkit.org/changeset/170001 [CSS JIT] add support for the :lang() pseudo class
+    - http://trac.webkit.org/changeset/169958 [CSS JIT] Enable css jit for armv7 on iOS.
 - WebKit 538.39.2
     - http://trac.webkit.org/changeset/169571 [CSS JIT] Corrected arm64 assertion in css jit.
     - http://trac.webkit.org/changeset/169569 [CSS JIT] add support for the "any" pseudo class
@@ -916,8 +924,8 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
 
 ### CSS Regions
 - WebKit 538.42.1
-    - http://trac.webkit.org/changeset/169639 [CSS Regions] Region box incorrectly overlaps floating box
 - WebKit 538.39.2
+    - http://trac.webkit.org/changeset/169639 [CSS Regions] Region box incorrectly overlaps floating box
 - WebKit 538.38
     - http://trac.webkit.org/changeset/168288 [CSS Regions] Elements with overflow:auto are not painted inside regions when following a float
     - http://trac.webkit.org/changeset/167215 [CSS Regions] Hit testing doesn't work in video
@@ -982,9 +990,9 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
 
 ### Subpixel rendering
 - WebKit 538.42.1
+- WebKit 538.39.2
     - http://trac.webkit.org/changeset/169620 [Subpixel rendering] border-radius painting falls back to rectangle when the snapped rounded rect becomes non-renderable.
     - http://trac.webkit.org/changeset/169615 [Subpixel rendering] Buttons in default media controls shift vertically when controls fade in or out.
-- WebKit 538.39.2
 - WebKit 538.38
     - http://trac.webkit.org/changeset/169515 [Subpixel rendering] Selection gap produces a pixel line overlap on inline boxes.
     - http://trac.webkit.org/changeset/169257 [Subpixel rendering] Make webkit-box-shadow painting subpixel aware.
@@ -1039,9 +1047,9 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
 
 ### DOM Event
 - WebKit 538.42.1
+- WebKit 538.39.2
     - http://trac.webkit.org/changeset/169626 [DOM Event][iOS][WK2] WebPage sometimes forces two resize events on animated resize
     - http://trac.webkit.org/changeset/169625 [DOM Event][iOS][WK2] Add device orientation
-- WebKit 538.39.2
 - WebKit 538.38
     - http://trac.webkit.org/changeset/169466 [DOM Event][iOS] Need to notify the keyboard about every KeyDown event.
     - http://trac.webkit.org/changeset/168038 [DOM Event][iOS][WK2] Fix Page Visibility on iOS
@@ -1075,6 +1083,7 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
 ### SVG
 - WebKit 538.42.1
 - WebKit 538.39.2
+    - http://trac.webkit.org/changeset/169689 [SVG][Subpixel rendering] Mask with transformed text does not render.
     - http://trac.webkit.org/changeset/169591 [SVG] Lists styled with SVG fonts are not rendered as expected
 - WebKit 538.38
     - http://trac.webkit.org/changeset/169522 [SVG] getBBox() returns (0,0) when width or height is zero.
@@ -1203,8 +1212,9 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
 
 ### Plugin
 - WebKit 538.42.1
-    - http://trac.webkit.org/changeset/169618 [Plugin][Mac][Silverlight] Tweak plug-in sandbox profiles
+    - http://trac.webkit.org/changeset/169724 Flash video controls hit-test incorrectly after changing topContentInset
 - WebKit 538.39.2
+    - http://trac.webkit.org/changeset/169618 [Plugin][Mac][Silverlight] Tweak plug-in sandbox profiles
 - WebKit 538.38
     - http://trac.webkit.org/changeset/168079 [Plugin][Video] Remove ENABLE_PLUGIN_PROXY_FOR_VIDEO
     - http://trac.webkit.org/changeset/167759 [Plugin][Flash][GTK] `wmode='transparent'` for flash plugin doesn't work
@@ -1222,8 +1232,8 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
 
 ### Web Timing
 - WebKit 538.42.1
-    - http://trac.webkit.org/changeset/169641 [Web Timing] WebTiming information not shown in the inspector
 - WebKit 538.39.2
+    - http://trac.webkit.org/changeset/169641 [Web Timing] WebTiming information not shown in the inspector
 - WebKit 538.38
     - http://trac.webkit.org/changeset/169082 [Web Timing] Collect web timing data on iOS.
     - http://trac.webkit.org/changeset/167377 [Web Timing] Add WEB_TIMING support
@@ -1288,4 +1298,5 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
     - http://trac.webkit.org/changeset/148439 Schedule rendering at regular interval (60fps)
     - http://trac.webkit.org/changeset/147470 [Skia] Enable GPU-accelerated Skia path for FEComposite filter.
     - http://trac.webkit.org/changeset/144043 Implement JIT on Windows 64 bits
+
 
