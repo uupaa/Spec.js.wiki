@@ -1,3 +1,4 @@
+## WebKit Changeset and feature
 
 このエントリは、[WebKit Changeset](http://trac.webkit.org/) から得られる情報をぎゅっと濃縮したものです。
 
@@ -53,7 +54,7 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
     - WebKit から Blink が fork したタイミングで、幾つかの重要な機能がドロップしています
 
 
-| feature define                            | 537.51 (iOS 7) | 538.38 (ここ後で更新します) |
+| feature define                            | 537.51 (iOS 7) | 538.39.2 |
 |-------------------------------------------|-----------|-----------|
 | ENABLE_3D_RENDERING                       | ON        | ON        |
 | ENABLE_ACCELERATED_2D_CANVAS              | OFF       | OFF       |
