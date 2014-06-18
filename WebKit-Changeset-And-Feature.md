@@ -287,6 +287,7 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
     - [未検証] http://trac.webkit.org/changeset/152885 WorkerGlobalScope が onoffline/ononline イベントをサポートしました
 
 - 変化した機能
+    - [未検証] http://trac.webkit.org/changeset/169570 [HTML][META][iOS] 不正な組み合わせの viewport parameter を無視します
     - [未検証] http://trac.webkit.org/changeset/167951 [JS] String#trim が U+200B (ZERO WIDTH SPACE)を処理しなくなりました
     - [未検証] http://trac.webkit.org/changeset/167020 [Function#bind] が js で実装されました
     - [未検証] http://trac.webkit.org/changeset/164139 C++ で書かれていた Array#every, forEach, filter, map, some を[JavaScript で書き直しました](http://trac.webkit.org/browser/trunk/Source/JavaScriptCore/builtins/Array.prototype.js?rev=164139)
@@ -1233,4 +1234,3 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
     - http://trac.webkit.org/changeset/148439 Schedule rendering at regular interval (60fps)
     - http://trac.webkit.org/changeset/147470 [Skia] Enable GPU-accelerated Skia path for FEComposite filter.
     - http://trac.webkit.org/changeset/144043 Implement JIT on Windows 64 bits
-
