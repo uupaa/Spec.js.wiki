@@ -16,7 +16,7 @@ console.log( spec.ID ); // "iPhone 5s"
 ```js
 var spec = Browser( Device( Spec() ) );
 
-if ( spec.ID === "Nexus 7(2013)" ) {
+if ( spec.ID === "Nexus 7 (2013)" ) {
     if (spec.BROWSER_ENGINE === "Blink" && parseFloat(spec.BROWSER_VERSION) > 32) {
         // your task
     }
