@@ -14,7 +14,7 @@ console.log( spec.ID ); // "iPhone 5s"
 ```
 
 ```js
-var spec = Spec();
+var spec = Browser( Device( Spec() ) );
 
 if ( spec.ID === "Nexus 7(2013)" ) {
     if (spec.BROWSER_ENGINE === "Blink" && parseFloat(spec.BROWSER_VERSION) > 32) {
@@ -46,8 +46,7 @@ function Spec(param) { // @arg Object = {} - { dpr, width, height, language, use
                        // @param.height Integer = 0
                        // @param.language String = "en"
                        // @param.userAgent String = ""
-                       // @ret SpecObject - { DEVICE, OS, CPU, GPU, INPUT,
-                       //                     MEMORY, DISPLAY, NETWORK, BROWSER }
+                       // @ret SpecObject - { ID, SOC, ... }
                        // @desc Create SpecObject.
 //{@dev
     $valid($type(param, "Object|omit"), Spec, "param");
@@ -56,7 +55,7 @@ function Spec(param) { // @arg Object = {} - { dpr, width, height, language, use
 
     param = param || {};
 
-    var spec      = _createSpecObject();
+    var spec      = Spec_create();
     var screen    = global["screen"]    || {};
     var nav       = global["navigator"] || {};
     var dpr       = param["dpr"]        || global["devicePixelRatio"] || 1;
@@ -73,7 +72,6 @@ function Spec(param) { // @arg Object = {} - { dpr, width, height, language, use
 
     _detectOS(spec, userAgent);
     _detectID(spec, userAgent);
-    _detectBrowser(spec, userAgent);
 
     return spec;
 }
@@ -84,7 +82,7 @@ function Spec(param) { // @arg Object = {} - { dpr, width, height, language, use
 SpecObject は [Spec](#Spec)() が返すオブジェクトです。  
 
 ```js
-function _createSpecObject() {
+function Spec_create() {
     // [S] = Set in Spec.js
     // [D] = Set in Device.js
     // [B] = Set in Browser.js
@@ -165,11 +163,11 @@ function _createSpecObject() {
         // --- BROWSER ---
         "USER_AGENT":           "",     // [S] navigator.userAgent string.
                                         //     navigator.userAgent または Spec({ userAgent }) の値です。
-        "BROWSER_NAME":         "",     // [S] Browser name. "Chrome", "Firfox", "AndroidBrowser", "IE", "Safari", "WebKit"
+        "BROWSER_NAME":         "",     // [B] Browser name. "Chrome", "Firfox", "AndroidBrowser", "IE", "Safari", "WebKit"
                                         //     ブラウザ名です。
                                         //     Kindle は AndroidBrowser に、S Browser は Chrome になります。
-        "BROWSER_ENGINE":       "",     // [S] Browser render engine. "Blink", "Trident", "Gecko", "WebKit"
-        "BROWSER_VERSION":      "0.0.0" // [S] Browser Version.
+        "BROWSER_ENGINE":       "",     // [B] Browser render engine. "Blink", "Trident", "Gecko", "WebKit"
+        "BROWSER_VERSION":      "0.0.0" // [B] Browser Version.
                                         //     UserAgent から求めた ブラウザのバージョン番号(Major, Minor, Patch)番号です
                                         //     Major.Minor を数値として取り出すには、parseFloat(spec["BROWSER_VERSION"]) を使ってください。
     };
