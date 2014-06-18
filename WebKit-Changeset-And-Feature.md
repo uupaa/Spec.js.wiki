@@ -12,8 +12,9 @@
 
 | iOS Version  | WebKit Version | Tag Date      | Changeset                               |
 |--------------|----------------|---------------|-----------------------------------------|
-|              | 538.39.1       | 2014-06-08    | [latest](http://trac.webkit.org/changeset/169677) |
+|              | 538.41.0       | 2014-06-18    | [latest](http://trac.webkit.org/changeset/169895) |
 | iOS 8        | 538.3x.x       | 2014-07-xx    | http://trac.webkit.org/changeset/169xxx |
+| iOS 8 β2     | 538.39.2       | 2014-06-18    | http://trac.webkit.org/changeset/169608 (2014/06/05版) |
 | iOS 8 β1    | 538.34.9       | 2014-05-19    | http://trac.webkit.org/changeset/169083 |
 | iOS 7.1.1    | 537.51.2       | 2013-07-18    | http://trac.webkit.org/changeset/152851 |
 | iOS 7 β6    | 537.51.1       | 2013-07-15    | http://trac.webkit.org/changeset/152697 |
@@ -53,7 +54,7 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
     - WebKit から Blink が fork したタイミングで、幾つかの重要な機能がドロップしています
 
 
-| feature define                            | 537.51 (iOS 7) | 538.38 |
+| feature define                            | 537.51 (iOS 7) | 538.38 (ここ後で更新します) |
 |-------------------------------------------|-----------|-----------|
 | ENABLE_3D_RENDERING                       | ON        | ON        |
 | ENABLE_ACCELERATED_2D_CANVAS              | OFF       | OFF       |
@@ -204,6 +205,32 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
     - ENABLE_WEB_ANIMATIONS が削除されました(Blink fork)
 
 - 利用可能になった機能
+    - CanvasRenderingContext2D.prototype
+        ```js
+  // 一部メソッド(setXxx系)は iOS 6 の時点で既に実装済みでした
+  "lineDashOffset",
+  "webkitLineDashOffset",
+  "webkitBackingStorePixelRatio",
+  "webkitImageSmoothingEnabled",
+  "setLineDash",
+  "getLineDash",
+  "isPointInStroke",
+  "setAlpha",
+  "setCompositeOperation",
+  "setLineWidth",
+  "setLineCap",
+  "setLineJoin",
+  "setMiterLimit",
+  "clearShadow",
+  "setStrokeColor",
+  "setFillColor",
+  "drawImageFromRect",
+  "setShadow",
+  "webkitPutImageDataHD",
+  "webkitGetImageDataHD",
+  "drawFocusIfNeeded"
+        ```
+        
     - ES6
         - Map, WeakMap, Set
         - Destructuring assignment. `var [a, b] = [b, a];
@@ -218,10 +245,10 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
         - Math functions
         - Promises
         - 利用不能な機能
-            - let, WeakMap
+            - let
     - [未検証] http://trac.webkit.org/changeset/155008 Structured clone アルゴリズムが ES6::Map と ES6::Set をサポートしました (WebKit 537.69)
     - [未検証] http://trac.webkit.org/changeset/154992 XHR.responseType = "json" を実装しました (WebKit 537.68)
-    - [未検証] navigator.hardwareConcurrency が実装されました。ENABLE_NAVIGATOR_HWCONCURRENCY でガードされています
+    - navigator.hardwareConcurrency が実装され iPhone 5 では 3 を返します
 
         ```js
         var concurrency = navigator.hardwareConcurrency;
@@ -253,7 +280,8 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
     - [検証済] http://trac.webkit.org/changeset/163208 window.URL API が実装されました。`new URL("http://user:pass@example.com/path?query#fragment")` が利用できます
     - [未検証] http://trac.webkit.org/changeset/155178 -webkit-filter() で SVG filters をサボートしました `background-image: -webkit-filter(url(image.svg), url(#filter));`
     - [未検証] http://trac.webkit.org/changeset/162582 [CSS] WebSelections (`::selection` 擬似要素) を iOS 上でサポートしました。`::selection` はユーザが選択した部分にルールを適用します
-    - [未検証] http://trac.webkit.org/changeset/154673 DOM3 wheel event を実装しました (WebKit 537.66)
+    - http://trac.webkit.org/changeset/154673 DOM3 wheel event を実装しました (WebKit 537.66)
+        - HTMLElement.prototype.onwheel
     - [未検証] http://trac.webkit.org/changeset/154133 `-webkit-filter()` を実装しました
     - [未検証] http://trac.webkit.org/changeset/153624 `<img srcset>` をサポートしました [テスト](http://trac.webkit.org/browser/trunk/LayoutTests/fast/hidpi/image-srcset-data-srcset.html?rev=153627)
     - [未検証] http://trac.webkit.org/changeset/152885 WorkerGlobalScope が onoffline/ononline イベントをサポートしました
