@@ -10,15 +10,15 @@
 
 以下の表は iOS Version, WebKit Version に該当するタグと Changeset の略歴です。
 
-| iOS          | WebKit         | Tag Date      | Changeset                               |
-|--------------|----------------|---------------|-----------------------------------------|
-|              | 538.41.0       | 2014-06-18    | [latest](http://trac.webkit.org/changeset/169895) |
-| iOS 8        | 538.3x.x       | 2014-07-xx    | http://trac.webkit.org/changeset/169xxx |
-| iOS 8 β2     | 538.39.2       | 2014-06-18    | http://trac.webkit.org/changeset/169608 (2014/06/05版) |
-| iOS 8 β1    | 538.34.9       | 2014-05-19    | http://trac.webkit.org/changeset/169083 |
-| iOS 7.1.1    | 537.51.2       | 2013-07-18    | http://trac.webkit.org/changeset/152851 |
-| iOS 7 β6    | 537.51.1       | 2013-07-15    | http://trac.webkit.org/changeset/152697 |
-| iOS 6.1.4    | 536.26.0       | 2012-07-01    | http://trac.webkit.org/changeset/121654 |
+| iOS       | WebKit         | Tag Date      | Changeset                               |
+|-----------|----------------|---------------|-----------------------------------------|
+|           | 538.41.0       | 2014-06-18    | [latest](http://trac.webkit.org/changeset/169895) |
+| 8         | 538.3x.x       | 2014-07-xx    | http://trac.webkit.org/changeset/169xxx |
+| 8 β2      | 538.39.2       | 2014-06-18    | http://trac.webkit.org/changeset/169608 (2014/06/05版) |
+| 8 β1      | 538.34.9       | 2014-05-19    | http://trac.webkit.org/changeset/169083 |
+| 7.1.1     | 537.51.2       | 2013-07-18    | http://trac.webkit.org/changeset/152851 |
+| 7 β6      | 537.51.1       | 2013-07-15    | http://trac.webkit.org/changeset/152697 |
+| 6.1.4     | 536.26.0       | 2012-07-01    | http://trac.webkit.org/changeset/121654 |
 
 tag が付けられたバージョンを列挙するには、 http://trac.webkit.org/search?q=Versioning を検索してください。
 
