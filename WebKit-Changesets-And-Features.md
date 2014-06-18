@@ -1,4 +1,3 @@
-## WebKit Changeset and feature
 
 このエントリは、[WebKit Changeset](http://trac.webkit.org/) から得られる情報をぎゅっと濃縮したものです。
 
