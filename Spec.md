@@ -194,6 +194,6 @@ function Spec_create() {
 [Device.js]:  https://github.com/uupaa/Device.js/wiki/Device
 [Browser.js]: https://github.com/uupaa/Browser.js/wiki/Browser
 
-[Spec]:  https://github.com/uupaa/Spec.js/wiki/Spec#Spec
+[Spec]:  https://github.com/uupaa/Spec.js/wiki/Spec#spec
 [Device]:  https://github.com/uupaa/Device.js/wiki/Device
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
