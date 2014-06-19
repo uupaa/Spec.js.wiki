@@ -105,7 +105,7 @@ function Spec_create() {
         "FEATURE":              0,      // [D] Device Feature/Function.
                                         //     デバイスの機能や特徴を示すビットパターンです。Device.js で定義されています
         // --- OS ---
-        "OS_TYPE":              "",     // [S] OS type. "Android", "iOS", "Windows Phone", "Windows", "Mac OS X", "Firefox OS", "Game"
+        "OS_TYPE":              "",     // [S] OS type. "Android", "iOS", "Windows Phone", "Windows", "Mac OS X", "Firefox OS", "Fire OS", "Game"
                                         //     OS種別です。
         "OS_VERSION":           "0.0.0",// [S] Current OS version.
                                         //     UserAgent から求めた OS のバージョン(Major, Minor, Patch)番号です。
@@ -163,10 +163,10 @@ function Spec_create() {
                                         //     navigator.userAgent または Spec({ userAgent }) の値です。
         "BROWSER_NAME":         "",     // [B] Browser name. "Chrome", "Firfox", "Browser", "IE", "Safari", "WebKit"
                                         //     ブラウザ名です。
-                                        //     Kindle は "Browser" になります。S Browser は "Chrome" になります。
-                                        //     Android WebView は "Browser", Chrome WebView は "Chrome" になります。
-        "BROWSER_SUBNAME":      "",     // [B] Brorser sub-name. "" or "S Browser" or "Kindle"
-                                        //     ブラウザのサブネームです。"S Browser" または "Kindle" が設定される可能性があります
+                                        //     FirePhone と Kindle は "Browser" になります。S Browser は "Chrome" になります。
+                                        //     Android WebView は "Browser" に Chrome WebView は "Chrome" になります。
+        "BROWSER_CUSTOM":       false,  // [B] Maker customized brorser.
+                                        //     メーカーがカスタマイズを施しているブラウザなら true になります
         "BROWSER_ENGINE":       "",     // [B] Browser render engine. "Blink", "Trident", "Gecko", "WebKit"
         "BROWSER_VERSION":      "0.0.0" // [B] Browser Version.
                                         //     UserAgent から求めた ブラウザのバージョン番号(Major, Minor, Patch)番号です
