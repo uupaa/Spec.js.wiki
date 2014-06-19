@@ -79,7 +79,11 @@ function Spec(param) { // @arg Object = {} - { dpr, width, height, language, use
 
 # SpecObject
 
-SpecObject は [Spec](#Spec)() が返すオブジェクトです。  
+SpecObject は [Spec](#Spec)() や [Spec.create()](#speccreate) が返すオブジェクトです。  
+
+# Spec.create
+
+Spec.create():[SpecObject][] は、デフォルト状態の SpecObject を生成し返します。
 
 ```js
 function Spec_create() {
