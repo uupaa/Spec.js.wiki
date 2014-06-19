@@ -86,6 +86,8 @@ function Spec(param) { // @arg Object = {} - { dpr, width, height, language, use
 
 Spec.create():[SpecObject][] は、デフォルト状態の SpecObject を生成し返します。
 
+スペックが不明な場合や、情報が不足している箇所は、デフォルト値のままになります。
+
 ```js
 function Spec_create() {
     // [S] = Set in Spec.js
@@ -180,7 +182,6 @@ function Spec_create() {
 }
 ```
 
-スペックが不明な場合や、情報が不足している箇所は、デフォルト値のままになります。
 
 
 
