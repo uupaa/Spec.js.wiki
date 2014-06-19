@@ -4,8 +4,13 @@ Spec.js は、[Device.js][], [Browser.js][] と組み合わせて使用します
 
 # SpecObject
 
-SpecObject は、 [Spec][]() が生成する Object です。  
-[Device][]() や [Browser][]() は [Spec][]() で生成した SpecObject にデータを追加/上書きしていきます。
+SpecObject は [Spec][]() や [Spec.create()](#speccreate) が生成し返すオブジェクトです。  
+
+以下のように使用します。
+
+1. [Spec][]() で [SpecObject][] を生成します
+2. [Device][]() でデバイスの情報を設定します
+3. [Browser][]() でブラウザの情報を設定します
 
 ```js
 var spec = Spec();
@@ -76,10 +81,6 @@ function Spec(param) { // @arg Object = {} - { dpr, width, height, language, use
     return spec;
 }
 ```
-
-# SpecObject
-
-SpecObject は [Spec][]() や [Spec.create()](#speccreate) が返すオブジェクトです。  
 
 # Spec.create
 
