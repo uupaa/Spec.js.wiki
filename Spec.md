@@ -37,16 +37,18 @@ param はデバッグ用です。ブラウザ以外の環境でテストを行�
 
 | property          | default |            |
 |-------------------|---------|------------|
-| param.userAgent   | window.navigator.userAgent または "" | ユーザエージェント文字列 |
+| param.dpr         | window.devicePixelRatio または 1.0 | 画面の解像度, Retina Display では 2.0 になります  |
+| param.touch       | window.maxTouchPoints または 0 | タッチ数 | 
 | param.width       | window.screen.width または 0 | 画面の幅 |
 | param.height      | window.screen.height または 0 | 画面の高さ |
 | param.language    | window.navigator.language または "en" | ブラウザのコンテンツ表示用言語 |
-| param.dpr         | window.devicePixelRatio または 1.0 | 画面の解像度, Retina Display では 2.0 になります  |
+| param.userAgent   | window.navigator.userAgent または "" | ユーザエージェント文字列 |
 
 
 ```js
-function Spec(param) { // @arg Object = {} - { dpr, width, height, language, userAgent }
-                       // @param.dpr Number = 1
+function Spec(param) { // @arg Object = {} - { dpr, touch, width, height, language, userAgent }
+                       // @param.dpr Number = 1.0
+                       // @param.touch Integer = 0;
                        // @param.width Integer = 0
                        // @param.height Integer = 0
                        // @param.language String = "en"
@@ -55,7 +57,7 @@ function Spec(param) { // @arg Object = {} - { dpr, width, height, language, use
                        // @desc Create SpecObject.
 //{@dev
     $valid($type(param, "Object|omit"), Spec, "param");
-    $valid($keys(param, "dpr,width,height,language,userAgent"), Spec, "param");
+    $valid($keys(param, "dpr|touch|width|height|language|userAgent"), Spec, "param");
 //}@dev
 
     param = param || {};
@@ -63,7 +65,8 @@ function Spec(param) { // @arg Object = {} - { dpr, width, height, language, use
     var spec      = Spec_create();
     var screen    = global["screen"]    || {};
     var nav       = global["navigator"] || {};
-    var dpr       = param["dpr"]        || global["devicePixelRatio"] || 1;
+    var dpr       = param["dpr"]        || global["devicePixelRatio"] || 1.0;
+    var touch     = param["touch"]      || nav["maxTouchPoints"] || 0;
     var width     = param["width"]      || screen["width"]  || 0;
     var height    = param["height"]     || screen["height"] || 0;
     var language  = param["language"]   || nav["language"]  || "en";
@@ -74,6 +77,7 @@ function Spec(param) { // @arg Object = {} - { dpr, width, height, language, use
     spec["DISPLAY_DPR"] = dpr;
     spec["DISPLAY_LONG"] = Math.max(width, height);
     spec["DISPLAY_SHORT"] = Math.min(width, height);
+    spec["DISPLAY_TOUCH"] = touch;
 
     _detectOS(spec, userAgent);
     _detectID(spec, userAgent);
