@@ -148,7 +148,8 @@ function Spec_create() {
         "DISPLAY_SHORT":        0,      // [D] Display short edge.
                                         //     ディスプレイの短辺の値(short edge)です。単位は Pixel です。縦または横の小さいほうの値になります。
         "DISPLAY_TOUCH":        0,      // [D] Display touch fingers.
-                                        //     同時に認識するタッチポイントの数です。5なら五本の指を同時にトラッキングできます。
+                                        //     同時に認識するタッチポイントの数です。デバイスカタログに記載された値か navigator.maxTouchPoints の値です。
+                                        //     5なら五本の指を同時にトラッキングできます。
                                         //     AndroidBrowser 4.0 未満であれば、この値は 0 または 1 になります https://code.google.com/p/android/issues/detail?id=11909
         // --- NETWORK ---
         "NETWORK_GPS":          false,  // [D] Enable GPS
@@ -170,7 +171,7 @@ function Spec_create() {
                                         //     navigator.userAgent または Spec({ userAgent }) の値です。
         "BROWSER_NAME":         "",     // [B] Browser name. "Chrome", "Firfox", "Browser", "IE", "Safari", "WebKit"
                                         //     ブラウザ名です。
-                                        //     FirePhone と Kindle は "Browser" になります。S Browser は "Chrome" になります。
+                                        //     Fire Phone と Kindle は "Browser" になります。S Browser は "Chrome" になります。
                                         //     Android WebView は "Browser" に Chrome WebView は "Chrome" になります。
         "BROWSER_CUSTOM":       false,  // [B] Maker customized brorser.
                                         //     メーカーがカスタマイズを施しているブラウザなら true になります
