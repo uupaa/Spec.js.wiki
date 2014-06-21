@@ -194,9 +194,9 @@ function Spec_create() {
 
 spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します。
 
-| 関数名           | WEB_VIEW = false | WEB_VIEW = true |
-|-----------------|------------------|-----------------|
-| Browser.isGoodByeAndroidBrowser() | true または false を返します | 常に false を返します | 
+| 関数名           | WEB_VIEW = true |
+|-----------------|-----------------|
+| [Browser.isGoodByeAndroidBrowser](https://github.com/uupaa/Browser.js/wiki/Browser#browserisgoodbyeandroidbrowser)() | 常に false を返します | 
 
 
 
