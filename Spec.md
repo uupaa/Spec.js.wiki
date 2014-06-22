@@ -180,8 +180,6 @@ function Spec_create() {
                                         //     ブラウザ名です。
                                         //     Fire Phone と Kindle は "Browser" になります。S Browser は "Chrome" になります。
                                         //     Android WebView は "Browser" に Chrome WebView は "Chrome" になります。
-        "BROWSER_CUSTOM":       false,  // [B] Maker customized brorser.
-                                        //     メーカーがカスタマイズを施しているブラウザなら true になります
         "BROWSER_ENGINE":       "",     // [B] Browser render engine. "Blink", "Trident", "Gecko", "WebKit"
         "BROWSER_VERSION":      "0.0.0" // [B] Browser Version.
                                         //     UserAgent から求めた ブラウザのバージョン番号(Major, Minor, Patch)番号です
