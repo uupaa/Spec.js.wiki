@@ -1,6 +1,6 @@
 ## WebKit Changeset and feature
 
-このエントリは、[WebKit Changeset](http://trac.webkit.org/) から得られる情報をぎゅっと濃縮したものです。
+このエントリは、[WebKit Changeset](http://trac.webkit.org/) から得られる情報をぎゅっと濃縮(270倍に濃縮)したものです。
 
 このエントリを読み解くことにより、将来 Mobile Safari に実装される機能を予想することもある程度可能です。
 
