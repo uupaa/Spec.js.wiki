@@ -133,8 +133,8 @@ function Spec_create() {
                                         //     CPU クロックの値です。単位は GHzです。
         "CPU_CORES":            0,      // [D] CPU cores. 1(single), 2(dual), 4(quad)
                                         //     CPU コア数です。2 がデュアル, 4 はクアッドコアになります。
-        "CPU_SIMD":             false,  // [D] Enable SIMD (aka ARM-NEON). Tegra 2 is false.
-                                        //     SIMD(NEON) をサポートしている場合に true になります。Tegra 2 では false です。
+//      "CPU_SIMD":             false,  // [D] Enable SIMD (aka ARM-NEON). Tegra 2 is false.
+//                                      //     SIMD(NEON) をサポートしている場合に true になります。Tegra 2 では false です。
         // --- GPU ---
         "GPU_TYPE":             "",     // [D] GPU type. eg: "Adreno", "Tegra", "PowerVR", "Mali", "Immersion", ...
                                         //     GPU 種別です。
@@ -186,6 +186,7 @@ function Spec_create() {
                                         //     Major.Minor を数値として取り出すには、parseFloat(spec["BROWSER_VERSION"]) を使ってください。
     };
 }
+
 ```
 
 ## WEB_VIEW
