@@ -1,6 +1,6 @@
 ## WebKit Changeset and feature
 
-このエントリは、[WebKit Changeset](http://trac.webkit.org/) から得られる情報をぎゅっと濃縮(270倍に濃縮)したものです。
+このエントリは、[WebKit Changeset](http://trac.webkit.org/) から得られる情報をぎゅっと濃縮(約28000件を1000件ほどに濃縮)したものです。
 
 このエントリを読み解くことにより、将来 Mobile Safari に実装される機能を予想することもある程度可能です。
 
@@ -356,14 +356,6 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 ## Changeset
 
 iOS 7 以降に含まれている可能性の高い changeset です。重複していたり重要度の低いものは省略しています。  
-およそ27000件の Changeset を1000件に濃縮しています。
-
-なお、WK1 は WebKit1 で、WK2 は WebKit2 の略語です。
-
-WebKit1 と WebKi2 には互換性がありません。
-
-WebKit1 は WebView や iOS の UIWebView で利用されており、Safari や Mobile Safari は WebKit2 を利用している[らしい](http://steps.dodgson.org/b/2012/03/28/webkit2-and-other-approaches/)です。
-
 
 ### JavaScript
 - WebKit 538.43.40
@@ -1392,4 +1384,9 @@ WebKit1 は WebView や iOS の UIWebView で利用されており、Safari や 
     - http://trac.webkit.org/changeset/144043 Implement JIT on Windows 64 bits
 
 
+# WebKit1 と WebKit2 について
+
+WebKit1(WK1) と WebKi2(WK2) には互換性がありません。
+
+WebKit1 は WebView や iOS の UIWebView で利用されており、Safari や Mobile Safari は WebKit2 を利用している[らしい](http://steps.dodgson.org/b/2012/03/28/webkit2-and-other-approaches/)です。
 
