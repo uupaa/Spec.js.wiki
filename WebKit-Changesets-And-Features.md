@@ -1306,7 +1306,7 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
     - http://trac.webkit.org/changeset/169082 [Web Timing] Collect web timing data on iOS.
     - http://trac.webkit.org/changeset/167377 [Web Timing] Add WEB_TIMING support
 
-## Game Pad API
+### Game Pad API
 - WebKit 538.43.40
     - http://trac.webkit.org/changeset/170500 [Game Pad] Remove use of PlatformStrategies for Gamepad API.
     - http://trac.webkit.org/changeset/170465 [Game Pad][Mac] Add HID-based gamepad implementation for Mac
