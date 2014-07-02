@@ -1,5 +1,6 @@
-
 ## Windows Phone
+
+Windows Phone user agent string is very crazy!
 
 ```js
     // Examples:
