@@ -62,26 +62,31 @@ function Spec(param) { // @arg Object = {} - { dpr, touch, width, height, langua
 
     param = param || {};
 
-    var spec      = Spec_create();
-    var screen    = global["screen"]    || {};
-    var nav       = global["navigator"] || {};
-    var dpr       = param["dpr"]        || global["devicePixelRatio"] || 1.0;
-    var touch     = param["touch"]      || nav["maxTouchPoints"] || 0;
-    var width     = param["width"]      || screen["width"]  || 0;
-    var height    = param["height"]     || screen["height"] || 0;
-    var language  = param["language"]   || nav["language"]  || "en";
-    var userAgent = param["userAgent"]  || nav["userAgent"] || "";
+    var spec   = Spec_create();
+    var screen = global["screen"]    || {};
+    var nav    = global["navigator"] || {};
+    var dpr    = param["dpr"]        || global["devicePixelRatio"] || 1.0;
+    var touch  = param["touch"]      || nav["maxTouchPoints"] || 0;
+    var width  = param["width"]      || screen["width"]  || 0;
+    var height = param["height"]     || screen["height"] || 0;
+    var lang   = param["language"]   || nav["language"]  || "en";
+    var ua     = param["userAgent"]  || nav["userAgent"] || "";
 
-    spec["LANGUAGE"] = language.split("-", 1)[0]; // "en-us" -> "en"
-    spec["USER_AGENT"] = userAgent;
+    spec["LANGUAGE"] = lang.split("-", 1)[0]; // "en-us" -> "en"
+    spec["USER_AGENT"] = ua;
     spec["DISPLAY_DPR"] = dpr;
     spec["DISPLAY_LONG"] = Math.max(width, height);
     spec["DISPLAY_SHORT"] = Math.min(width, height);
     spec["DISPLAY_TOUCH"] = touch;
 
-    _detectOS(spec, userAgent);
-    _detectID(spec, userAgent);
+    if (ua) {
+        _detectOS(spec, ua);      // OS_TYPE, OS_VERSION
+        _detectID(spec, ua);      // ID
+        _detectBrowser(spec, ua); // BROWSER_NAME, BROWSER_ENGINE, BROWSER_VERSION
+        _detectConnection(spec);  // NETWORK_CONNECTION
 
+        spec["MOBILE"] = /Android|iOS|Windows Phone/.test(spec["OS_TYPE"]);
+    }
     return spec;
 }
 ```
@@ -109,7 +114,7 @@ function Spec_create() {
                                         //     端末に搭載されている SoC の型番です。MSM8974 や A5X といった値になります。
         "BRAND":                "",     // [D] Brand name or maker name. eg: Google, Apple, SONY, Nokia, MicroSoft, Nintendo...
                                         //     端末のブランド名またはメーカー名です。
-        "MOBILE":               false,  // [B] Mobile/Tablet Device. Maybe Android or iOS or Windows Phone
+        "MOBILE":               false,  // [S] Mobile/Tablet Device. Maybe Android or iOS or Windows Phone
         "DETECTED":             false,  // [D] Device detected.
                                         //     デバイスID が Device.js のカタログに存在し、特定済みの場合に true になります。
         "LANGUAGE":             "",     // [S] Device/Browser language. "en", "ja", ...
@@ -167,7 +172,7 @@ function Spec_create() {
                                         //     デバイスに NFC が搭載されている場合に true になります。
         "NETWORK_WIFI":         false,  // [D] Enable Wi-Fi.
                                         //     デバイスに WiFi が搭載されている場合に true になります。
-        "NETWORK_CONNECTION": {         // [B] Device/Browser
+        "NETWORK_CONNECTION": {         // [S] Device/Browser
             MAX: 0,                     //     max connections. ホスト毎に同時にリクエストできるコネクションの最大値です
             CPH: 0                      //     connection per host. 同時にリクエストできるコネクションの最大値です
         },
@@ -176,17 +181,16 @@ function Spec_create() {
                                         //     navigator.userAgent または Spec({ userAgent }) の値です。
         "WEB_VIEW":             false,  // [U] WebView
                                         //     WebView 環境においてユーザが設定する値です。一部の関数がこの値を参照し結果が変化します
-        "BROWSER_NAME":         "",     // [B] Browser name. "Chrome", "Firfox", "Browser", "IE", "Safari", "WebKit"
+        "BROWSER_NAME":         "",     // [S] Browser name. "Chrome", "Firfox", "Browser", "IE", "Safari", "WebKit"
                                         //     ブラウザ名です。
                                         //     Fire Phone と Kindle は "Browser" になります。S Browser は "Chrome" になります。
                                         //     Android WebView は "Browser" に Chrome WebView は "Chrome" になります。
-        "BROWSER_ENGINE":       "",     // [B] Browser render engine. "Blink", "Trident", "Gecko", "WebKit"
-        "BROWSER_VERSION":      "0.0.0" // [B] Browser Version.
+        "BROWSER_ENGINE":       "",     // [S] Browser render engine. "Blink", "Trident", "Gecko", "WebKit"
+        "BROWSER_VERSION":      "0.0.0" // [S] Browser Version.
                                         //     UserAgent から求めた ブラウザのバージョン番号(Major, Minor, Patch)番号です
                                         //     Major.Minor を数値として取り出すには、parseFloat(spec["BROWSER_VERSION"]) を使ってください。
     };
 }
-
 ```
 
 ## WEB_VIEW
