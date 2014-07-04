@@ -5,7 +5,7 @@ Spec.js は、[Device.js][], [Browser.js][] と組み合わせて使用します
 # SpecObject
 
 SpecObject は [Spec][]() や [Spec.create()](#speccreate) が生成するデータの入れ物です。  
-SpecObject に対して、 [Device][]() や [Browser][]() を適用することで、項目に値が設定されていきます。
+SpecObject に対して [Device][]() や [Browser][]() を適用することで、項目に値が設定されていきます。
 
 1. [Spec][]() で [SpecObject][] を生成します。UserAgent から特定できる項目について値を設定します
 2. [Device][]() でデバイスの情報を収集します。ID から特定できる項目について値を設定します
