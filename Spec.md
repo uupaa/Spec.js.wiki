@@ -6,10 +6,10 @@ Spec.js は、[Device.js][], [Browser.js][] と組み合わせて使用します
 
 SpecObject は [Spec][]() や [Spec.create()](#speccreate) が生成するデータの入れ物です。  
 
-生成した SpecObject に対して、[Device][]() や [Browser][]() を重ねて使用することで情報を収集します。
+生成した SpecObject に対して、[Device][]() や [Browser][]() を重ねて使用することでより多くの情報が格納されていきます。
 
-1. [Spec][]() で [SpecObject][] を生成します
-2. [Device][]() でデバイスの情報を収集します
+1. [Spec][]() で [SpecObject][] を生成します。UserAgent から特定できる項目について値を設定します
+2. [Device][]() でデバイスの情報を収集します。ID から特定できる項目について値を設定します
 3. [Browser][]() でブラウザの情報を収集します
 
 ```js
@@ -33,7 +33,7 @@ if ( spec.ID === "Nexus 7 (2013)" ) {
 
 Spec(param:Object = {}):[SpecObject][] は、SpecObject を生成し返します。
 
-param はデバッグ用です。ブラウザ以外の環境でテストを行うために必要となる以下の情報を指定します。  
+param はデバッグ/テスト用です。以下の情報を与えることで、特定のブラウザの環境をエミュレーションした状態でテストを行えます。
 
 | property          | default |            |
 |-------------------|---------|------------|
@@ -108,7 +108,7 @@ function Spec_create() {
         "ID":                   "",     // [S,D] Device ID picked up from the UserAgent string.
                                         //     デバイスのIDです。
                                         //     2012年に発売された Nexus 7 は "Nexus 7" に、2013年モデルの Nexus 7 は "Nexus 7 (2013)" になります。
-        "ID_CANDIDATE":         [],     // [S] Device ID candidate. eg: ["iPhone 5", "iPhone 5c", "iPhone 5s"]
+        "ID_CANDIDATE":         [],     // [S,D] Device ID candidate. eg: ["iPhone 5", "iPhone 5c", "iPhone 5s"]
                                         //     デバイスID が特定できない場合に候補のデバイスIDのリストを提示します。
         "SOC":                  "",     // [D] System on chip name. eg: "MSM8974"
                                         //     端末に搭載されている SoC の型番です。MSM8974 や A5X といった値になります。
