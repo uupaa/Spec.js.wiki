@@ -82,9 +82,6 @@ function Spec(param) { // @arg Object = {} - { dpr, touch, width, height, langua
         _detectOS(spec, ua);      // OS_TYPE, OS_VERSION
         _detectID(spec, ua);      // ID
         _detectBrowser(spec, ua); // BROWSER_NAME, BROWSER_ENGINE, BROWSER_VERSION
-        _detectConnection(spec);  // NETWORK_CONNECTION
-
-        spec["MOBILE"] = /Android|iOS|Windows Phone/.test(spec["OS_TYPE"]);
     }
     return spec;
 }
@@ -113,7 +110,6 @@ function Spec_create() {
                                         //     端末に搭載されている SoC の型番です。MSM8974 や A5X といった値になります。
         "BRAND":                "",     // [D] Brand name or maker name. eg: Google, Apple, SONY, Nokia, MicroSoft, Nintendo...
                                         //     端末のブランド名またはメーカー名です。
-        "MOBILE":               false,  // [S] Mobile/Tablet Device. Maybe Android or iOS or Windows Phone
         "DETECTED":             false,  // [D] Device detected.
                                         //     デバイスID が Device.js のカタログに存在し、特定済みの場合に true になります。
         "LANGUAGE":             "",     // [S] Device/Browser language. "en", "ja", ...
@@ -160,19 +156,6 @@ function Spec_create() {
                                         //     同時に認識するタッチポイントの数です。デバイスカタログに記載された値か navigator.maxTouchPoints の値です。
                                         //     5なら五本の指を同時にトラッキングできます。
                                         //     AndroidBrowser 4.0 未満であれば、この値は 0 または 1 になります https://code.google.com/p/android/issues/detail?id=11909
-        // --- NETWORK ---
-        "NETWORK_GPS":          false,  // [D] Enable GPS
-                                        //     デバイスに GPS が搭載されている場合に true になります。GPSを省略した廉価版が混在している場合は false になります。
-        "NETWORK_3G":           false,  // [D] Enable 3G.
-                                        //     デバイスに 3G が搭載されている場合に true になります。
-        "NETWORK_LTE":          false,  // [D] Enable LTE. (4G)
-                                        //     デバイスに LTE が搭載されている場合に true になります。
-        "NETWORK_NFC":          false,  // [D] Enable NFC.
-                                        //     デバイスに NFC が搭載されている場合に true になります。
-        "NETWORK_CONNECTION": {         // [S] Device/Browser
-            MAX: 0,                     //     max connections. ホスト毎に同時にリクエストできるコネクションの最大値です
-            CPH: 0                      //     connection per host. 同時にリクエストできるコネクションの最大値です
-        },
         // --- BROWSER ---
         "USER_AGENT":           "",     // [S] navigator.userAgent string.
                                         //     navigator.userAgent または Spec({ userAgent }) の値です。
