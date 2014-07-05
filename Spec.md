@@ -7,7 +7,7 @@ SpecObject は [Spec][]() や [Spec.create()](#speccreate) が生成するデー
 SpecObject に対して [Device][]() や [Browser][]() を適用することで、項目に値が設定されていきます。
 
 1. [Spec][]() で [SpecObject][] を生成します。UserAgent から特定できる項目について値を設定します
-2. [Device][]() でデバイスの情報を収集します。ID から特定できる項目について値を設定します
+2. [Device][]() でデバイスの情報を収集します。デバイス ID から特定できる項目について値を設定します
 3. [Browser][]() でブラウザの情報を収集します
 
 ```js
