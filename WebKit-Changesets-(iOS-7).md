@@ -1,6 +1,6 @@
-## WebKit 537.51
+## iOS 7.x
 
-iOS 7 に含まれている主な変化をまとめました。
+WebKit 536.26.0 〜 537.51.2 までの主な変化をまとめました。
 
 - http://trac.webkit.org/changeset/151951 [DOM] add support `document.currentScript` property
 - http://trac.webkit.org/changeset/151914 [WebAudio] WaveTable name has changed to PeriodicWave
