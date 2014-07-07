@@ -1,4 +1,3 @@
-## Feature Define
 
 ### コンパイルフラグ(feature define)と、そこから推測される機能について
 
