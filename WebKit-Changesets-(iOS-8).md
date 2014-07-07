@@ -1,4 +1,4 @@
-## WebKit 538.34.9 and over
+## WebKit 538.34.9
 
 iOS 8 beta 1 〜 beta 3 相当における主な変化をまとめました
 
