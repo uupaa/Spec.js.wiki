@@ -1,4 +1,4 @@
-## WebKit Changesets (iOS 7 and over)
+## WebKit Changesets
 
 iOS 7 以降に含まれている可能性の高い changeset です。重複していたり重要度の低いものは省略しています。  
 
