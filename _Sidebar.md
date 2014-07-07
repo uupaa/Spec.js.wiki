@@ -1,6 +1,5 @@
 - [Spec](./Spec)
     - [UserAgent](./UserAgent-string)
-
 - [WebKit Changesets](./WebKit-Changesets)
     - [Version table](./iOS-and-WebKit-version-table)
     - [Feature define](./iOS-7-and-8-Feature-Define)
