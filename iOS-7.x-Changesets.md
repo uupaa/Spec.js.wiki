@@ -1,4 +1,4 @@
-## iOS 7.x
+## iOS 7.x Changesets
 
 WebKit 536.26.0 〜 537.51.2 までの主な変化をまとめました。
 
