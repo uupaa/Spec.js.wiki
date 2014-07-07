@@ -1,4 +1,4 @@
-## iOS 8.x
+## iOS 8.x Changesets
 
 WebKit 538.34.9(iOS 8 beta 1) 〜 WebKit 538.43.0 (iOS 8 beta 3) 相当における主な変化をまとめました
 
