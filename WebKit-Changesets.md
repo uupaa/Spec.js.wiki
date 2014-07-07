@@ -1,3 +1,24 @@
+このエントリは、[WebKit Changeset](http://trac.webkit.org/) から得られる情報をぎゅっと濃縮(約28000件を1000件ほどに濃縮)したものです。
+
+このエントリを読み解くことにより、将来 Mobile Safari に実装される機能を予想することもある程度可能です。
+
+このドキュメントは随時更新していく予定です。
+
+以下のリンクも参照してください
+
+- [Version table](./iOS-and-WebKit-version-table)
+- [Feature define](./iOS-7-and-8-Feature-Define)
+- [iOS 7.x](./iOS-7.x-Changesets)
+- [iOS 8.x](./iOS-8.x-Changesets)
+
+# WebKit1 と WebKit2 について
+
+WebKit1(WK1) と WebKi2(WK2) には互換性がありません。
+
+WebKit1 は WebView や iOS の UIWebView で利用されており、Safari や Mobile Safari は WebKit2 を利用している[らしい](http://steps.dodgson.org/b/2012/03/28/webkit2-and-other-approaches/)です。
+
+
+
 ## WebKit Changesets
 
 iOS 7 以降に含まれている可能性の高い changeset です。重複していたり重要度の低いものは省略しています。  
