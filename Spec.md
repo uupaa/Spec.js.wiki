@@ -11,12 +11,6 @@ SpecObject に対して [Device][]() や [Browser][]() を適用することで�
 3. [Browser][]() でブラウザの情報を収集します
 
 ```js
-var spec = Spec();
-
-console.log( spec.ID ); // "iPhone 5s"
-```
-
-```js
 var spec = Browser( Device( Spec() ) );
 
 if ( spec.ID === "Nexus 7 (2013)" ) {
@@ -100,77 +94,88 @@ function Spec_create() {
     // [U] = Set by User.
     return {
         // --- DEVICE ---
-        "ID":                   "",     // [S,D] Device ID picked up from the UserAgent string.
-                                        //     デバイスのIDです。
-                                        //     2012年に発売された Nexus 7 は "Nexus 7" に、2013年モデルの Nexus 7 は "Nexus 7 (2013)" になります。
-        "ID_CANDIDATE":         [],     // [S,D] Device ID candidate. eg: ["iPhone 5", "iPhone 5c", "iPhone 5s"]
-                                        //     デバイスID が特定できない場合に候補のデバイスIDのリストを提示します。
-        "SOC":                  "",     // [D] System on chip name. eg: "MSM8974"
-                                        //     端末に搭載されている SoC の型番です。MSM8974 や A5X といった値になります。
-        "BRAND":                "",     // [D] Brand name or maker name. eg: Google, Apple, SONY, Nokia, MicroSoft, Nintendo...
-                                        //     端末のブランド名またはメーカー名です。
-        "DETECTED":             false,  // [D] Device detected.
-                                        //     デバイスID が Device.js のカタログに存在し、特定済みの場合に true になります。
-        "LANGUAGE":             "",     // [S] Device/Browser language. "en", "ja", ...
-                                        //     デバイスの表示言語です
-        "FEATURE":              0,      // [D] Device Feature/Function.
-                                        //     デバイスの機能や特徴を示すビットパターンです。Device.js で定義されています
+        "ID":                   "",     // [S,D] Device ID picked up from the UserAgent string. eg: "iPhone 5"
+        "ID_CANDIDATE":         [],     // [S,D] Candidate the device ID lists. If cannot be device id determined. ["iPhone 5", "iPhone 5c", "iPhone 5s"]
+        "SOC":                  "",     // [D] System on chip name. eg: "MSM8974", "A5X"
+        "BRAND":                "",     // [D] Device brand name or device maker name. eg: "Other", "Apple", "Google", "Amazon"...
+        "DETECTED":             false,  // [D] Device is described in the catalog.
+        "LANGUAGE":             "",     // [S] Browser/Content language. "en", "ja", ...
+        "FEATURE":              0,      // [D] A bit pattern that indicates the features and functionality of the device.
         // --- OS ---
-        "OS_TYPE":              "",     // [S] OS type. "Android", "iOS", "Windows Phone", "Windows", "Mac OS X", "Firefox OS", "Fire OS", "Game"
-                                        //     OS種別です。
-        "OS_VERSION":           "0.0.0",// [S] Current OS version.
-                                        //     UserAgent から求めた OS のバージョン(Major, Minor, Patch)番号です。
-                                        //     Major.Minor を数値として取り出すには、parseFloat(spec["OS_VERSION"]) を使ってください。
-        "OS_RELEASE_VERSION":   "0.0.0",// [D] Release OS version.
-                                        //     端末発売時のバージョン(Major, Minor, Patch)番号です。
-        "OS_HIGHEST_VERSION":   "0.0.0",// [D] Highest OS version.
-                                        //     OSの更新が停止したバージョン(Major, Minor, Patch)番号です。
+        "OS_TYPE":              "",     // [S] The OS type. eg: "Android", "iOS", "Windows Phone", "Windows", "Mac OS X", "Firefox OS", "Fire OS", "Game"
+        "OS_VERSION":           "0.0.0",// [S] Detected Current OS version from User Agent string. format "{{Major}},{{Minor}},{{Patch}}"
+                                        //     Convert to a floating point number are `parseFloat(spec["OS_VERSION"])`
+        "OS_RELEASE_VERSION":   "0.0.0",// [D] The OS version of the device at the release date. format "{{Major}},{{Minor}},{{Patch}}"
+        "OS_HIGHEST_VERSION":   "0.0.0",// [D] The OS version of the end of support. format "{{Major}},{{Minor}},{{Patch}}"
         // --- CPU ---
         "CPU_TYPE":             "",     // [D] CPU type. "ARM", "ARM64", "ATOM"
-                                        //     CPU 種別です。
-        "CPU_CLOCK":            0.0,    // [D] CPU clock (GHz).
-                                        //     CPU クロックの値です。単位は GHzです。
-        "CPU_CORES":            0,      // [D] CPU cores. 1(single), 2(dual), 4(quad)
-                                        //     CPU コア数です。2 がデュアル, 4 はクアッドコアになります。
-//      "CPU_SIMD":             false,  // [D] Enable SIMD (aka ARM-NEON). Tegra 2 is false.
-//                                      //     SIMD(NEON) をサポートしている場合に true になります。Tegra 2 では false です。
+        "CPU_CLOCK":            0.0,    // [D] CPU clock, GHz.
+        "CPU_CORES":            0,      // [D] CPU cores. 1(single core), 2(dual core), 4(quad core)
         // --- GPU ---
         "GPU_TYPE":             "",     // [D] GPU type. eg: "Adreno", "Tegra", "PowerVR", "Mali", "Immersion", ...
-                                        //     GPU 種別です。
         "GPU_ID":               "",     // [D] GPU ID. eg: "330"
         // --- MEMORY ---
-        "RAM":                  0.0,    // [D] RAM size. eg: 2048 (2GB)
-                                        //     端末に搭載されている RAM サイズです。単位は MB です。
+        "RAM":                  0.0,    // [D] RAM size, MBs.
         // --- DISPLAY ---
-        "DISPLAY_DPR":          0.0,    // [S,D] Display Device Pixel Ratio.
-                                        //     Device Pixel Ratio (`window.devicePixelRatio`) の値です。
+        "DISPLAY_DPR":          0.0,    // [S,D] Display Device Pixel Ratio. window.devicePixelRatio value
         "DISPLAY_PPI":          0,      // [D] Display Pixel Per Inch.
-                                        //     Pixel Per Inch の値です。この値が大きいほど高精細になります。
-        "DISPLAY_SIZE":         0.0,    // [D] Display size(inch).
-        "DISPLAY_LONG":         0,      // [D] Display long edge.
-                                        //     ディスプレイの長辺の値(long edge)です。単位は Pixel です。縦または横の大きいほうの値になります。
-        "DISPLAY_SHORT":        0,      // [D] Display short edge.
-                                        //     ディスプレイの短辺の値(short edge)です。単位は Pixel です。縦または横の小さいほうの値になります。
-        "DISPLAY_TOUCH":        0,      // [D] Display touch fingers.
-                                        //     同時に認識するタッチポイントの数です。デバイスカタログに記載された値か navigator.maxTouchPoints の値です。
-                                        //     5なら五本の指を同時にトラッキングできます。
-                                        //     AndroidBrowser 4.0 未満であれば、この値は 0 または 1 になります https://code.google.com/p/android/issues/detail?id=11909
+        "DISPLAY_SIZE":         0.0,    // [D] Display size, Inches.
+        "DISPLAY_LONG":         0,      // [D] Display long edge, pixels.
+        "DISPLAY_SHORT":        0,      // [D] Display short edge, pixels.
+        "DISPLAY_TOUCH":        0,      // [D] Display multi touch fingers. device catalog value or navigator.maxTouchPoints value
+                                        //     see https://code.google.com/p/android/issues/detail?id=11909
         // --- BROWSER ---
-        "USER_AGENT":           "",     // [S] navigator.userAgent string.
-                                        //     navigator.userAgent または Spec({ userAgent }) の値です。
-        "WEB_VIEW":             false,  // [U] WebView
-                                        //     WebView 環境においてユーザが設定する値です。一部の関数がこの値を参照し結果が変化します
+        "USER_AGENT":           "",     // [S] navigator.userAgent value or Spec({ userAgent: ... }) value.
+        "WEB_VIEW":             false,  // [U] Is WebView flag. This value set by user.
+                                        //     Some functions refer to this value, the results will change.
         "BROWSER_NAME":         "",     // [S] Browser name. "Chrome", "Firfox", "Browser", "IE", "Safari", "WebKit"
-                                        //     ブラウザ名です。
-                                        //     Fire Phone と Kindle は "Browser" になります。S Browser は "Chrome" になります。
-                                        //     Android WebView は "Browser" に Chrome WebView は "Chrome" になります。
+                                        //     Android Browser -> "Browser"
+                                        //     Android WebView -> "Browser"
+                                        //     Chrome WebView  -> "Chrome"
+                                        //     S Browser       -> "Chrome"
+                                        //     Fire Phone      -> "Browser"
+                                        //     Kindle          -> "Browser"
         "BROWSER_ENGINE":       "",     // [S] Browser render engine. "Blink", "Trident", "Gecko", "WebKit"
-        "BROWSER_VERSION":      "0.0.0" // [S] Browser Version.
-                                        //     UserAgent から求めた ブラウザのバージョン番号(Major, Minor, Patch)番号です
-                                        //     Major.Minor を数値として取り出すには、parseFloat(spec["BROWSER_VERSION"]) を使ってください。
+        "BROWSER_VERSION":      "0.0.0" // [S] Browser version from UserAgent String. format: "{{Major}}.{{Minor}}.{{Patch}}"
     };
 }
 ```
+
+## SpecObject setter
+
+以下は、 Spec(), Device(), Device.id() で設定される項目の一覧です。
+
+| SpecObject          | Spec() | Device()<br />Wellknown<br />Device | Device()<br />Unknown<br />Device | Device.id() |
+|---------------------|--------|-------|-------|-------|
+| ID                  | YES    | YES   | YES   | YES   |
+| ID_CANDIDATE        | YES    |       | YES   |       |
+| SOC                 |        | YES   | YES   | YES   |
+| BRAND               |        | YES   | YES   | YES   |
+| DETECTED            |        | true  | false | true  |
+| LANGUAGE            | YES    |       |       |       |
+| FEATURE             |        | YES   | YES   | YES   |
+| OS_TYPE             | YES    |       |       | YES   |
+| OS_VERSION          | YES    |       |       | YES   |
+| OS_RELEASE_VERSION  |        | YES   | YES   | YES   |
+| OS_HIGHEST_VERSION  |        | YES   | YES   | YES   |
+| CPU_TYPE            |        | YES   | YES   | YES   |
+| CPU_CLOCK           |        | YES   | YES   | YES   |
+| CPU_CORES           |        | YES   | YES   | YES   |
+| GPU_TYPE            |        | YES   | YES   | YES   |
+| GPU_ID              |        | YES   | YES   | YES   |
+| RAM                 |        | YES   | YES   | YES   |
+| DISPLAY_DPR         | YES    | YES   | YES   | YES   |
+| DISPLAY_PPI         |        | YES   | YES   | YES   |
+| DISPLAY_SIZE        |        | YES   | YES   | YES   |
+| DISPLAY_LONG        | YES    | YES   | YES   | YES   |
+| DISPLAY_SHORT       | YES    | YES   | YES   | YES   |
+| DISPLAY_TOUCH       | YES    | YES   | YES   | YES   |
+| USER_AGENT          | YES    |       |       |       |
+| WEB_VIEW            |        |       |       |       |
+| BROWSER_NAME        | YES    |       |       |       |
+| BROWSER_ENGINE      | YES    |       |       |       |
+| BROWSER_VERSION     | YES    |       |       |       |
+
 
 ## WEB_VIEW
 
