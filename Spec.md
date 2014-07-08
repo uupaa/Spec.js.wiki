@@ -145,10 +145,10 @@ function Spec_create() {
 
 以下は、 Spec(), Device(), Device.id() で設定される項目の一覧です。
 
-- Device() Wellknown は、Device.js のデバイスカタログに記載されているデバイスIDを指定した場合の動作です
-- Device() Unknown   は、Device.js のデバイスカタログに記載されていないデバイスIDを指定した場合の動作です
+- Wellknown はデバイスカタログに存在するデバイスIDを指定した場合の動作です。
+- Alternate はデバイスカタログに存在しない未知のデバイスIDを指定した場合の動作です。その場合はカタログに載っている[代替ID][AlternateDevice]を指定したものとして動作します
 
-| SpecObject          | Spec() | Device()<br />Wellknown | Device()<br />Unknown | Device.id()<br />Wellknown | Device.id()<br />Unknown |
+| SpecObject          | Spec() | Device()<br />Wellknown | Device()<br />Alternate | Device.id()<br />Wellknown | Device.id()<br />Alternate |
 |---------------------|--------|-------|-------|-------|-------|
 | ID                  | YES    | YES   | YES   | YES   |       |
 | ID_CANDIDATE        | YES    |       | YES   |       |       |
@@ -205,4 +205,5 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [Device]:  https://github.com/uupaa/Device.js/wiki/Device
 [Device.id]:  https://github.com/uupaa/Device.js/wiki/Device#deviceid
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
+[AlternateDevice]: https://github.com/uupaa/Device.js/wiki/Device#alternatedevice
 
