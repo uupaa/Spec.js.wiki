@@ -144,7 +144,7 @@ if ( spec.ID === "Nexus 7 (2013)" ) {
 #### Wellknown Device
 
 以下は、[Spec][](), [Device][](), [Device.id][]() で設定される SpecObject のプロパティの一覧です。
-[Spec][]() で UserAgent から抽出したデバイス ID が、Device.js のデバイスカタログに存在しない場合は、設定されるプロパティが異なります。[Alternate Device](#alternatedevice) の表を参照してください。
+[Spec][]() で UserAgent から抽出したデバイス ID が、Device.js のデバイスカタログに存在しない場合は、設定されるプロパティが少々異なります。[Alternate Device](#alternatedevice) の表を参照してください。
 
 | SpecObject          | Spec() | Device() | Device.id() |
 |---------------------|--------|----------|-------------|
