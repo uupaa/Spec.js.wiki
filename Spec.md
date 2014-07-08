@@ -3,12 +3,12 @@ Spec.js は、[Device.js][], [Browser.js][] と組み合わせて使用するラ
 
 # SpecObject
 
-SpecObject は [Spec][]() や [Spec.create()](#speccreate) が生成するデータの入れ物です。  
-SpecObject に対して [Device][]() や [Browser][]() を適用することで、項目に値が設定されていきます。
+SpecObject はデバイスやブラウザの情報の入れ物です。  
+[Spec][](), [Spec.create()](#speccreate), [Device.id()](#Device.id) が返します。
 
-1. [Spec][]() で [SpecObject][] を生成します。UserAgent から特定できる項目について値を設定します
-2. [Device][]() でデバイスの情報を収集します。デバイス ID から特定できる項目について値を設定します
-3. [Browser][]() でブラウザの情報を収集します
+[Spec][]() が返す SpecObject に対して [Device][]() や [Browser][]() を順番に適用することで、各項目に有効な値が追加設定されていきます。
+
+デバイスが特定できない場合や、情報が不足している項目は、デフォルト値のままになります。
 
 ```js
 var spec = Browser( Device( Spec() ) );
@@ -23,7 +23,8 @@ if ( spec.ID === "Nexus 7 (2013)" ) {
 
 # Spec
 
-Spec(param:Object = {}):[SpecObject][] は、SpecObject を生成し返します。
+Spec(param:Object = {}):[SpecObject][] は、SpecObject を生成し、
+UserAgent から特定できる項目について値を設定して返します。
 
 param はデバッグ/テスト用です。以下の情報を与えることで、特定のブラウザの環境をエミュレーションした状態でテストを行えます。
 
@@ -82,9 +83,8 @@ function Spec(param) { // @arg Object = {} - { dpr, touch, width, height, langua
 
 # Spec.create
 
-Spec.create():[SpecObject][] は、デフォルト状態の SpecObject を生成し返します。
+Spec.create():[SpecObject][] は、デフォルト値が設定された SpecObject を生成し、返します。
 
-スペックが不明な場合や、情報が不足している箇所は、デフォルト値のままになります。
 
 ```js
 function Spec_create() {
@@ -145,7 +145,10 @@ function Spec_create() {
 
 以下は、 Spec(), Device(), Device.id() で設定される項目の一覧です。
 
-| SpecObject          | Spec() | Device()<br />Wellknown<br />Device | Device()<br />Unknown<br />Device | Device.id() |
+- Device() Wellknown は、Device.js のデバイスカタログに記載されているデバイスIDを指定した場合の動作です
+- Device() Unknown   は、Device.js のデバイスカタログに記載されていないデバイスIDを指定した場合の動作です
+
+| SpecObject          | Spec() | Device()<br />Wellknown | Device()<br />Unknown | Device.id() |
 |---------------------|--------|-------|-------|-------|
 | ID                  | YES    | YES   | YES   | YES   |
 | ID_CANDIDATE        | YES    |       | YES   |       |
@@ -200,4 +203,6 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 
 [Spec]:  https://github.com/uupaa/Spec.js/wiki/Spec#spec
 [Device]:  https://github.com/uupaa/Device.js/wiki/Device
+[Device.id]:  https://github.com/uupaa/Device.js/wiki/Device#deviceid
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
+
