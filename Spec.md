@@ -148,36 +148,36 @@ function Spec_create() {
 - Device() Wellknown は、Device.js のデバイスカタログに記載されているデバイスIDを指定した場合の動作です
 - Device() Unknown   は、Device.js のデバイスカタログに記載されていないデバイスIDを指定した場合の動作です
 
-| SpecObject          | Spec() | Device()<br />Wellknown | Device()<br />Unknown | Device.id() |
-|---------------------|--------|-------|-------|-------|
-| ID                  | YES    | YES   | YES   | YES   |
-| ID_CANDIDATE        | YES    |       | YES   |       |
-| SOC                 |        | YES   | YES   | YES   |
-| BRAND               |        | YES   | YES   | YES   |
-| DETECTED            |        | true  | false | true  |
-| LANGUAGE            | YES    |       |       |       |
-| FEATURE             |        | YES   | YES   | YES   |
-| OS_TYPE             | YES    |       |       | YES   |
-| OS_VERSION          | YES    |       |       | YES   |
-| OS_RELEASE_VERSION  |        | YES   | YES   | YES   |
-| OS_HIGHEST_VERSION  |        | YES   | YES   | YES   |
-| CPU_TYPE            |        | YES   | YES   | YES   |
-| CPU_CLOCK           |        | YES   | YES   | YES   |
-| CPU_CORES           |        | YES   | YES   | YES   |
-| GPU_TYPE            |        | YES   | YES   | YES   |
-| GPU_ID              |        | YES   | YES   | YES   |
-| RAM                 |        | YES   | YES   | YES   |
-| DISPLAY_DPR         | YES    | YES   | YES   | YES   |
-| DISPLAY_PPI         |        | YES   | YES   | YES   |
-| DISPLAY_SIZE        |        | YES   | YES   | YES   |
-| DISPLAY_LONG        | YES    | YES   | YES   | YES   |
-| DISPLAY_SHORT       | YES    | YES   | YES   | YES   |
-| DISPLAY_TOUCH       | YES    | YES   | YES   | YES   |
-| USER_AGENT          | YES    |       |       |       |
-| WEB_VIEW            |        |       |       |       |
-| BROWSER_NAME        | YES    |       |       |       |
-| BROWSER_ENGINE      | YES    |       |       |       |
-| BROWSER_VERSION     | YES    |       |       |       |
+| SpecObject          | Spec() | Device()<br />Wellknown | Device()<br />Unknown | Device.id()<br />Wellknown | Device.id()<br />Unknown |
+|---------------------|--------|-------|-------|-------|-------|
+| ID                  | YES    | YES   | YES   | YES   |       |
+| ID_CANDIDATE        | YES    |       | YES   |       |       |
+| SOC                 |        | YES   | YES   | YES   |       |
+| BRAND               |        | YES   | YES   | YES   |       |
+| DETECTED            |        | true  | false | true  |       |
+| LANGUAGE            | YES    |       |       |       |       |
+| FEATURE             |        | YES   | YES   | YES   |       |
+| OS_TYPE             | YES    |       |       | YES   |       |
+| OS_VERSION          | YES    |       |       | YES   |       |
+| OS_RELEASE_VERSION  |        | YES   | YES   | YES   |       |
+| OS_HIGHEST_VERSION  |        | YES   | YES   | YES   |       |
+| CPU_TYPE            |        | YES   | YES   | YES   |       |
+| CPU_CLOCK           |        | YES   | YES   | YES   |       |
+| CPU_CORES           |        | YES   | YES   | YES   |       |
+| GPU_TYPE            |        | YES   | YES   | YES   |       |
+| GPU_ID              |        | YES   | YES   | YES   |       |
+| RAM                 |        | YES   | YES   | YES   |       |
+| DISPLAY_DPR         | YES    | YES   | YES   | YES   |       |
+| DISPLAY_PPI         |        | YES   | YES   | YES   |       |
+| DISPLAY_SIZE        |        | YES   | YES   | YES   |       |
+| DISPLAY_LONG        | YES    | YES   | YES   | YES   |       |
+| DISPLAY_SHORT       | YES    | YES   | YES   | YES   |       |
+| DISPLAY_TOUCH       | YES    | YES   | YES   | YES   |       |
+| USER_AGENT          | YES    |       |       |       |       |
+| WEB_VIEW            |        |       |       |       |       |
+| BROWSER_NAME        | YES    |       |       |       |       |
+| BROWSER_ENGINE      | YES    |       |       |       |       |
+| BROWSER_VERSION     | YES    |       |       |       |       |
 
 
 ## WEB_VIEW
