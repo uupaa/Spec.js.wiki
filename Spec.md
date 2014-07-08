@@ -140,78 +140,76 @@ if ( spec.ID === "Nexus 7 (2013)" ) {
 }
 ```
 
+### どの関数でどのプロパティが設定されるのか
 
-#### Wellknown Device
+以下は、[Spec][](), [Device][]() で設定される SpecObject のプロパティの一覧です。
+UserAgent から抽出したデバイス ID が未知のデバイスIDだった場合は、Device Alternate の列が適用されます。
 
-以下は、[Spec][](), [Device][](), [Device.id][]() で設定される SpecObject のプロパティの一覧です。
-[Spec][]() で UserAgent から抽出したデバイス ID が、Device.js のデバイスカタログに存在しない場合は、設定されるプロパティが少々異なります。[Alternate Device](#alternatedevice) の表を参照してください。
+| SpecObject          | Spec | Device | Device<br />Alternate |
+|---------------------|------|--------|-------|
+| ID                  | YES  | YES    | YES   |
+| ID_CANDIDATE        | YES  |        | YES   |
+| SOC                 |      | YES    | YES   |
+| BRAND               |      | YES    | YES   |
+| DETECTED            |      | true   | false |
+| LANGUAGE            | YES  |        |       |
+| FEATURE             |      | YES    | YES   |
+| OS_TYPE             | YES  |        |       |
+| OS_VERSION          | YES  |        |       |
+| OS_RELEASE_VERSION  |      | YES    | YES   |
+| OS_HIGHEST_VERSION  |      | YES    | YES   |
+| CPU_TYPE            |      | YES    | YES   |
+| CPU_CLOCK           |      | YES    | YES   |
+| CPU_CORES           |      | YES    | YES   |
+| GPU_TYPE            |      | YES    | YES   |
+| GPU_ID              |      | YES    | YES   |
+| RAM                 |      | YES    | YES   |
+| DISPLAY_DPR         | YES  | YES    | YES   |
+| DISPLAY_PPI         |      | YES    | YES   |
+| DISPLAY_SIZE        |      | YES    | YES   |
+| DISPLAY_LONG        | YES  | YES    | YES   |
+| DISPLAY_SHORT       | YES  | YES    | YES   |
+| DISPLAY_TOUCH       | YES  | YES    | YES   |
+| USER_AGENT          | YES  |        |       |
+| WEB_VIEW            |      |        |       |
+| BROWSER_NAME        | YES  |        |       |
+| BROWSER_ENGINE      | YES  |        |       |
+| BROWSER_VERSION     | YES  |        |       |
 
-| SpecObject          | Spec() | Device() | Device.id() |
-|---------------------|--------|----------|-------------|
-| ID                  | YES    | YES      | YES         |
-| ID_CANDIDATE        | YES    |          |             |
-| SOC                 |        | YES      | YES         |
-| BRAND               |        | YES      | YES         |
-| DETECTED            |        | true     | true        |
-| LANGUAGE            | YES    |          |             |
-| FEATURE             |        | YES      | YES         |
-| OS_TYPE             | YES    |          | YES         |
-| OS_VERSION          | YES    |          | YES         |
-| OS_RELEASE_VERSION  |        | YES      | YES         |
-| OS_HIGHEST_VERSION  |        | YES      | YES         |
-| CPU_TYPE            |        | YES      | YES         |
-| CPU_CLOCK           |        | YES      | YES         |
-| CPU_CORES           |        | YES      | YES         |
-| GPU_TYPE            |        | YES      | YES         |
-| GPU_ID              |        | YES      | YES         |
-| RAM                 |        | YES      | YES         |
-| DISPLAY_DPR         | YES    | YES      | YES         |
-| DISPLAY_PPI         |        | YES      | YES         |
-| DISPLAY_SIZE        |        | YES      | YES         |
-| DISPLAY_LONG        | YES    | YES      | YES         |
-| DISPLAY_SHORT       | YES    | YES      | YES         |
-| DISPLAY_TOUCH       | YES    | YES      | YES         |
-| USER_AGENT          | YES    |          |             |
-| WEB_VIEW            |        |          |             |
-| BROWSER_NAME        | YES    |          |             |
-| BROWSER_ENGINE      | YES    |          |             |
-| BROWSER_VERSION     | YES    |          |             |
+以下は、[Device.id][]() で設定される SpecObject のプロパティの一覧です。
+[Device][] と同様に、デバイス ID が未知のデバイスの場合は、Device.id Alternate の列が適用されます。
 
-#### Alternate Device
+| SpecObject          | Device.id | Device.id<br />Alternate |
+|---------------------|------|-------|
+| ID                  | YES  | YES   |
+| ID_CANDIDATE        |      | YES   |
+| SOC                 | YES  | YES   |
+| BRAND               | YES  | YES   |
+| DETECTED            | true | false |
+| LANGUAGE            |      |       |
+| FEATURE             | YES  | YES   |
+| OS_TYPE             | YES  | YES   |
+| OS_VERSION          | YES  | YES   |
+| OS_RELEASE_VERSION  | YES  | YES   |
+| OS_HIGHEST_VERSION  | YES  | YES   |
+| CPU_TYPE            | YES  | YES   |
+| CPU_CLOCK           | YES  | YES   |
+| CPU_CORES           | YES  | YES   |
+| GPU_TYPE            | YES  | YES   |
+| GPU_ID              | YES  | YES   |
+| RAM                 | YES  | YES   |
+| DISPLAY_DPR         | YES  | YES   |
+| DISPLAY_PPI         | YES  | YES   |
+| DISPLAY_SIZE        | YES  | YES   |
+| DISPLAY_LONG        | YES  | YES   |
+| DISPLAY_SHORT       | YES  | YES   |
+| DISPLAY_TOUCH       | YES  | YES   |
+| USER_AGENT          |      |       |
+| WEB_VIEW            |      |       |
+| BROWSER_NAME        |      |       |
+| BROWSER_ENGINE      |      |       |
+| BROWSER_VERSION     |      |       |
 
-この表は、デバイスカタログに存在しない未知のデバイスID に対し、[Device][]() や [Device.id][]() を実行した場合の動作を表したものです。  
-`(*)` の部分の挙動がことなります。
-
-| SpecObject          | Device() | Device.id() |
-|---------------------|-------|-------|
-| ID                  | YES   |       |
-| ID_CANDIDATE        | YES (*) |       |
-| SOC                 | YES   |       |
-| BRAND               | YES   |       |
-| DETECTED            | false (*) |       |
-| LANGUAGE            |       |       |
-| FEATURE             | YES   |       |
-| OS_TYPE             |       |       |
-| OS_VERSION          |       |       |
-| OS_RELEASE_VERSION  | YES   |       |
-| OS_HIGHEST_VERSION  | YES   |       |
-| CPU_TYPE            | YES   |       |
-| CPU_CLOCK           | YES   |       |
-| CPU_CORES           | YES   |       |
-| GPU_TYPE            | YES   |       |
-| GPU_ID              | YES   |       |
-| RAM                 | YES   |       |
-| DISPLAY_DPR         | YES   |       |
-| DISPLAY_PPI         | YES   |       |
-| DISPLAY_SIZE        | YES   |       |
-| DISPLAY_LONG        | YES   |       |
-| DISPLAY_SHORT       | YES   |       |
-| DISPLAY_TOUCH       | YES   |       |
-| USER_AGENT          |       |       |
-| WEB_VIEW            |       |       |
-| BROWSER_NAME        |       |       |
-| BROWSER_ENGINE      |       |       |
-| BROWSER_VERSION     |       |       |
 
 ## WEB_VIEW
 
@@ -239,3 +237,4 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [Device.id]:  https://github.com/uupaa/Device.js/wiki/Device#deviceid
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
 [代替デバイス]: https://github.com/uupaa/Device.js/wiki/Device#alternatedevice
+
