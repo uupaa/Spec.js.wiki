@@ -1,30 +1,10 @@
 Spec.js は、[Device.js][], [Browser.js][] と組み合わせて使用するライブラリです。  
-[Spec][]() で生成した [SpecObject][] に対し [Device][]() や [Browser][]() を重ねがけすることで、デバイスのハードウェアスペックや、ブラウザで利用可能な機能を判別するための情報を収集することができます。
-
-# SpecObject
-
-SpecObject はデバイスやブラウザの情報の入れ物です。  
-[Spec][](), [Spec.create()](#speccreate), [Device.id()](#Device.id) が返します。
-
-[Spec][]() が返す SpecObject に対して [Device][]() や [Browser][]() を順番に適用することで、各項目に有効な値が追加設定されていきます。
-
-デバイスが特定できない場合や、情報が不足している項目は、デフォルト値のままになります。
-
-```js
-var spec = Browser( Device( Spec() ) );
-
-if ( spec.ID === "Nexus 7 (2013)" ) {
-    if (spec.BROWSER_ENGINE === "Blink" && parseFloat(spec.BROWSER_VERSION) > 32) {
-        // your task
-    }
-}
-```
+[Spec][]() で生成した [SpecObject][] に対し [Device][]() や [Browser][]() を順番に適用することで、デバイスのハードウェアスペックや、ブラウザで利用可能な機能を判別するための情報を収集することができます。
 
 
-# Spec
+## Spec
 
-Spec(param:Object = {}):[SpecObject][] は、SpecObject を生成し、
-UserAgent から特定できる項目について値を設定して返します。
+Spec(param:Object = {}):[SpecObject][] は、UserAgent から得られた情報を設定した、新しい SpecObject を返します。
 
 param はデバッグ/テスト用です。以下の情報を与えることで、特定のブラウザの環境をエミュレーションした状態でテストを行えます。
 
@@ -81,9 +61,9 @@ function Spec(param) { // @arg Object = {} - { dpr, touch, width, height, langua
 }
 ```
 
-# Spec.create
+## Spec.create
 
-Spec.create():[SpecObject][] は、デフォルト値が設定された SpecObject を生成し、返します。
+Spec.create():[SpecObject][] は、デフォルト値が設定された、空の [SpecObject][] を生成し返します。
 
 
 ```js
@@ -141,12 +121,31 @@ function Spec_create() {
 }
 ```
 
-## SpecObject setter
+## SpecObject
 
-以下は、 Spec(), Device(), Device.id() で設定される項目の一覧です。
+SpecObject はデバイスやブラウザの情報の入れ物です。  
+[Spec][](), [Spec.create()](#speccreate), [Device.id][]() が返します。
+
+[Spec][]() が返す SpecObject に対して [Device][]() や [Browser][]() を順番に適用することで、各プロパティに値が設定されます。
+
+デバイスが特定できない場合や、情報が不足している場合は、いくつかのプロパティが未設定の状態(デフォルト値のまま)になります。
+
+```js
+var spec = Browser( Device( Spec() ) );
+
+if ( spec.ID === "Nexus 7 (2013)" ) {
+    if (spec.BROWSER_ENGINE === "Blink" && parseFloat(spec.BROWSER_VERSION) > 32) {
+        // your task
+    }
+}
+```
+
+### Setter
+
+以下は、 [Spec][](), [Device][](), [Device.id][]() で設定される SpecObject のプロパティの一覧です。
 
 - Wellknown はデバイスカタログに存在するデバイスIDを指定した場合の動作です。
-- Alternate はデバイスカタログに存在しない未知のデバイスIDを指定した場合の動作です。その場合はカタログに載っている[代替ID][AlternateDevice]を指定したものとして動作します
+- Alternate はデバイスカタログに存在しない未知のデバイスIDを指定した場合の動作です。その場合はカタログに載っている[代替デバイス][]のIDを指定したものとして動作します
 
 | SpecObject          | Spec() | Device()<br />Wellknown | Device()<br />Alternate | Device.id()<br />Wellknown | Device.id()<br />Alternate |
 |---------------------|--------|-------|-------|-------|-------|
@@ -205,5 +204,4 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [Device]:  https://github.com/uupaa/Device.js/wiki/Device
 [Device.id]:  https://github.com/uupaa/Device.js/wiki/Device#deviceid
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
-[AlternateDevice]: https://github.com/uupaa/Device.js/wiki/Device#alternatedevice
-
+[代替デバイス]: https://github.com/uupaa/Device.js/wiki/Device#alternatedevice
