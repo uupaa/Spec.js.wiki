@@ -140,44 +140,78 @@ if ( spec.ID === "Nexus 7 (2013)" ) {
 }
 ```
 
-### Setter
 
-以下は、 [Spec][](), [Device][](), [Device.id][]() で設定される SpecObject のプロパティの一覧です。
+#### Wellknown Device
 
-- Wellknown はデバイスカタログに存在するデバイスIDを指定した場合の動作です。
-- Alternate はデバイスカタログに存在しない未知のデバイスIDを指定した場合の動作です。その場合はカタログに載っている[代替デバイス][]のIDを指定したものとして動作します
+以下は、[Spec][](), [Device][](), [Device.id][]() で設定される SpecObject のプロパティの一覧です。
+[Spec][]() で UserAgent から抽出したデバイス ID が、Device.js のデバイスカタログに存在しない場合は、設定されるプロパティが異なります。[Alternate Device](#alternatedevice) の表を参照してください。
 
-| SpecObject          | Spec() | Device()<br />Wellknown | Device()<br />Alternate | Device.id()<br />Wellknown | Device.id()<br />Alternate |
-|---------------------|--------|-------|-------|-------|-------|
-| ID                  | YES    | YES   | YES   | YES   |       |
-| ID_CANDIDATE        | YES    |       | YES   |       |       |
-| SOC                 |        | YES   | YES   | YES   |       |
-| BRAND               |        | YES   | YES   | YES   |       |
-| DETECTED            |        | true  | false | true  |       |
-| LANGUAGE            | YES    |       |       |       |       |
-| FEATURE             |        | YES   | YES   | YES   |       |
-| OS_TYPE             | YES    |       |       | YES   |       |
-| OS_VERSION          | YES    |       |       | YES   |       |
-| OS_RELEASE_VERSION  |        | YES   | YES   | YES   |       |
-| OS_HIGHEST_VERSION  |        | YES   | YES   | YES   |       |
-| CPU_TYPE            |        | YES   | YES   | YES   |       |
-| CPU_CLOCK           |        | YES   | YES   | YES   |       |
-| CPU_CORES           |        | YES   | YES   | YES   |       |
-| GPU_TYPE            |        | YES   | YES   | YES   |       |
-| GPU_ID              |        | YES   | YES   | YES   |       |
-| RAM                 |        | YES   | YES   | YES   |       |
-| DISPLAY_DPR         | YES    | YES   | YES   | YES   |       |
-| DISPLAY_PPI         |        | YES   | YES   | YES   |       |
-| DISPLAY_SIZE        |        | YES   | YES   | YES   |       |
-| DISPLAY_LONG        | YES    | YES   | YES   | YES   |       |
-| DISPLAY_SHORT       | YES    | YES   | YES   | YES   |       |
-| DISPLAY_TOUCH       | YES    | YES   | YES   | YES   |       |
-| USER_AGENT          | YES    |       |       |       |       |
-| WEB_VIEW            |        |       |       |       |       |
-| BROWSER_NAME        | YES    |       |       |       |       |
-| BROWSER_ENGINE      | YES    |       |       |       |       |
-| BROWSER_VERSION     | YES    |       |       |       |       |
+| SpecObject          | Spec() | Device() | Device.id() |
+|---------------------|--------|----------|-------------|
+| ID                  | YES    | YES      | YES         |
+| ID_CANDIDATE        | YES    |          |             |
+| SOC                 |        | YES      | YES         |
+| BRAND               |        | YES      | YES         |
+| DETECTED            |        | true     | true        |
+| LANGUAGE            | YES    |          |             |
+| FEATURE             |        | YES      | YES         |
+| OS_TYPE             | YES    |          | YES         |
+| OS_VERSION          | YES    |          | YES         |
+| OS_RELEASE_VERSION  |        | YES      | YES         |
+| OS_HIGHEST_VERSION  |        | YES      | YES         |
+| CPU_TYPE            |        | YES      | YES         |
+| CPU_CLOCK           |        | YES      | YES         |
+| CPU_CORES           |        | YES      | YES         |
+| GPU_TYPE            |        | YES      | YES         |
+| GPU_ID              |        | YES      | YES         |
+| RAM                 |        | YES      | YES         |
+| DISPLAY_DPR         | YES    | YES      | YES         |
+| DISPLAY_PPI         |        | YES      | YES         |
+| DISPLAY_SIZE        |        | YES      | YES         |
+| DISPLAY_LONG        | YES    | YES      | YES         |
+| DISPLAY_SHORT       | YES    | YES      | YES         |
+| DISPLAY_TOUCH       | YES    | YES      | YES         |
+| USER_AGENT          | YES    |          |             |
+| WEB_VIEW            |        |          |             |
+| BROWSER_NAME        | YES    |          |             |
+| BROWSER_ENGINE      | YES    |          |             |
+| BROWSER_VERSION     | YES    |          |             |
 
+#### Alternate Device
+
+この表は、デバイスカタログに存在しない未知のデバイスID に対し、[Device][]() や [Device.id][]() を実行した場合の動作を表したものです。  
+`(*)` の部分の挙動がことなります。
+
+| SpecObject          | Device() | Device.id() |
+|---------------------|-------|-------|
+| ID                  | YES   |       |
+| ID_CANDIDATE        | YES (*) |       |
+| SOC                 | YES   |       |
+| BRAND               | YES   |       |
+| DETECTED            | false (*) |       |
+| LANGUAGE            |       |       |
+| FEATURE             | YES   |       |
+| OS_TYPE             |       |       |
+| OS_VERSION          |       |       |
+| OS_RELEASE_VERSION  | YES   |       |
+| OS_HIGHEST_VERSION  | YES   |       |
+| CPU_TYPE            | YES   |       |
+| CPU_CLOCK           | YES   |       |
+| CPU_CORES           | YES   |       |
+| GPU_TYPE            | YES   |       |
+| GPU_ID              | YES   |       |
+| RAM                 | YES   |       |
+| DISPLAY_DPR         | YES   |       |
+| DISPLAY_PPI         | YES   |       |
+| DISPLAY_SIZE        | YES   |       |
+| DISPLAY_LONG        | YES   |       |
+| DISPLAY_SHORT       | YES   |       |
+| DISPLAY_TOUCH       | YES   |       |
+| USER_AGENT          |       |       |
+| WEB_VIEW            |       |       |
+| BROWSER_NAME        |       |       |
+| BROWSER_ENGINE      |       |       |
+| BROWSER_VERSION     |       |       |
 
 ## WEB_VIEW
 
