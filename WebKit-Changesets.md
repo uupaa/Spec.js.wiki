@@ -23,6 +23,12 @@ WebKit1 は WebView や iOS の UIWebView で利用されており、Safari や 
 
 iOS 7 以降に含まれている可能性の高い changeset です。重複していたり重要度の低いものは省略しています。  
 
+
+<!-- 次回は 170858 より前を調べる -->
+
+
+
+
 ### JavaScript
 - WebKit 538.43.40
     - http://trac.webkit.org/changeset/170063 [JS] Avoid synchronous layout in window.scrollTo(0,0) when already at (0,0)
@@ -228,6 +234,8 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
     - http://trac.webkit.org/changeset/146633 [Worker][Quota][Chromium] Support Quota API in Worker
 
 ### Media/Video/Audio
+- WebKit
+    - http://trac.webkit.org/changeset/170815 [Media][iOS] Prevent page zoom if it started in the video element
 - WebKit 538.43.40
     - http://trac.webkit.org/changeset/170485 [Audio][iOS] no need to deactivate audio session
     - http://trac.webkit.org/changeset/170336 [Media] HTMLMediaElement seek algorithm should allow cancelling previous seeks.
@@ -324,6 +332,8 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
     - http://trac.webkit.org/changeset/147048 [Webp] Add webp image color profile support
 
 ### Canvas
+- WebKit
+    - http://trac.webkit.org/changeset/170675 [Canvas][iOS] Subsampled JPEG images do not draw correctly via the canvas APIs.
 - WebKit 538.43.40
 - WebKit 538.42.1
 - WebKit 538.39.2
@@ -358,6 +368,9 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
     - http://trac.webkit.org/changeset/143502 [Canvas][Chromium] Add runtime flag for CanvasPath
 
 ### WebGL
+- WebKit
+    - http://trac.webkit.org/changeset/170718 [WebGL] Fix crash when glsl expressions are too complex.
+    - http://trac.webkit.org/changeset/170849 [WebGL][iOS] Fix crash with too many nested glsl functions.
 - WebKit 538.43.40
     - http://trac.webkit.org/changeset/170295 [WebGL][iOS] Fix video in WebGL.
     - http://trac.webkit.org/changeset/170285 [WebGL][iOS] Use WebGLLayer rather than PlatformLayer in GraphicsContext3D
@@ -446,6 +459,9 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
     - http://trac.webkit.org/changeset/145772 [HTML] `<template>` EOF should unwind the stack of template insertion modes iteratively
 
 ### Render
+- WebKit
+    - http://trac.webkit.org/changeset/170830 [Render][GIF] Don't throttle layer flushes when the main resource is a GIF
+
 - WebKit 538.43.40
     - http://trac.webkit.org/changeset/170282 [Render] Make offset from ancestor computation explicit by moving it to the callers.
 - WebKit 538.42.1
@@ -471,6 +487,11 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
     - http://trac.webkit.org/changeset/149918 [Render] REGRESSION (r14568http://trac.webkit.org/changeset/1615910): No box shadow rendered on element with positioned child that obscures it
 
 ### CSS
+- WebKit
+    - http://trac.webkit.org/changeset/170746 [CSS][iOS] Removing an element with CSS `-webkit-overflow-scrolling:` touch breaks subsequent touch events.
+    - http://trac.webkit.org/changeset/170690 [CSS] Improve behavior of `position:sticky` on zoomed pages
+    - http://trac.webkit.org/changeset/170568 [CSS][iOS][WK2] position:fixed inside accelerated overflow:scroll is jumpy.
+    - http://trac.webkit.org/changeset/170541 [CSS][iOS][WK2] Fix touch-scrollable elements with overflow:scroll on just one axis, and RTL scrolling.
 - WebKit 538.43.40
     - http://trac.webkit.org/changeset/170307 [CSS][Clip] CSS clip property should make layers non-opaque
     - http://trac.webkit.org/changeset/170198 [iOS][WK2] Make -webkit-overflow-scrolling:touch work in iframes (breaks MSWord previews)
@@ -762,11 +783,15 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
     - http://trac.webkit.org/changeset/142701 [DOM][iOS] Enable PAGE_VISIBILITY_API
 
 ### DOM Event
+- WebKit
+    - http://trac.webkit.org/changeset/170808 [DOM Event] input type=range element should only fire change events after committing a value.
+    - http://trac.webkit.org/changeset/170629 [DOM Event][iOS][WK2] The long press gesture recognizers should not block the pinch gesture.
+    - http://trac.webkit.org/changeset/170622 [DOM Event][iOS][WK2] Improve double-tap-to-scroll on image documents.
 - WebKit 538.43.40
-    - http://trac.webkit.org/changeset/170506 [DOM Event][iOS][WK1] Use native touch event's timestamp for DOM touch event
+    - http://trac.webkit.org/changeset/170506 [DOM Event][iOS][WK1] Use native touch event's timestamp for DOM touch event.
 - WebKit 538.42.1
 - WebKit 538.39.2
-    - http://trac.webkit.org/changeset/169626 [DOM Event][iOS][WK2] WebPage sometimes forces two resize events on animated resize
+    - http://trac.webkit.org/changeset/169626 [DOM Event][iOS][WK2] WebPage sometimes forces two resize events on animated resize.
     - http://trac.webkit.org/changeset/169625 [DOM Event][iOS][WK2] Add device orientation
 - WebKit 538.38
     - http://trac.webkit.org/changeset/169466 [DOM Event][iOS] Need to notify the keyboard about every KeyDown event.
@@ -973,6 +998,10 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
     - http://trac.webkit.org/changeset/167377 [Web Timing] Add WEB_TIMING support
 
 ### Game Pad API
+- WebKit
+    - http://trac.webkit.org/changeset/170553 [Game Pad] The user pressing a button on a gamepad should cause gamepads to become visible to all NavigatorGamepads.
+    - http://trac.webkit.org/changeset/170551 [Game Pad] HIDGamepads should populate themselves with initial input values.
+    - http://trac.webkit.org/changeset/170549 [Game Pad] HIDGamepadProvider should only be active when someone is interested in Gamepads.
 - WebKit 538.43.40
     - http://trac.webkit.org/changeset/170500 [Game Pad] Remove use of PlatformStrategies for Gamepad API.
     - http://trac.webkit.org/changeset/170465 [Game Pad][Mac] Add HID-based gamepad implementation for Mac
@@ -980,9 +1009,17 @@ iOS 7 以降に含まれている可能性の高い changeset です。重複し
     - http://trac.webkit.org/changeset/170400 [Game Pad][Mac] Enable GAMEPAD in the Mac build, but disabled at runtime.
     - http://trac.webkit.org/changeset/170314 [Game Pad] Add skeleton code for updated Gamepad API
 
-### Other
+### Pointer Lock
+- WebKit
+    - http://trac.webkit.org/changeset/170648 [Pointer Lock][iOS] Compile fix with pointer lock enabled.
+    - http://trac.webkit.org/changeset/170585 [Pointer Lock] Remove webkit prefix from pointer lock.
 - WebKit 538.43.40
     - http://trac.webkit.org/changeset/170585 [Pointer Lock] Remove webkit prefix from pointer lock.
+
+### Other
+- WebKit
+    - http://trac.webkit.org/changeset/170670 [Speak][iOS][WK2] Support for Speak selection.
+- WebKit 538.43.40
     - http://trac.webkit.org/changeset/170501 [iOS][Fast Malloc] Bump FastMalloc thread cache max size to 1MB on iOS.
     - http://trac.webkit.org/changeset/170425 Remove build guard for progress element. PROGRESS_ELEMENT
     - http://trac.webkit.org/changeset/170420 [Fast Malloc][iOS] Run the FastMalloc scavenger thread on iOS as well.
