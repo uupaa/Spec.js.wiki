@@ -189,6 +189,9 @@ function _setDeviceSpec(spec, id) {
 
 Spec.create():[SpecObject][] は、デフォルト値が設定された状態の [SpecObject][] を返します。
 
+## SpecObject
+
+SpecObject はデバイスやブラウザの情報の入れ物です。
 
 ```js
 function Spec_createSpecObject() {
@@ -239,13 +242,8 @@ function Spec_createSpecObject() {
 }
 ```
 
-## SpecObject
-
-SpecObject はデバイスやブラウザの情報の入れ物です。
-
-
 ```js
-var spec = Browser( Device( Spec() ) );
+var spec = Browser( Spec() );
 
 if ( spec.ID === "Nexus 7 (2013)" ) {
     if (spec.BROWSER_ENGINE === "Blink" && parseFloat(spec.BROWSER_VERSION) > 32) {
@@ -274,24 +272,24 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [Spec]:  https://github.com/uupaa/Spec.js/wiki/Spec#spec
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
 
-[ID]: #speccreate
-[LANGUAGE]: #speccreate
-[USER_AGENT]: #speccreate
-[DISPLAY_DPR]: #speccreate
-[DISPLAY_LONG]: #speccreate
-[DISPLAY_SHORT]: #speccreate
-[DISPLAY_TOUCH]: #speccreate
-[OS]: #speccreate
-[OS_VERSION]: #speccreate
-[BROWSER_NAME]: #speccreate
-[BROWSER_ENGINE]: #speccreate
-[BROWSER_VERSION]: #speccreate
-[SOC]: #speccreate
-[BRAND]: #speccreate
-[FEATURE]: #speccreate
-[OS_*_VERSION]: #speccreate
-[CPU_*]: #speccreate
-[GPU_*]: #speccreate
-[RAM]: #speccreate
-[DISPLAY_*]: #speccreate
+[ID]: #specobject
+[LANGUAGE]: #specobject
+[USER_AGENT]: #specobject
+[DISPLAY_DPR]: #specobject
+[DISPLAY_LONG]: #specobject
+[DISPLAY_SHORT]: #specobject
+[DISPLAY_TOUCH]: #specobject
+[OS]: #specobject
+[OS_VERSION]: #specobject
+[BROWSER_NAME]: #specobject
+[BROWSER_ENGINE]: #specobject
+[BROWSER_VERSION]: #specobject
+[SOC]: #specobject
+[BRAND]: #specobject
+[FEATURE]: #specobject
+[OS_*_VERSION]: #specobject
+[CPU_*]: #specobject
+[GPU_*]: #specobject
+[RAM]: #specobject
+[DISPLAY_*]: #specobject
 
