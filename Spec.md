@@ -1,4 +1,4 @@
-Spec.js は、UserAgent を元に、デバイスのハードウェアスペックやブラウザの機能を判別し、収集した情報を [SpecObject][] にまとめます。
+Spec.js は、環境変数 UserAgent からデバイスのハードウェアスペックやブラウザの機能を判別し、収集した情報を [SpecObject][] にまとめます。
 
 ## Spec
 
@@ -8,8 +8,8 @@ param に指定可能な値は以下の通りです。
 
 | param.*               | 内容                          |
 |-----------------------|-------------------------------|
-| param.alt = false     | 検出したデバイスIDがデバイスカタログに載っていない場合に[代替のデバイスID](#alternatedeviceid)を設定します |
-| param.dpr = 1.0       | 画面の解像度を指定します。 Retina Display では 2.0 になります |
+| param.alt = false     | 検出したデバイス [ID][] が<br />デバイスカタログに載っていない場合に、<br />[代替のデバイス ID](#alternate-device-id)を設定します |
+| param.dpr = 1.0       | 画面の解像度を指定します。<br /> Retina Display では 2.0 になります |
 | param.touch = 0       | 同時にタッチ可能なポイント数を指定します |
 | param.width = 0       | ブラウザのコンテンツ領域の幅を指定します。単位はpixelです |
 | param.height = 0      | ブラウザのコンテンツ領域の高さを指定します。単位はpixelです |
@@ -19,11 +19,11 @@ param に指定可能な値は以下の通りです。
 
 Spec は以下のフェーズで分析を行います。
 
-1. 環境変数を収集し、SpecObject の LANGUAGE, USER_AGENT, DISPLAY_DPR, DISPLAY_LONG, DISPLAY_SHORT, DISPLAY_TOUCH を設定します
-2. USER_AGENT を分析し、SpecObject の OS, OS_VERSION を設定します
-3. USER_AGENT を分析し、SpecObject の ID を設定します。ID はデバイスを一意に特定する文字列になります
-4. USER_AGENT を分析し、SpecObject の BROWSER_NAME, BROWSER_ENGINE, BROWSER_VERSION を設定します
-5. Spec.js に内蔵されているデバイスカタログから ID を検索し、SOC, BRAND, FEATURE, OS_*_VERSION, CPU_*, GPU_*, RAM, DISPLAY_* を設定します
+1. 環境変数を収集し、SpecObject の [LANGUAGE][], [USER_AGENT][], [DISPLAY_DPR][], [DISPLAY_LONG][], [DISPLAY_SHORT][], [DISPLAY_TOUCH][] を設定します
+2. UserAgent を分析し、SpecObject の [OS][], [OS_VERSION][] を設定します
+3. UserAgent を分析し、SpecObject の [ID][] を設定します。ID はデバイスを一意に特定する文字列になります
+4. UserAgent を分析し、SpecObject の [BROWSER_NAME][], [BROWSER_ENGINE][], [BROWSER_VERSION][] を設定します
+5. Spec.js に内蔵されているデバイスカタログから ID を検索し、[SOC][], [BRAND][], [FEATURE][], [OS_*_VERSION][], [CPU_*][], [GPU_*][], [RAM][], [DISPLAY_*][] を設定します
 
 参照する環境変数は以下になります。param.* で値が指定されている場合は param の値を優先的に参照します。
 
@@ -36,11 +36,11 @@ Spec は以下のフェーズで分析を行います。
 | navigator.language       | param.language    | "en"         | ブラウザの表示言語 |
 | navigator.userAgent      | param.userAgent   | ""           | ブラウザのユーザエージェント |
 
-不明なフォーマットの UserAgent や、UserAgent から検出したデバイスIDがデバイスカタログに記載されていない場合は、
+UserAgent のフォーマットが不正な場合や、検出したデバイス[ID][]がデバイスカタログに記載されていない場合は、
 収集できる情報が限定的になります。
 
 ### Alternate Device ID
-param.alt = true を指定している場合は、UserAgent から求めた OS と OS_VERSION に応じて以下の代替IDを設定し、情報の収集を続行します。
+param.alt = true を指定している場合は、USER_AGENT から求めた [OS][] と [OS_VERSION][] に応じて以下の代替IDを設定し、情報の収集を続行します。
 
 | OS | OS_VERSION | 代替ID(Alternate ID) |
 |-----|-----------|----------------------|
@@ -67,7 +67,7 @@ function Spec(param) { // @arg Object = {} - { dpr, touch, width, height, langua
 
     param = param || {};
 
-    var spec   = Spec_createSpecObject();
+    var spec   = Spec_create();
     var screen = global["screen"]    || {};
     var nav    = global["navigator"] || {};
     var alt    = param["alt"]        || false;
@@ -185,9 +185,9 @@ function _setDeviceSpec(spec, id) {
 ```
 
 
-## Spec.createSpecObject
+## Spec.create
 
-Spec.createSpecObject():[SpecObject][] は、デフォルト値が設定された状態の [SpecObject][] を返します。
+Spec.create():[SpecObject][] は、デフォルト値が設定された状態の [SpecObject][] を返します。
 
 
 ```js
@@ -274,4 +274,24 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [Spec]:  https://github.com/uupaa/Spec.js/wiki/Spec#spec
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
 
+[ID]: #speccreate
+[LANGUAGE]: #speccreate
+[USER_AGENT]: #speccreate
+[DISPLAY_DPR]: #speccreate
+[DISPLAY_LONG]: #speccreate
+[DISPLAY_SHORT]: #speccreate
+[DISPLAY_TOUCH]: #speccreate
+[OS]: #speccreate
+[OS_VERSION]: #speccreate
+[BROWSER_NAME]: #speccreate
+[BROWSER_ENGINE]: #speccreate
+[BROWSER_VERSION]: #speccreate
+[SOC]: #speccreate
+[BRAND]: #speccreate
+[FEATURE]: #speccreate
+[OS_*_VERSION]: #speccreate
+[CPU_*]: #speccreate
+[GPU_*]: #speccreate
+[RAM]: #speccreate
+[DISPLAY_*]: #speccreate
 
