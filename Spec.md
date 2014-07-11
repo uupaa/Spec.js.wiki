@@ -27,14 +27,14 @@ Spec は以下のフェーズで分析を行います。
 
 参照する環境変数は以下になります。param.* で値が指定されている場合は param の値を優先的に参照します。
 
-| 環境変数                 | param による指定  | デフォルト値 | 意味             |
-|--------------------------|-------------------|--------------|------------------|
-| window.devicePixelRatio  | param.dpr         | 1.0          | 画面の解像度, Retina Display では 2.0 になります  |
-| navigator.maxTouchPoints | param.touch       | 0            | 同時にタッチ可能なポイント数 |
-| screen.width             | param.width       | 0            | ブラウザのコンテンツ領域の幅(単位はpixel) |
-| screen.height            | param.height      | 0            | ブラウザのコンテンツ領域の高さ(単位はpixel) |
-| navigator.language       | param.language    | "en"         | ブラウザの表示言語 |
-| navigator.userAgent      | param.userAgent   | ""           | ブラウザのユーザエージェント |
+| 環境変数                 | param による指定  | default value |
+|--------------------------|-------------------|--------------|
+| window.devicePixelRatio  | param.dpr         | 1.0          |
+| navigator.maxTouchPoints | param.touch       | 0            |
+| screen.width             | param.width       | 0            |
+| screen.height            | param.height      | 0            |
+| navigator.language       | param.language    | "en"         |
+| navigator.userAgent      | param.userAgent   | ""           |
 
 UserAgent のフォーマットが不正な場合や、検出したデバイス[ID][]がデバイスカタログに記載されていない場合は、
 収集できる情報が限定的になります。
