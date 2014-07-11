@@ -191,10 +191,8 @@ Spec.create():[SpecObject][] は、デフォルト値が設定された状態の
 
 ## SpecObject
 
-SpecObject はデバイスやブラウザの情報の入れ物です。
-
 ```js
-function Spec_createSpecObject() {
+function Spec_create() {
     return {
         // --- DEVICE ---
         "ID":                 "",      // Device ID picked up from the UserAgent string. eg: "iPhone 5"
