@@ -263,7 +263,7 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 
 - https://github.com/uupaa/Browser.js/wiki/Browser
 
-[SpecObject]: https://github.com/uupaa/Spec.js/wiki/Spec#wiki-specobject
+[SpecObject]: https://github.com/uupaa/Spec.js/wiki/Spec#specobject
 [Spec.js]:  https://github.com/uupaa/Spec.js/wiki/Spec
 [Browser.js]: https://github.com/uupaa/Browser.js/wiki/Browser
 
