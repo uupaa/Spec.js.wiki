@@ -3,7 +3,7 @@ Spec.js は、環境変数 UserAgent からデバイスのハードウェアス�
 ## Spec
 
 new Spec(param:Object = {}) は、デバイスのスペックを収集します。  
-収集した情報は、[インスタンスのプロパティ](#specproperties)を直接参照することで取得できます。
+収集した情報は、[インスタンスのプロパティ](#spec-properties)から参照できます。
 
 param に指定可能な値は以下の通りです。
 
