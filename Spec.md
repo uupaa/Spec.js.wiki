@@ -2,7 +2,8 @@ Spec.js は、環境変数 UserAgent からデバイスのハードウェアス�
 
 ## Spec
 
-new Spec(param:Object = {}) は、デバイスのスペックを収集します。
+new Spec(param:Object = {}) は、デバイスのスペックを収集します。  
+収集した情報は、[インスタンスのプロパティ](#specproperties)を直接参照することで取得できます。
 
 param に指定可能な値は以下の通りです。
 
@@ -52,36 +53,36 @@ param.alt = true を指定している場合は、USER_AGENT から求めた [OS
 
 ### Spec properties
 
-|                       |                               |               |
+| properties            |                               | new Spec(iPhone 5) |
 |-----------------------|-------------------------------|---------------|
-| DEVICE_ID             | DeviceごとのユニークなIDです  | "iPhone 5"    |
-| SOC_ID                | Soc ID です                   | "A6"          |
-| BRAND_NAME            | デバイスのブランド/メーカー名です。全て大文字です | "APPLE"   |
-| FEATURE_BITS          | デバイスに実装されている機能(3G, GPS, LTE, NFC)を示すビットパターンです | 0x7 |
-| LANGUAGE              | コンテンツ表示用の言語です | "en" |
-| DETECTED              | DEVICE_ID がデバイスカタログに載っている場合に true になります | true |
-| CANDIDATE             | DEVICE_ID が一意に特定できない場合に、候補となる DEVICE_ID を格納しています | `["iPhone 5", "iPhone 5c", "iPhone 5s"]` |
-| OS                    | OS 名です | "iOS" |
-| OS_VERSION            | OS バージョンです。 "Major.Minor.Patch" からなる文字列です | "7.0.0" |
-| OS_RELEASE_VERSION    | デバイス発売時の OS バージョンです | "6.0.0" |
-| OS_HIGHEST_VERSION    | サポート終了時の OS バージョンです | "7.1.2" |
-| RAM                   | RAMサイズです。単位はMBです | 1024 |
-| GPU_ID                | GPU ID です                 | "SGX543MP3" |
-| GPU_TYPE              | GPU TYPE です。全て大文字です  | "POWER_VR" |
-| CPU_TYPE              | CPU TYPE です。全て大文字です  | "ARM" |
-| CPU_CLOCK             | CPU クロック数です。単位は MHz です | 1.3 |
-| CPU_CORES             | CPU のコア数です                    | 2 |
-| DISPLAY_DPR           | Device Pixel Ratio の値です。Retina デバイスでは 2 以上の値になります | 2 |
-| DISPLAY_PPI           | Pixel Per Inch の値です | 326 |
-| DISPLAY_INCH          | ディスプレイのサイズです。単位はinchです | 4 |
-| DISPLAY_LONG          | ディスプレイの長辺です。単位はpixelです | 1136 |
-| DISPLAY_SHORT         | ディスプレイの短辺です。単位はpixelです | 640 |
-| DISPLAY_TOUCH         | マルチタッチの数です | 5 |
-| WEB_VIEW              | WebView 動作時に true にします。[setWebView](#specprototypesetwebview)() で値を設定できます | false |
-| USER_AGENT            | UserAgent 文字列です | "Mozilla/5.0 (iPhone; CPU iPhone OS 7_0 like Mac OS X; en-us) AppleWebKit/537.51.1 (KHTML, like Gecko) Version/7.0 Mobile/11A465 Safari/9537.53" |
-| BROWSER_NAME          | ブラウザ名です | "Safari" |
-| BROWSER_ENGINE        | ブラウザのレンダリングエンジンです | "WebKit" |
-| BROWSER_VERSION       | ブラウザのバージョンです | "7.0.0" |
+| <a name="DEVICE_ID">DEVICE_ID             | DeviceごとのユニークなIDです  | "iPhone 5"    |
+| <a name="SOC_ID">SOC_ID                | Soc ID です                   | "A6"          |
+| <a name="BRAND_NAME">BRAND_NAME            | デバイスのブランド/メーカー名です。全て大文字です | "APPLE"   |
+| <a name="FEATURE_BITS">FEATURE_BITS          | デバイスに実装されている機能(3G, GPS, LTE, NFC)を示すビットパターンです | 0x7 |
+| <a name="LANGUAGE">LANGUAGE              | コンテンツ表示用の言語です | "en" |
+| <a name="DETECTED">DETECTED              | DEVICE_ID がデバイスカタログに載っている場合に true になります | true |
+| <a name="CANDIDATE">CANDIDATE             | DEVICE_ID が一意に特定できない場合に、候補となる DEVICE_ID を格納しています | `["iPhone 5", "iPhone 5c", "iPhone 5s"]` |
+| <a name="OS">OS                    | OS 名です | "iOS" |
+| <a name="OS_VERSION">OS_VERSION            | OS バージョンです。 "Major.Minor.Patch" からなる文字列です | "7.0.0" |
+| <a name="OS_RELEASE_VERSION">OS_RELEASE_VERSION    | デバイス発売時の OS バージョンです | "6.0.0" |
+| <a name="OS_HIGHEST_VERSION">OS_HIGHEST_VERSION    | サポート終了時の OS バージョンです | "7.1.2" |
+| <a name="RAM">RAM                   | RAMサイズです。単位はMBです | 1024 |
+| <a name="GPU_ID">GPU_ID                | GPU ID です                 | "SGX543MP3" |
+| <a name="GPU_TYPE">GPU_TYPE              | GPU TYPE です。全て大文字です  | "POWER_VR" |
+| <a name="CPU_TYPE">CPU_TYPE              | CPU TYPE です。全て大文字です  | "ARM" |
+| <a name="CPU_CLOCK">CPU_CLOCK             | CPU クロック数です。単位は MHz です | 1.3 |
+| <a name="CPU_CORES">CPU_CORES             | CPU のコア数です                    | 2 |
+| <a name="DISPLAY_DPR">DISPLAY_DPR           | Device Pixel Ratio の値です。Retina デバイスでは 2 以上の値になります | 2 |
+| <a name="DISPLAY_PPI">DISPLAY_PPI           | Pixel Per Inch の値です | 326 |
+| <a name="DISPLAY_INCH">DISPLAY_INCH          | ディスプレイのサイズです。単位はinchです | 4 |
+| <a name="DISPLAY_LONG">DISPLAY_LONG          | ディスプレイの長辺です。単位はpixelです | 1136 |
+| <a name="DISPLAY_SHORT">DISPLAY_SHORT         | ディスプレイの短辺です。単位はpixelです | 640 |
+| <a name="DISPLAY_TOUCH">DISPLAY_TOUCH         | マルチタッチの数です | 5 |
+| <a name="WEB_VIEW">WEB_VIEW              | WebView 動作時に true にします。[setWebView](#specprototypesetwebview)() で値を設定できます | false |
+| <a name="USER_AGENT">USER_AGENT            | UserAgent 文字列です | "Mozilla/5.0 (iPhone; CPU iPhone OS 7_0 like Mac OS X; en-us) AppleWebKit/537.51.1 (KHTML, like Gecko) Version/7.0 Mobile/11A465 Safari/9537.53" |
+| <a name="BROWSER_NAME">BROWSER_NAME          | ブラウザ名です | "Safari" |
+| <a name="BROWSER_ENGINE">BROWSER_ENGINE        | ブラウザのレンダリングエンジンです | "WebKit" |
+| <a name="BROWSER_VERSION">BROWSER_VERSION       | ブラウザのバージョンです | "7.0.0" |
 
 ```js
 function Spec(env) { // @arg Object = {} - { dpr, touch, width, height, language, userAgent }
@@ -275,7 +276,7 @@ Spec#get(deviceID:String):Object|null は、deviceID がデバイスカタログ
 
 デバイスカタログに存在しない場合は null を返します。
 
-Spec#get が返す情報はデバイスの静的な情報(SOC_ID, BRAND_NAME, FEATURE_BITS, OS_*_VERSION, RAM, GPU_*, CPU_*, DISPLAY_*)限定の不完全なものです。  
+Spec#get が返す情報はデバイスの静的な情報に限定された不完全なものです。  
 完全な情報が必要な場合は [Spec](#Spec)を使用してください。
 
 ```js
@@ -342,25 +343,25 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [Spec]:  https://github.com/uupaa/Spec.js/wiki/Spec#spec
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
 
-[DEVICE_ID]: #specobject
-[LANGUAGE]: #specobject
-[USER_AGENT]: #specobject
-[DISPLAY_DPR]: #specobject
-[DISPLAY_LONG]: #specobject
-[DISPLAY_SHORT]: #specobject
-[DISPLAY_TOUCH]: #specobject
-[OS]: #specobject
-[OS_VERSION]: #specobject
-[BROWSER_NAME]: #specobject
-[BROWSER_ENGINE]: #specobject
-[BROWSER_VERSION]: #specobject
-[SOC_ID]: #specobject
-[BRAND_NAME]: #specobject
-[FEATURE_BITS]: #specobject
-[OS_*_VERSION]: #specobject
-[CPU_*]: #specobject
-[GPU_*]: #specobject
-[RAM]: #specobject
-[DISPLAY_*]: #specobject
+[DEVICE_ID]: #DEVICE_ID
+[LANGUAGE]: #LANGUAGE
+[USER_AGENT]: #USER_AGENT
+[DISPLAY_DPR]: #DISPLAY_DPR
+[DISPLAY_LONG]: #DISPLAY_LONG
+[DISPLAY_SHORT]: #DISPLAY_SHORT
+[DISPLAY_TOUCH]: #DISPLAY_TOUCH
+[OS]: #OS
+[OS_VERSION]: #OS_VERSION
+[BROWSER_NAME]: #BROWSER_NAME
+[BROWSER_ENGINE]: #BROWSER_ENGINE
+[BROWSER_VERSION]: #BROWSER_VERSION
+[SOC_ID]: #SOC_ID
+[BRAND_NAME]: #BRAND_NAME
+[FEATURE_BITS]: #FEATURE_BITS
+[OS_*_VERSION]: #OS_RELEASE_VERSION
+[CPU_*]: #CPU_TYPE
+[GPU_*]: #GPU_TYPE
+[RAM]: #RAM
+[DISPLAY_*]: #DISPLAY_DPR
 
 
