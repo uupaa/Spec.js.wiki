@@ -237,9 +237,9 @@ function _setDeviceSpec(that, deviceID) {
 
 
 ```js
-var spec = Browser( Spec() );
+var spec = new Spec();
 
-if ( spec.ID === "Nexus 7 (2013)" ) {
+if ( spec.DEVICE_ID === "Nexus 7 (2013)" ) {
     if (spec.BROWSER_ENGINE === "Blink" && parseFloat(spec.BROWSER_VERSION) > 32) {
         // your task
     }
