@@ -1,5 +1,17 @@
 Spec.js は、環境変数やUserAgent を元にデバイスのハードウェアスペックやブラウザの機能を判別し、情報を収集します。
 
+
+```js
+var spec = new Spec();
+
+if ( spec.DEVICE_ID === "Nexus 7 (2013)" ) {
+    if (spec.BROWSER_ENGINE === "Blink" && parseFloat(spec.BROWSER_VERSION) > 32) {
+        // your task
+    }
+}
+```
+
+
 ## Spec
 
 new Spec(env:Object = {}) は、デバイスのスペックを収集します。  
@@ -236,15 +248,6 @@ function _setDeviceSpec(that, deviceID) {
 ```
 
 
-```js
-var spec = new Spec();
-
-if ( spec.DEVICE_ID === "Nexus 7 (2013)" ) {
-    if (spec.BROWSER_ENGINE === "Blink" && parseFloat(spec.BROWSER_VERSION) > 32) {
-        // your task
-    }
-}
-```
 
 ## Spec.prototype.has
 
@@ -351,5 +354,4 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [GPU_*]: #GPU_TYPE
 [RAM]: #RAM
 [DISPLAY_*]: #DISPLAY_DPR
-
 
