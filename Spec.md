@@ -1,14 +1,14 @@
-Spec.js は、環境変数 UserAgent からデバイスのハードウェアスペックやブラウザの機能を判別し、収集した情報を [SpecObject][] にまとめます。
+Spec.js は、環境変数 UserAgent からデバイスのハードウェアスペックやブラウザの機能を判別し、情報を収集します。
 
 ## Spec
 
-Spec(param:Object = {}):[SpecObject][] は、デバイスのスペックを収集し SpecObject を返します。
+new Spec(param:Object = {}) は、デバイスのスペックを収集します。
 
 param に指定可能な値は以下の通りです。
 
 | param.*               | 内容                          |
 |-----------------------|-------------------------------|
-| param.alt = false     | 検出したデバイス [ID][] が<br />デバイスカタログに載っていない場合に、<br />[代替のデバイス ID](#alternate-device-id)を設定します |
+| param.alt = false     | 検出した [DEVICE_ID][] が<br />デバイスカタログに載っていない場合に、<br />[代替のデバイス ID](#alternate-device-id)を設定します |
 | param.dpr = 1.0       | 画面の解像度を指定します。<br /> Retina Display では 2.0 になります |
 | param.touch = 0       | 同時にタッチ可能なポイント数を指定します |
 | param.width = 0       | ブラウザのコンテンツ領域の幅を指定します。単位はpixelです |
@@ -19,11 +19,11 @@ param に指定可能な値は以下の通りです。
 
 Spec は以下のフェーズで分析を行います。
 
-1. 環境変数を収集し、SpecObject の [LANGUAGE][], [USER_AGENT][], [DISPLAY_DPR][], [DISPLAY_LONG][], [DISPLAY_SHORT][], [DISPLAY_TOUCH][] を設定します
-2. UserAgent を分析し、SpecObject の [OS][], [OS_VERSION][] を設定します
-3. UserAgent を分析し、SpecObject の [ID][] を設定します。ID はデバイスを一意に特定する文字列になります
-4. UserAgent を分析し、SpecObject の [BROWSER_NAME][], [BROWSER_ENGINE][], [BROWSER_VERSION][] を設定します
-5. Spec.js に内蔵されているデバイスカタログから ID を検索し、[SOC][], [BRAND][], [FEATURE][], [OS_*_VERSION][], [CPU_*][], [GPU_*][], [RAM][], [DISPLAY_*][] を設定します
+1. 環境変数を収集し、[LANGUAGE][], [USER_AGENT][], [DISPLAY_DPR][], [DISPLAY_LONG][], [DISPLAY_SHORT][], [DISPLAY_TOUCH][] を設定します
+2. UserAgent を分析し、[OS][], [OS_VERSION][] を設定します
+3. UserAgent を分析し、[DEVICE_ID][] を設定します。DEVICE_ID はデバイスを一意に特定する文字列になります
+4. UserAgent を分析し、[BROWSER_NAME][], [BROWSER_ENGINE][], [BROWSER_VERSION][] を設定します
+5. Spec.js に内蔵されているデバイスカタログから DEVICE_ID を検索し、[SOC_ID][], [BRAND_NAME][], [FEATURE_BITS][], [OS_*_VERSION][], [CPU_*][], [GPU_*][], [RAM][], [DISPLAY_*][] を設定します
 
 参照する環境変数は以下になります。param.* で値が指定されている場合は param の値を優先的に参照します。
 
@@ -36,7 +36,7 @@ Spec は以下のフェーズで分析を行います。
 | navigator.language       | param.language    | "en"         |
 | navigator.userAgent      | param.userAgent   | ""           |
 
-UserAgent のフォーマットが不正な場合や、検出したデバイス[ID][]がデバイスカタログに記載されていない場合は、
+UserAgent のフォーマットが不正な場合や、検出した[DEVICE_ID][]がデバイスカタログに記載されていない場合は、
 収集できる情報が限定的になります。
 
 ### Alternate Device ID
@@ -45,200 +45,207 @@ param.alt = true を指定している場合は、USER_AGENT から求めた [OS
 | OS | OS_VERSION | 代替ID(Alternate ID) |
 |-----|-----------|----------------------|
 | "iOS" |           | "iPhone 5s"        |
-| "Android" | 4.3未満 | "XT1058"         |
+| "Android" | 4.3未満 | "XT1058"  (Moto X) |
 | "Android" | 4.3以上 | "Nexus 5"        |
 | "Windows Phone" |   | "Lumia 1520"     |
 
 
+### Spec properties
+
+|                       |                               |               |
+|-----------------------|-------------------------------|---------------|
+| DEVICE_ID             | DeviceごとのユニークなIDです  | "iPhone 5"    |
+| SOC_ID                | Soc ID です                   | "A6"          |
+| BRAND_NAME            | デバイスのブランド/メーカー名です。全て大文字です | "APPLE"   |
+| FEATURE_BITS          | デバイスに実装されている機能(3G, GPS, LTE, NFC)を示すビットパターンです | 0x7 |
+| LANGUAGE              | コンテンツ表示用の言語です | "en" |
+| DETECTED              | DEVICE_ID がデバイスカタログに載っている場合に true になります | true |
+| CANDIDATE             | DEVICE_ID が一意に特定できない場合に、候補となる DEVICE_ID を格納しています | `["iPhone 5", "iPhone 5c", "iPhone 5s"]` |
+| OS                    | OS 名です | "iOS" |
+| OS_VERSION            | OS バージョンです。 "Major.Minor.Patch" からなる文字列です | "7.0.0" |
+| OS_RELEASE_VERSION    | デバイス発売時の OS バージョンです | "6.0.0" |
+| OS_HIGHEST_VERSION    | サポート終了時の OS バージョンです | "7.1.2" |
+| RAM                   | RAMサイズです。単位はMBです | 1024 |
+| GPU_ID                | GPU ID です                 | "SGX543MP3" |
+| GPU_TYPE              | GPU TYPE です。全て大文字です  | "POWER_VR" |
+| CPU_TYPE              | CPU TYPE です。全て大文字です  | "ARM" |
+| CPU_CLOCK             | CPU クロック数です。単位は MHz です | 1.3 |
+| CPU_CORES             | CPU のコア数です                    | 2 |
+| DISPLAY_DPR           | Device Pixel Ratio の値です。Retina デバイスでは 2 以上の値になります | 2 |
+| DISPLAY_PPI           | Pixel Per Inch の値です | 326 |
+| DISPLAY_INCH          | ディスプレイのサイズです。単位はinchです | 4 |
+| DISPLAY_LONG          | ディスプレイの長辺です。単位はpixelです | 1136 |
+| DISPLAY_SHORT         | ディスプレイの短辺です。単位はpixelです | 640 |
+| DISPLAY_TOUCH         | マルチタッチの数です | 5 |
+| WEB_VIEW              | WebView 動作時に true にします。[setWebView](#specprototypesetwebview)() で値を設定できます | false |
+| USER_AGENT            | UserAgent 文字列です | "Mozilla/5.0 (iPhone; CPU iPhone OS 7_0 like Mac OS X; en-us) AppleWebKit/537.51.1 (KHTML, like Gecko) Version/7.0 Mobile/11A465 Safari/9537.53" |
+| BROWSER_NAME          | ブラウザ名です | "Safari" |
+| BROWSER_ENGINE        | ブラウザのレンダリングエンジンです | "WebKit" |
+| BROWSER_VERSION       | ブラウザのバージョンです | "7.0.0" |
+
 ```js
-function Spec(param) { // @arg Object = {} - { dpr, touch, width, height, language, userAgent }
-                       // @param.alt Boolean = false
-                       // @param.dpr Number = 1.0
-                       // @param.touch Integer = 0
-                       // @param.width Integer = 0
-                       // @param.height Integer = 0
-                       // @param.language String = "en"
-                       // @param.userAgent String = ""
-                       // @ret SpecObject - { ID, SOC, ... }
+function Spec(env) { // @arg Object = {} - { dpr, touch, width, height, language, userAgent }
+                     // @env.alt Boolean = false - use alternate device id.
+                     // @env.dpr Number = 1.0 - devicePixelRatio
+                     // @env.touch Integer = 0
+                     // @env.width Integer = 0
+                     // @env.height Integer = 0
+                     // @env.language String = "en" - content language
+                     // @env.userAgent String = ""
 //{@dev
-    $valid($type(param, "Object|omit"), Spec, "param");
-    $valid($keys(param, "alt|dpr|touch|width|height|language|userAgent"), Spec, "param");
+    $valid($type(env, "Object|omit"), Spec, "env");
+    $valid($keys(env, "alt|dpr|touch|width|height|language|userAgent"), Spec, "env");
 //}@dev
 
-    param = param || {};
+    env = env || {};
 
-    var spec   = Spec_create();
     var screen = global["screen"]    || {};
     var nav    = global["navigator"] || {};
-    var alt    = param["alt"]        || false;
-    var dpr    = param["dpr"]        || global["devicePixelRatio"] || 1.0;
-    var touch  = param["touch"]      || nav["maxTouchPoints"] || 0;
-    var width  = param["width"]      || screen["width"]  || 0;
-    var height = param["height"]     || screen["height"] || 0;
-    var lang   = param["language"]   || nav["language"]  || "en";
-    var ua     = param["userAgent"]  || nav["userAgent"] || "";
+    var alt    = env["alt"]       || false;
+    var dpr    = env["dpr"]       || global["devicePixelRatio"] || 1.0;
+    var touch  = env["touch"]     || nav["maxTouchPoints"] || 0;
+    var width  = env["width"]     || screen["width"]  || 0;
+    var height = env["height"]    || screen["height"] || 0;
+    var lang   = (env["language"] || nav["language"]  || "en").split("-", 1)[0]; // "en-us" -> "en"
+    var ua     = env["userAgent"] || nav["userAgent"] || "";
+    var long_  = Math.max(width, height);
+    var short_ = Math.min(width, height);
+    var os     = _detectOS(ua);
+    var osVer  = _detectOSVersion(os, ua);
+    var browserName = _detectBrowserName(ua);
+    var browserEngine = _detectBrowserEngine(browserName);
+    var browserVersion = _detectBrowserVersion(browserName, ua);
 
-    spec["LANGUAGE"] = lang.split("-", 1)[0]; // "en-us" -> "en"
-    spec["USER_AGENT"] = ua;
-    spec["DISPLAY_DPR"] = dpr;
-    spec["DISPLAY_LONG"] = Math.max(width, height);
-    spec["DISPLAY_SHORT"] = Math.min(width, height);
-    spec["DISPLAY_TOUCH"] = touch;
+    // --- DEVICE ---
+    this["DEVICE_ID"] = "";         // Device ID picked up from the UserAgent string. eg: "iPhone 5"
+    this["SOC_ID"] = "";            // System On Chip ID (UPPER_CASE STRING). eg: "MSM8974", "A5X"
+    this["BRAND_NAME"] = "";        // Device brand name or device maker name (UPPER_CASE STRING). eg: "OTHER", "APPLE", "GOOGLE", "AMAZON"...
+    this["FEATURE_BITS"] = 0;       // A bit pattern that indicates the features and functionality of the device.
+    this["LANGUAGE"] = lang;        // Browser/Content language. "en", "ja", ...
+    this["DETECTED"] = false;       // Device is described in the catalog.
+    this["CANDIDATE"] = [];         // Candidate the device ID lists. If cannot be device id determined. ["iPhone 5", "iPhone 5c", "iPhone 5s"]
+    // --- OS ---
+    this["OS"] = os;                // The OS name. eg: "Android", "iOS", "WPhone", "Windows", "Mac", "Firefox", "Fire", "Game"
+    this["OS_VERSION"] = osVer;     // Detected Current OS version from User Agent string. format "{{Major}},{{Minor}},{{Patch}}"
+                                    // Convert to a floating point number are `parseFloat(spec["OS_VERSION"])`
+    this["OS_RELEASE_VERSION"] = "0.0.0"; // The OS version of the device at the release date. format "{{Major}},{{Minor}},{{Patch}}"
+    this["OS_HIGHEST_VERSION"] = "0.0.0"; // The OS version of the end of support. format "{{Major}},{{Minor}},{{Patch}}"
+    // --- MEMORY / GPU / CPU ---
+    this["RAM"] = 0.0;              // RAM MBs.
+    this["GPU_ID"] = "";            // GPU ID. eg: "330"
+    this["GPU_TYPE"] = "";          // GPU type (UPPER CASE STRING). eg: "ADRENO", "TEGRA", "POWER_VR", "MALI", "IMMERSION", ...
+    this["CPU_TYPE"] = "";          // CPU type. "ARM", "ARM64", "ATOM"
+    this["CPU_CLOCK"] = 0.0;        // CPU clock, GHz.
+    this["CPU_CORES"] = 0;          // CPU cores. 1(single core), 2(dual core), 4(quad core)
+    // --- DISPLAY ---
+    this["DISPLAY_DPR"] = dpr;      // Display Device Pixel Ratio. window.devicePixelRatio value
+    this["DISPLAY_PPI"] = 0;        // Display Pixel Per Inch.
+    this["DISPLAY_INCH"] = 0.0;     // Display inches.
+    this["DISPLAY_LONG"] = long_;   // Display long edge, pixels.
+    this["DISPLAY_SHORT"] = short_; // Display short edge, pixels.
+    this["DISPLAY_TOUCH"] = touch;  // Display multi touch fingers. device catalog value or navigator.maxTouchPoints value
+                                    // see https://code.google.com/p/android/issues/detail?id=11909
+    // --- BROWSER ---
+    this["WEB_VIEW"] = false;       // Is WebView flag. This value set by user.
+    this["USER_AGENT"] = ua;        // navigator.userAgent value or Spec({ userAgent: ... }) value.
+                                    // Some functions refer to this value, the results will change.
+    this["BROWSER_NAME"] = browserName; // Browser name. "Chrome", "Firefox", "Browser", "IE", "Safari", "WebKit"
+                                        // Android Browser -> "Browser"
+                                        // Android WebView -> "Browser"
+                                        // Chrome WebView  -> "Chrome"
+                                        // S Browser       -> "Chrome"
+                                        // Fire Phone      -> "Browser"
+                                        // Kindle          -> "Browser"
+    this["BROWSER_ENGINE"] = browserEngine; // Browser render engine. "Blink", "Trident", "Gecko", "WebKit"
+    this["BROWSER_VERSION"] = browserVersion; // Browser version from UserAgent String. format: "{{Major}}.{{Minor}}.{{Patch}}"
 
     if (ua) {
-        _detectOS(spec, ua);      // OS, OS_VERSION
-        _detectID(spec, ua);      // ID
-        _detectBrowser(spec, ua); // BROWSER_NAME, BROWSER_ENGINE, BROWSER_VERSION
+        var deviceID = _overwriteVagueDeviceID(this, _detectDeviceID(ua, os));
 
-        var id = spec["ID"];
+        this["DEVICE_ID"] = deviceID;
+        this["CANDIDATE"] = _getCandidateID(deviceID);
 
-        if ( Spec_has(id) ) { // cataloged?
-            _setDeviceSpec(spec, id);
-            spec["DETECTED"] = true;
-        } else if (alt) {
-            // unknown device -> set alternate device id
-            var alt = _getAlternateDeviceID(spec);
+        if ( this["has"](deviceID) ) { // wellknown device?
+            _setDeviceSpec(this, deviceID);
+            this["DETECTED"] = true;
+        } else if (alt) { // unknown device -> set alternate device id
+            var altDeviceID = _getAlternateDeviceID(os, osVer);
 
-            if ( alt && Spec_has(alt) ) {
-                _setDeviceSpec(spec, alt);
-                spec["ID"] = alt;
-                spec["DETECTED"] = false;
-                spec["ID_CANDIDATE"] = [id];
+            if ( altDeviceID && this["has"](altDeviceID) ) {
+                _setDeviceSpec(this, altDeviceID);
+                this["DEVICE_ID"] = altDeviceID;
+                this["DETECTED"] = false;
+                this["CANDIDATE"] = [deviceID];
             }
         }
     }
-    return spec;
-}
 
-function _getAlternateDeviceID(spec) {
-    var ver = parseFloat(spec["OS_VERSION"]);
-
-    switch (spec["OS"]) {
-    case "iOS":           return "iPhone 5s";
-    case "Android":       return ver >= 4.3 ? "Nexus 5" : "XT1058";
-    case "Windows Phone": return "Lumia 1520";
+    function _getAlternateDeviceID(os, osVer) {
+        switch (os) {
+        case "iOS":     return "iPhone 5s";
+        case "Android": return parseFloat(osVer) >= 4.3 ? "Nexus 5" : "XT1058";
+        case "WPhone":  return "Lumia 1520";
+        }
+        return "";
     }
-    return "";
+}
+
+function _setDeviceSpec(that, deviceID) {
+    var data    = Spec["catalog"]["device"][deviceID];
+    var socID   = _num2str(SOC_IDS, data[1]);
+    var socdata = Spec["catalog"]["soc"][socID]; // [TYPE, CPU-CLOCK, CPU-CORES, GPU-TYPE, GPU-ID]
+
+  //that["DEVICE_ID"]       = deviceID;
+    that["SOC_ID"]          = socID;
+    that["BRAND_NAME"]      = _num2str(BRAND_NAMES, data[0]);
+    that["FEATURE_BITS"]    = data[11];
+  //that["LANGUAGE"]
+  //that["DETECTED"]
+  //that["CANDIDATE"]
+  //that["OS"]
+  //that["OS_VERSION"]
+    that["OS_RELEASE_VERSION"] = _toVersionString(data[2]);
+    that["OS_HIGHEST_VERSION"] = _toVersionString(data[3]);
+    that["RAM"]             = data[8];
+    that["GPU_ID"]          = socdata[4];
+    that["GPU_TYPE"]        = _num2str(GPU_TYPES, socdata[3]);
+    that["CPU_TYPE"]        = _num2str(CPU_TYPES, socdata[0]);
+    that["CPU_CLOCK"]       = socdata[1];
+    that["CPU_CORES"]       = socdata[2];
+    that["DISPLAY_DPR"]     = data[7] || that["DISPLAY_DPR"];
+    that["DISPLAY_PPI"]     = data[6];
+    that["DISPLAY_INCH"]    = data[10];
+    that["DISPLAY_LONG"]    = Math.max(data[4], data[5]) || that["DISPLAY_LONG"];
+    that["DISPLAY_SHORT"]   = Math.min(data[4], data[5]) || that["DISPLAY_SHORT"];
+    that["DISPLAY_TOUCH"]   = data[9] || that["DISPLAY_TOUCH"];
+  //that["WEB_VIEW"]
+  //that["USER_AGENT"]
+  //that["BROWSER_NAME"]
+  //that["BROWSER_ENGINE"]
+  //that["BROWSER_VERSION"]
+
+    return that;
+
+    function _toVersionString(number) {
+        var s = (10000 + number).toString();
+
+        return parseInt(s[1] + s[2], 10) + "." + s[3] + "." + s[4];
+    }
+
+    function _num2str(str, num) {
+        if (num === OTHER) {
+            return "OTHER";
+        }
+        // "APPLE=2,GOOGLE=3,"
+        //  ~~~~~
+        var match = new RegExp("(\\w+)=" + num + ",").exec(str);
+
+        return match ? match[1]
+                     : "";
+    }
 }
 ```
 
-## Spec.has
-
-Spec.has(id:DeviceIDString):Boolean は、id がデバイスカタログに存在する場合に true を返します。
-
-```js
-function Spec_has(id) { // @arg DeviceIDString
-                        // @ret Boolean
-    return id && id in Spec["catalog"]["device"];
-}
-```
-
-## Spec.get
-
-Spec.get(id:DeviceIDString):SpecObject|null は、id がデバイスカタログに存在する場合に、デバイスの静的な情報をまとめた SpecObject を返します。
-
-デバイスカタログに存在しない場合は null を返します。
-
-```js
-function Spec_get(id) { // @arg DeviceIDString
-                        // @ret SpecObject|null
-    return Spec_has(id) ? _setDeviceSpec(Spec(), id)
-                        : null;
-}
-
-function _setDeviceSpec(spec, id) {
-    var data    = Spec["catalog"]["device"][id];
-    var socid   = _num2str(SOCS, data[1]);
-    var socdata = Spec["catalog"]["soc"][socid]; // [TYPE, CPU-CLOCK, CPU-CORES, GPU-TYPE, GPU-ID]
-
-  //spec["ID"]                  = id;
-    spec["SOC"]                 = socid;
-    spec["BRAND"]               = _num2str(BRANDS, data[0]);
-    spec["FEATURE"]             = data[11];
-  //spec["LANGUAGE"]
-  //spec["DETECTED"]
-  //spec["ID_CANDIDATE"]
-  //spec["OS"]
-  //spec["OS_VERSION"]
-    spec["OS_RELEASE_VERSION"]  = _toVersionString(data[2]);
-    spec["OS_HIGHEST_VERSION"]  = _toVersionString(data[3]);
-    spec["CPU_TYPE"]            = _num2str(CPU_TYPES, socdata[0]);
-    spec["CPU_CLOCK"]           = socdata[1];
-    spec["CPU_CORES"]           = socdata[2];
-    spec["GPU_TYPE"]            = _num2str(GPU_TYPES, socdata[3]);
-    spec["GPU_ID"]              = socdata[4];
-    spec["RAM"]                 = data[8];
-    spec["DISPLAY_DPR"]         = data[7] || spec["DISPLAY_DPR"];
-    spec["DISPLAY_PPI"]         = data[6];
-    spec["DISPLAY_INCH"]        = data[10];
-    spec["DISPLAY_LONG"]        = Math.max(data[4], data[5]) || spec["DISPLAY_LONG"];
-    spec["DISPLAY_SHORT"]       = Math.min(data[4], data[5]) || spec["DISPLAY_SHORT"];
-    spec["DISPLAY_TOUCH"]       = data[9] || spec["DISPLAY_TOUCH"];
-  //spec["USER_AGENT"]
-  //spec["WEB_VIEW"]
-  //spec["BROWSER_NAME"]
-  //spec["BROWSER_ENGINE"]
-  //spec["BROWSER_VERSION"]
-
-    return spec;
-}
-```
-
-
-## Spec.create
-
-Spec.create():[SpecObject][] は、デフォルト値が設定された状態の [SpecObject][] を返します。
-
-## SpecObject
-
-```js
-function Spec_create() {
-    return {
-        // --- DEVICE ---
-        "ID":                 "",      // Device ID picked up from the UserAgent string. eg: "iPhone 5"
-        "SOC":                "",      // System on chip name (UPPER_CASE STRING). eg: "MSM8974", "A5X"
-        "BRAND":              "",      // Device brand name or device maker name (UPPER_CASE STRING). eg: "OTHER", "APPLE", "GOOGLE", "AMAZON"...
-        "FEATURE":            0,       // A bit pattern that indicates the features and functionality of the device.
-        "LANGUAGE":           "",      // Browser/Content language. "en", "ja", ...
-        "DETECTED":           false,   // Device is described in the catalog.
-        "ID_CANDIDATE":       [],      // Candidate the device ID lists. If cannot be device id determined. ["iPhone 5", "iPhone 5c", "iPhone 5s"]
-        // --- OS ---
-        "OS":                 "",      // The OS name. eg: "Android", "iOS", "Windows Phone", "Windows", "Mac", "Firefox OS", "Fire OS", "Game"
-        "OS_VERSION":         "0.0.0", // Detected Current OS version from User Agent string. format "{{Major}},{{Minor}},{{Patch}}"
-                                       // Convert to a floating point number are `parseFloat(spec["OS_VERSION"])`
-        "OS_RELEASE_VERSION": "0.0.0", // The OS version of the device at the release date. format "{{Major}},{{Minor}},{{Patch}}"
-        "OS_HIGHEST_VERSION": "0.0.0", // The OS version of the end of support. format "{{Major}},{{Minor}},{{Patch}}"
-        // --- CPU / GPU / MEMORY ---
-        "CPU_TYPE":           "",      // CPU type. "ARM", "ARM64", "ATOM"
-        "CPU_CLOCK":          0.0,     // CPU clock, GHz.
-        "CPU_CORES":          0,       // CPU cores. 1(single core), 2(dual core), 4(quad core)
-        "GPU_TYPE":           "",      // GPU type (UPPER CASE STRING). eg: "ADRENO", "TEGRA", "POWER_VR", "MALI", "IMMERSION", ...
-        "GPU_ID":             "",      // GPU ID. eg: "330"
-        "RAM":                0.0,     // RAM MBs.
-        // --- DISPLAY ---
-        "DISPLAY_DPR":        0.0,     // Display Device Pixel Ratio. window.devicePixelRatio value
-        "DISPLAY_PPI":        0,       // Display Pixel Per Inch.
-        "DISPLAY_INCH":       0.0,     // Display inches.
-        "DISPLAY_LONG":       0,       // Display long edge, pixels.
-        "DISPLAY_SHORT":      0,       // Display short edge, pixels.
-        "DISPLAY_TOUCH":      0,       // Display multi touch fingers. device catalog value or navigator.maxTouchPoints value
-                                       // see https://code.google.com/p/android/issues/detail?id=11909
-        // --- BROWSER ---
-        "USER_AGENT":         "",      // navigator.userAgent value or Spec({ userAgent: ... }) value.
-        "WEB_VIEW":           false,   // Is WebView flag. This value set by user.
-                                       // Some functions refer to this value, the results will change.
-        "BROWSER_NAME":       "",      // Browser name. "Chrome", "Firefox", "Browser", "IE", "Safari", "WebKit"
-                                       // Android Browser -> "Browser"
-                                       // Android WebView -> "Browser"
-                                       // Chrome WebView  -> "Chrome"
-                                       // S Browser       -> "Chrome"
-                                       // Fire Phone      -> "Browser"
-                                       // Kindle          -> "Browser"
-        "BROWSER_ENGINE":     "",      // Browser render engine. "Blink", "Trident", "Gecko", "WebKit"
-        "BROWSER_VERSION":    "0.0.0"  // Browser version from UserAgent String. format: "{{Major}}.{{Minor}}.{{Patch}}"
-    };
-}
-```
 
 ```js
 var spec = Browser( Spec() );
@@ -250,27 +257,92 @@ if ( spec.ID === "Nexus 7 (2013)" ) {
 }
 ```
 
-## WEB_VIEW
+## Spec.prototype.has
+
+Spec#has(deviceID:String):Boolean は、deviceID がデバイスカタログに存在する場合に true を返します。
+
+```js
+function Spec_has(deviceID) { // @arg String
+                              // @ret Boolean
+                              // @desc device in the device catalog.
+    return deviceID && deviceID in Spec["catalog"]["device"];
+}
+```
+
+## Spec.prototype.get
+
+Spec#get(deviceID:String):Object|null は、deviceID がデバイスカタログに存在する場合に、デバイスの静的な情報をまとめた Object を返します。
+
+デバイスカタログに存在しない場合は null を返します。
+
+Spec#get が返す情報はデバイスの静的な情報(SOC_ID, BRAND_NAME, FEATURE_BITS, OS_*_VERSION, RAM, GPU_*, CPU_*, DISPLAY_*)限定の不完全なものです。  
+完全な情報が必要な場合は [Spec](#Spec)を使用してください。
+
+```js
+function Spec_get(deviceID, // @arg String
+                  env) {    // @arg Object = {}
+                            // @ret this|null
+                            // @desc get device static information.
+    return this["has"](deviceID) ? _setDeviceSpec(new Spec(env), deviceID)
+                                 : null;
+}
+
+```
+
+
+## Spec.prototype.can
+
+Spec#can(feature:String):Boolean は、デバイスが feature で指定した機能を実装している場合に true を返します。
+
+feature には、"3G", "GPS", "LTE", "NFC" が指定できます。
+
+```js
+function Spec_can(feature) { // @arg String - "3G" or "GPS" or "LTE" or "NFC"
+                             // @ret Boolean
+                             // @desc can feature function.
+//{@dev
+    $valid($type(feature, "String"),         Spec_can, "feature");
+    $valid($some(feature, "3G|GPS|LTE|NFC"), Spec_can, "feature");
+//}@dev
+
+    var value = this["FEATURE_BITS"];
+
+    switch (feature) {
+    case "3G":  return !!(value & FE_3G);
+    case "GPS": return !!(value & FE_GPS);
+    case "LTE": return !!(value & FE_LTE);
+    case "NFC": return !!(value & FE_NFC);
+    }
+    return false;
+}
+```
+
+## Spec.prototype.dump
+
+Spec#dump():Object は、[Spec properties](#spec-properties) だけの Object を返します。
+
+## Spec.prototype.setWebView
+
+Spec#setWebView():this は、WEB_VIEW を true にします。
 
 spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します。
 
-| 関数名           | WEB_VIEW = true |
+|                 |                 |
 |-----------------|-----------------|
-| [Browser.isGoodByeAndroidBrowser](https://github.com/uupaa/Browser.js/wiki/Browser#browserisgoodbyeandroidbrowser)() | 常に false を返します |
+| [Browser.isGoodByeAndroidBrowser](https://github.com/uupaa/Browser.js/wiki/Browser#browserisgoodbyeandroidbrowser)() | WEB_VIEW が true の場合は、常に false を返します |
 
 
 ## 関連リンク
 
 - https://github.com/uupaa/Browser.js/wiki/Browser
 
-[SpecObject]: https://github.com/uupaa/Spec.js/wiki/Spec#specobject
 [Spec.js]:  https://github.com/uupaa/Spec.js/wiki/Spec
 [Browser.js]: https://github.com/uupaa/Browser.js/wiki/Browser
 
 [Spec]:  https://github.com/uupaa/Spec.js/wiki/Spec#spec
 [Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
 
-[ID]: #specobject
+[DEVICE_ID]: #specobject
 [LANGUAGE]: #specobject
 [USER_AGENT]: #specobject
 [DISPLAY_DPR]: #specobject
@@ -282,12 +354,13 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [BROWSER_NAME]: #specobject
 [BROWSER_ENGINE]: #specobject
 [BROWSER_VERSION]: #specobject
-[SOC]: #specobject
-[BRAND]: #specobject
-[FEATURE]: #specobject
+[SOC_ID]: #specobject
+[BRAND_NAME]: #specobject
+[FEATURE_BITS]: #specobject
 [OS_*_VERSION]: #specobject
 [CPU_*]: #specobject
 [GPU_*]: #specobject
 [RAM]: #specobject
 [DISPLAY_*]: #specobject
+
 
