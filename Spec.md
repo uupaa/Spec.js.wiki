@@ -1,47 +1,35 @@
-Spec.js は、環境変数 UserAgent からデバイスのハードウェアスペックやブラウザの機能を判別し、情報を収集します。
+Spec.js は、環境変数やUserAgent を元にデバイスのハードウェアスペックやブラウザの機能を判別し、情報を収集します。
 
 ## Spec
 
-new Spec(param:Object = {}) は、デバイスのスペックを収集します。  
-収集した情報は、[インスタンスのプロパティ](#spec-properties)から参照できます。
+new Spec(env:Object = {}) は、デバイスのスペックを収集します。  
+収集した情報は、[DEVICE_ID][] などの[プロパティ](#spec-properties)から直接参照できます。
 
-param に指定可能な値は以下の通りです。
+env に指定可能な値は以下の通りです。
 
-| param.*               | 内容                          |
-|-----------------------|-------------------------------|
-| param.alt = false     | 検出した [DEVICE_ID][] が<br />デバイスカタログに載っていない場合に、<br />[代替のデバイス ID](#alternate-device-id)を設定します |
-| param.dpr = 1.0       | 画面の解像度を指定します。<br /> Retina Display では 2.0 になります |
-| param.touch = 0       | 同時にタッチ可能なポイント数を指定します |
-| param.width = 0       | ブラウザのコンテンツ領域の幅を指定します。単位はpixelです |
-| param.height = 0      | ブラウザのコンテンツ領域の高さを指定します。単位はpixelです |
-| param.language = "en" | ブラウザの表示言語を指定します |
-| param.userAgent = ""  | ブラウザのユーザエージェントを指定します |
-
+| env.*             | default value | 内容           |
+|-------------------|--------------|-----------------|
+| env.alt           | false | 検出した [DEVICE_ID][] が<br />デバイスカタログに載っていない場合に、<br />[代替のデバイス ID](#alternate-device-id)を設定します |
+| env.DISPLAY_DPR   | 1.0   | [DISPLAY_DPR][] を指定します。<br />省略した場合は window.devicePixelRatio から値を取得します |
+| env.DISPLAY_TOUCH | 0     | [DISPLAY_TOUCH][] を指定します。<br />省略した場合は navigator.maxTouchPoints から値を取得します |
+| env.DISPLAY_LONG  | 0     | [DISPLAY_LONG][] を指定します。<br />省略した場合は screen.width から値を取得します |
+| env.DISPLAY_SHORT | 0     | [DISPLAY_SHORT][] を指定します。<br />省略した場合は screen.height から値を取得します |
+| env.LANGUAGE      | "en"  | [LANGUAGE][] を指定します。<br />省略した場合は navigator.language から値を取得します |
+| env.USER_AGENT    | ""    | [USER_AGENT][] を指定します。<br />省略した場合は navigator.userAgent から値を取得します |
 
 Spec は以下のフェーズで分析を行います。
 
-1. 環境変数を収集し、[LANGUAGE][], [USER_AGENT][], [DISPLAY_DPR][], [DISPLAY_LONG][], [DISPLAY_SHORT][], [DISPLAY_TOUCH][] を設定します
+1. 環境変数を収集し、[DISPLAY_DPR][], [DISPLAY_TOUCH][], [DISPLAY_LONG][], [DISPLAY_SHORT][], [LANGUAGE][], [USER_AGENT][] を設定します
 2. UserAgent を分析し、[OS][], [OS_VERSION][] を設定します
-3. UserAgent を分析し、[DEVICE_ID][] を設定します。DEVICE_ID はデバイスを一意に特定する文字列になります
+3. UserAgent を分析し、[DEVICE_ID][] を設定します
 4. UserAgent を分析し、[BROWSER_NAME][], [BROWSER_ENGINE][], [BROWSER_VERSION][] を設定します
 5. Spec.js に内蔵されているデバイスカタログから DEVICE_ID を検索し、[SOC_ID][], [BRAND_NAME][], [FEATURE_BITS][], [OS_*_VERSION][], [CPU_*][], [GPU_*][], [RAM][], [DISPLAY_*][] を設定します
-
-参照する環境変数は以下になります。param.* で値が指定されている場合は param の値を優先的に参照します。
-
-| 環境変数                 | param による指定  | default value |
-|--------------------------|-------------------|--------------|
-| window.devicePixelRatio  | param.dpr         | 1.0          |
-| navigator.maxTouchPoints | param.touch       | 0            |
-| screen.width             | param.width       | 0            |
-| screen.height            | param.height      | 0            |
-| navigator.language       | param.language    | "en"         |
-| navigator.userAgent      | param.userAgent   | ""           |
 
 UserAgent のフォーマットが不正な場合や、検出した[DEVICE_ID][]がデバイスカタログに記載されていない場合は、
 収集できる情報が限定的になります。
 
 ### Alternate Device ID
-param.alt = true を指定している場合は、USER_AGENT から求めた [OS][] と [OS_VERSION][] に応じて以下の代替IDを設定し、情報の収集を続行します。
+env.alt = true を指定している場合は、USER_AGENT から求めた [OS][] と [OS_VERSION][] に応じて以下の代替IDを設定し、情報の収集を続行します。
 
 | OS | OS_VERSION | 代替ID(Alternate ID) |
 |-----|-----------|----------------------|
@@ -77,7 +65,7 @@ param.alt = true を指定している場合は、USER_AGENT から求めた [OS
 | <a name="DISPLAY_INCH">DISPLAY_INCH          | ディスプレイのサイズです。単位はinchです | 4 |
 | <a name="DISPLAY_LONG">DISPLAY_LONG          | ディスプレイの長辺です。単位はpixelです | 1136 |
 | <a name="DISPLAY_SHORT">DISPLAY_SHORT         | ディスプレイの短辺です。単位はpixelです | 640 |
-| <a name="DISPLAY_TOUCH">DISPLAY_TOUCH         | マルチタッチの数です | 5 |
+| <a name="DISPLAY_TOUCH">DISPLAY_TOUCH         | 同時にタッチ可能なポイント数を指定します | 5 |
 | <a name="WEB_VIEW">WEB_VIEW              | WebView 動作時に true にします。<br />[setWebView](#specprototypesetwebview)() で値を設定できます | false |
 | <a name="USER_AGENT">USER_AGENT            | UserAgent 文字列です | "Mozilla/5.0 (iPhone; CPU iPhone OS 7_0..." |
 | <a name="BROWSER_NAME">BROWSER_NAME          | ブラウザ名です | "Safari" |
@@ -318,9 +306,9 @@ function Spec_can(feature) { // @arg String - "3G" or "GPS" or "LTE" or "NFC"
 }
 ```
 
-## Spec.prototype.dump
+## Spec.prototype.copy
 
-Spec#dump():Object は、[Spec properties](#spec-properties) Object を返します。
+Spec#copy():Object は、[Spec properties](#spec-properties) Object を返します。
 
 ## Spec.prototype.setWebView
 
