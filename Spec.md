@@ -320,7 +320,7 @@ function Spec_can(feature) { // @arg String - "3G" or "GPS" or "LTE" or "NFC"
 
 ## Spec.prototype.dump
 
-Spec#dump():Object は、[Spec properties](#spec-properties) だけの Object を返します。
+Spec#dump():Object は、[Spec properties](#spec-properties) Object を返します。
 
 ## Spec.prototype.setWebView
 
