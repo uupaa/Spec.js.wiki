@@ -3,10 +3,15 @@ Spec.js は、引数や UserAgent を元にデバイスのハードウェアス�
 
 ```js
 var spec = new Spec();
+var osVer = parseFloat(spec.OS_VERSION);
 
-if ( spec.DEVICE_ID === "Nexus 7 (2013)" ) {
-    if (spec.BROWSER_ENGINE === "Blink" && parseFloat(spec.BROWSER_VERSION) > 32) {
-        // your task
+if (spec.DETECTED) {
+    if (spec.OS_TYPE === "Android" && spec.BROWSER_NAME === "Browser") {
+        if (osVer >= 4.0 && osVer < 4.4) { 
+            if (spec.GPU_TYPE + spec.GPU_ID === "ADRENO205") {
+                // fix canvas bugs.
+            }
+        }
     }
 }
 ```
@@ -354,4 +359,3 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [GPU_*]: #GPU_TYPE
 [RAM]: #RAM
 [DISPLAY_*]: #DISPLAY_DPR
-
