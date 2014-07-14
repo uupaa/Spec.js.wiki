@@ -302,9 +302,9 @@ function Spec_has(deviceID) { // @arg String
 
 ## Spec.prototype.get
 
-Spec#get(deviceID:String):Object|null は、deviceID がデバイスカタログに存在する場合に、デバイスの静的な情報をまとめた Object を返します。
+Spec#get(deviceID:String):Object|null は、デバイスカタログにdeviceIDが存在する場合に、デバイスの静的な情報を反映した Object を返します。
 
-デバイスカタログに存在しない場合は null を返します。
+デバイスカタログに deviceID が存在しない場合は null を返します。
 
 Spec#get が返す情報はデバイスの静的な情報に限定された不完全なものです。  
 完全な情報が必要な場合は [Spec](#Spec)を使用してください。
@@ -312,9 +312,9 @@ Spec#get が返す情報はデバイスの静的な情報に限定された不�
 ```js
 function Spec_get(deviceID, // @arg String
                   env) {    // @arg Object = {}
-                            // @ret this|null
+                            // @ret Object|null
                             // @desc get device static information.
-    return this["has"](deviceID) ? _setDeviceSpec(new Spec(env), deviceID)
+    return this["has"](deviceID) ? _setDeviceSpec(new Spec(env), deviceID).dump()
                                  : null;
 }
 
@@ -348,13 +348,39 @@ function Spec_can(feature) { // @arg String - "3G" or "GPS" or "LTE" or "NFC"
 }
 ```
 
-## Spec.prototype.copy
+## Spec.prototype.dump
 
-Spec#copy():Object は、[Spec Public Properties](#spec-public-properties) だけからなる Object を返します。
+Spec#dump():Object は、[Spec Public Properties](#spec-public-properties) だけからなる Object を返します。
+
+```js
+function Spec_dump() { // @ret Object - { DEVICE_ID, SOC_ID, ... BROWSER_VERSION }
+                       // @desc dump spec object.
+    var result = {}, keys = Object.keys(this);
+
+    for (var i = 0, iz = keys.length; i < iz; ++i) {
+        var key = keys[i];
+
+        result[key] = this[key];
+    }
+    return result;
+}
+```
 
 ## Spec.prototype.setWebView
 
-Spec#setWebView():this は、WEB_VIEW を true にします。
+Spec#setWebView(value:Boolean):this は、[WEB_VIEW][] の値を value に設定します。
+
+```js
+function Spec_setWebView(value) { // @arg Boolean
+                                  // @ret this
+//{@dev
+    $valid($type(value, "Boolean"), Spec_setWebView, "value");
+//}@dev
+
+    this["WEB_VIEW"] = value;
+    return this;
+}
+```
 
 spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します。
 
@@ -395,5 +421,6 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [GPU_*]: #GPU_TYPE
 [RAM]: #RAM
 [DISPLAY_*]: #DISPLAY_DPR
+[WEB_VIEW]: #WEB_VIEW
 
 
