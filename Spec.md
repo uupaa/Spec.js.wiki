@@ -70,18 +70,20 @@ Alternate ID を利用した場合は、DETECTED が false になります。
 
 ### Spec Public Properties
 
-Spec インスタンスのパブリックプロパティの一覧です。  
-new Spec(iPhone 5) は iPhone 5 での実行例です。  
-new Spec(Nexus Ace) は架空のデバイス Nexus Ace での実行例です。
+Spec インスタンスのパブリックプロパティの一覧と、iPhone 5, Nexus Ace(架空のデバイス)での実行例です。
 
 ```js
-// new Spec(iPhone 5) した結果です
+// new Spec(iPhone 5)
+
 var iPhone5 = "Mozilla/5.0 (iPhone; CPU iPhone OS 6_0 like Mac OS X) AppleWebKit/536.26 (KHTML, like Gecko) Version/6.0 Mobile/10A403 Safari/8536.25";
 console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: iPhone5 }).copy(), null, 2 ));
+```
 
-// 存在しないデバイス Nexus Ace を指定して new Spec() した結果です
-// DEVICE_ID が Nexus 5 が設定され、 GPU_* と CPU_* などが Nexus 5 のものになります
-// CANDIDATE が ["Nexus Ace"] になり、DETECTED が false になります
+```js
+// new Spec(Nexus Ace)
+//      DEVICE_ID が Nexus 5 が設定され、 GPU_* と CPU_* などが Nexus 5 のものになります
+//      CANDIDATE が ["Nexus Ace"] になり、DETECTED が false になります
+
 var NexusAce = "Mozilla/5.0 (Linux; Android 4.4; Nexus Ace Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
 console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: NexusAce }).copy(), null, 2 ));
 ```
