@@ -98,8 +98,8 @@ console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: NexusAce }).copy(
 | <a name="BRAND_NAME">BRAND_NAME               | デバイスのブランド/メーカー名です。全て大文字です | "APPLE"   | "GOOGLE" |
 | <a name="FEATURE_BITS">FEATURE_BITS           | デバイスに実装されている機能を示すビットパターンです | 0x07 | 0x0f |
 | <a name="LANGUAGE">LANGUAGE                   | コンテンツ表示用の言語です | "en" | "ja" |
-| <a name="DETECTED">DETECTED                   | DEVICE_ID がデバイスカタログに<br />載っている場合に true になります。<br />false なら DEVICE_ID には 代替ID が設定されています | true | false |
-| <a name="CANDIDATE">CANDIDATE                 | DEVICE_ID が一意に特定できない場合に、<br />候補となる DEVICE_ID を格納しています。<br />また代替ID を利用した場合に、<br />UserAgentから見つかった DEVICE_ID らしき文字列が<br />格納される場合があります | ["iPhone 5", "iPhone 5c", "iPhone 5s"] | ["Nexus Ace"] |
+| <a name="DETECTED">DETECTED                   | DEVICE_ID がデバイスカタログに載っている場合に true になります。<br />false なら DEVICE_ID には 代替ID が設定されています | true | false |
+| <a name="CANDIDATE">CANDIDATE                 | DEVICE_ID が一意に特定できない場合に、候補となる DEVICE_ID を格納しています。<br />また代替ID を利用した場合に、UserAgentから見つかった DEVICE_ID らしき文字列が格納される場合があります | ["iPhone 5", "iPhone 5c", "iPhone 5s"] | ["Nexus Ace"] |
 | <a name="OS">OS                               | OS 名です | "iOS" | "Android" |
 | <a name="OS_VERSION">OS_VERSION               | OS バージョンです。<br /> "Major.Minor.Patch" からなる文字列です | "7.0.0" | "4.4.0" |
 | <a name="OS_RELEASE_VERSION">OS_RELEASE_VERSION | デバイス発売時の OS バージョンです | "6.0.0" | "4.4.0" |
