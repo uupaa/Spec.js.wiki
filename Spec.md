@@ -29,15 +29,15 @@ new Spec(env:Object = {}) は、デバイスのスペックを収集します。
 
 env に指定可能な値は以下の通りです。
 
-| env.*             | default value | 内容           |
-|-------------------|--------------|-----------------|
-| env.alt           | false | 検出した [DEVICE_ID][] が<br />デバイスカタログに載っていない場合に、<br />[代替のデバイス ID](#alternate-device-id)を設定します |
-| env.DISPLAY_DPR   | 1.0   | [DISPLAY_DPR][] を指定します。<br />省略した場合は window.devicePixelRatio から値を取得します |
-| env.DISPLAY_TOUCH | 0     | [DISPLAY_TOUCH][] を指定します。<br />省略した場合は navigator.maxTouchPoints から値を取得します |
-| env.DISPLAY_LONG  | 0     | [DISPLAY_LONG][] を指定します。<br />省略した場合は screen.width から値を取得します |
-| env.DISPLAY_SHORT | 0     | [DISPLAY_SHORT][] を指定します。<br />省略した場合は screen.height から値を取得します |
-| env.LANGUAGE      | "en"  | [LANGUAGE][] を指定します。<br />省略した場合は navigator.language から値を取得します |
-| env.USER_AGENT    | ""    | [USER_AGENT][] を指定します。<br />省略した場合は navigator.userAgent から値を取得します |
+|                   | 内容           |
+|-------------------|----------------|
+| env.alt           | true なら、検出した [DEVICE_ID][] が<br />デバイスカタログに載っていない場合に、<br />[代替のデバイス ID](#alternate-device-id)を設定します |
+| env.DISPLAY_DPR   | [DISPLAY_DPR][] を指定します。<br />省略した場合は window.devicePixelRatio の値か 1.0 を設定します |
+| env.DISPLAY_TOUCH | [DISPLAY_TOUCH][] を指定します。<br />省略した場合は navigator.maxTouchPoints の値か 0 を設定します |
+| env.DISPLAY_LONG  | [DISPLAY_LONG][] を指定します。<br />省略した場合は screen.width の値か 0 を設定します |
+| env.DISPLAY_SHORT | [DISPLAY_SHORT][] を指定します。<br />省略した場合は screen.height の値か 0 を設定します |
+| env.LANGUAGE      | [LANGUAGE][] を指定します。<br />省略した場合は navigator.language の値か "en" を設定します |
+| env.USER_AGENT    | [USER_AGENT][] を指定します。<br />省略した場合は navigator.userAgent の値か "" を設定します |
 
 Spec は以下のフェーズで分析を行います。
 
