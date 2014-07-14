@@ -102,8 +102,8 @@ console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: NexusAce }).copy(
 | <a name="CANDIDATE">CANDIDATE                 | DEVICE_ID が一意に特定できない場合に、候補となる DEVICE_ID を格納しています。<br />また代替ID を利用した場合に、UserAgentから見つかった DEVICE_ID らしき文字列が格納される場合があります | ["iPhone 5", "iPhone 5c", "iPhone 5s"] | ["Nexus Ace"] |
 | <a name="OS">OS                               | OS 名です | "iOS" | "Android" |
 | <a name="OS_VERSION">OS_VERSION               | OS バージョンです。<br /> "Major.Minor.Patch" からなる文字列です | "7.0.0" | "4.4.0" |
-| <a name="OS_RELEASE_VERSION">OS_RELEASE_VERSION | デバイス発売時の OS バージョンです | "6.0.0" | "4.4.0" |
-| <a name="OS_HIGHEST_VERSION">OS_HIGHEST_VERSION | サポート終了時の OS バージョンです | "7.1.2" | "4.4.3" |
+| <a name="OS_FIRST_VERSION">OS_FIRST_VERSION   | デバイス発売時の OS バージョンです | "6.0.0" | "4.4.0" |
+| <a name="OS_LAST_VERSION">OS_LAST_VERSION     | サポート終了時の OS バージョンです | "7.1.2" | "4.4.3" |
 | <a name="RAM">RAM                             | RAMサイズです。単位はMBです | 1024 | 2048 |
 | <a name="GPU_ID">GPU_ID                       | GPU ID です                 | "SGX543MP3" | "330" |
 | <a name="GPU_TYPE">GPU_TYPE                   | GPU TYPE です。全て大文字です  | "POWER_VR" | "ADRENO" |
@@ -168,8 +168,8 @@ function Spec(env) { // @arg Object = {} - { dpr, touch, width, height, language
     this["OS"] = os;                // The OS name. eg: "Android", "iOS", "WPhone", "Windows", "Mac", "Firefox", "Fire", "Game"
     this["OS_VERSION"] = osVer;     // Detected Current OS version from User Agent string. format "{{Major}},{{Minor}},{{Patch}}"
                                     // Convert to a floating point number are `parseFloat(spec["OS_VERSION"])`
-    this["OS_RELEASE_VERSION"] = "0.0.0"; // The OS version of the device at the release date. format "{{Major}},{{Minor}},{{Patch}}"
-    this["OS_HIGHEST_VERSION"] = "0.0.0"; // The OS version of the end of support. format "{{Major}},{{Minor}},{{Patch}}"
+    this["OS_FIRST_VERSION"] = "0.0.0"; // The OS version of the device at the release date. format "{{Major}},{{Minor}},{{Patch}}"
+    this["OS_LAST_VERSION"]  = "0.0.0"; // The OS version of the end of support. format "{{Major}},{{Minor}},{{Patch}}"
     // --- MEMORY / GPU / CPU ---
     this["RAM"] = 0.0;              // RAM MBs.
     this["GPU_ID"] = "";            // GPU ID. eg: "330"
@@ -244,8 +244,8 @@ function _setDeviceSpec(that, deviceID) {
   //that["CANDIDATE"]
   //that["OS"]
   //that["OS_VERSION"]
-    that["OS_RELEASE_VERSION"] = _toVersionString(data[2]);
-    that["OS_HIGHEST_VERSION"] = _toVersionString(data[3]);
+    that["OS_FIRST_VERSION"]= _toVersionString(data[2]);
+    that["OS_LAST_VERSION"] = _toVersionString(data[3]);
     that["RAM"]             = data[8];
     that["GPU_ID"]          = socdata[4];
     that["GPU_TYPE"]        = _num2str(GPU_TYPES, socdata[3]);
@@ -390,7 +390,7 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [SOC_ID]: #SOC_ID
 [BRAND_NAME]: #BRAND_NAME
 [FEATURE_BITS]: #FEATURE_BITS
-[OS_*_VERSION]: #OS_RELEASE_VERSION
+[OS_*_VERSION]: #OS_FIRST_VERSION
 [CPU_*]: #CPU_TYPE
 [GPU_*]: #GPU_TYPE
 [RAM]: #RAM
