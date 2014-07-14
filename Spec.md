@@ -81,7 +81,7 @@ console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: iPhone5 }).copy()
 
 ```js
 // new Spec(Nexus Ace)
-//      DEVICE_ID が Nexus 5 が設定され、 GPU_* と CPU_* などが Nexus 5 のものになります
+//      DEVICE_ID が Nexus 5 になり、 GPU_* と CPU_* などが Nexus 5 のものになります
 //      CANDIDATE が ["Nexus Ace"] になり、DETECTED が false になります
 
 var NexusAce = "Mozilla/5.0 (Linux; Android 4.4; Nexus Ace Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
