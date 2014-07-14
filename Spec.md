@@ -63,6 +63,7 @@ env.alt = true を指定している場合は、USER_AGENT から求めた [OS][
 Alternate ID を利用した場合は、DETECTED が false になります。  
 また、UserAgent に DEVICE_ID らしい文字列が見つかった場合は、その文字列を CANDIDATE に設定します。
 
+### 例
 以下は、env.alt = true を指定し、架空のデバイス(Nexus Ace)の UserAgent を設定して、 new Spec(env) した例です。
 
 - [DEVICE_ID][] が Nexus 5 が設定されており、 [GPU_*][] と [CPU_*][] なども Nexus 5 のものになります
