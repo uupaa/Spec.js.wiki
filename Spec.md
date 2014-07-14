@@ -32,12 +32,12 @@ env に指定可能な値は以下の通りです。
 |                   | 内容           |
 |-------------------|----------------|
 | env.alt           | true なら、検出した [DEVICE_ID][] が<br />デバイスカタログに載っていない場合に、<br />[代替のデバイス ID](#alternate-device-id)を設定します |
-| env.DISPLAY_DPR   | [DISPLAY_DPR][] を指定します。<br />省略した場合は window.devicePixelRatio の値か 1.0 を設定します |
-| env.DISPLAY_TOUCH | [DISPLAY_TOUCH][] を指定します。<br />省略した場合は navigator.maxTouchPoints の値か 0 を設定します |
-| env.DISPLAY_LONG  | [DISPLAY_LONG][] を指定します。<br />省略した場合は screen.width の値か 0 を設定します |
-| env.DISPLAY_SHORT | [DISPLAY_SHORT][] を指定します。<br />省略した場合は screen.height の値か 0 を設定します |
-| env.LANGUAGE      | [LANGUAGE][] を指定します。<br />省略した場合は navigator.language の値か "en" を設定します |
-| env.USER_AGENT    | [USER_AGENT][] を指定します。<br />省略した場合は navigator.userAgent の値か "" を設定します |
+| env.DISPLAY_DPR   | [DISPLAY_DPR][] の値を指定します。<br />省略した場合は window.devicePixelRatio の値か 1.0 を設定します |
+| env.DISPLAY_TOUCH | [DISPLAY_TOUCH][] の値を指定します。<br />省略した場合は navigator.maxTouchPoints の値か 0 を設定します |
+| env.DISPLAY_LONG  | [DISPLAY_LONG][] の値を指定します。<br />省略した場合は screen.width の値か 0 を設定します |
+| env.DISPLAY_SHORT | [DISPLAY_SHORT][] の値を指定します。<br />省略した場合は screen.height の値か 0 を設定します |
+| env.LANGUAGE      | [LANGUAGE][] の値を指定します。<br />省略した場合は navigator.language の値か "en" を設定します |
+| env.USER_AGENT    | [USER_AGENT][] の値を指定します。<br />省略した場合は navigator.userAgent の値か "" を設定します |
 
 Spec は以下のフェーズで分析を行います。
 
