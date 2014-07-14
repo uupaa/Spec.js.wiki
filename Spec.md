@@ -41,7 +41,7 @@ env に指定可能な値は以下の通りです。
 
 Spec は以下のフェーズで分析を行います。
 
-1. 環境変数を収集し、[DISPLAY_DPR][], [DISPLAY_TOUCH][], [DISPLAY_LONG][], [DISPLAY_SHORT][], [LANGUAGE][], [USER_AGENT][] を設定します
+1. env を評価し、[DISPLAY_DPR][], [DISPLAY_TOUCH][], [DISPLAY_LONG][], [DISPLAY_SHORT][], [LANGUAGE][], [USER_AGENT][] を設定します
 2. UserAgent を分析し、[OS][], [OS_VERSION][] を設定します
 3. UserAgent を分析し、[DEVICE_ID][] を設定します
 4. UserAgent を分析し、[BROWSER_NAME][], [BROWSER_ENGINE][], [BROWSER_VERSION][] を設定します
