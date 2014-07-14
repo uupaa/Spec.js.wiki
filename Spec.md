@@ -60,6 +60,9 @@ env.alt = true を指定している場合は、USER_AGENT から求めた [OS][
 | "Android" | 4.3以上 | "Nexus 5"        |
 | "Windows Phone" |   | "Lumia 1520"     |
 
+Alternate ID を利用した場合は、DETECTED が false になります。  
+また、UserAgent に DEVICE_ID らしい文字列が見つかった場合は、その文字列を CANDIDATE に設定します。
+
 
 ### Spec Public Properties
 
