@@ -63,9 +63,10 @@ env.alt = true を指定している場合は、USER_AGENT から求めた [OS][
 Alternate ID を利用した場合は、DETECTED が false になります。  
 また、UserAgent に DEVICE_ID らしい文字列が見つかった場合は、その文字列を CANDIDATE に設定します。
 
-以下は、env.alt = true を指定し、架空のデバイス(Nexus Ace)の UserAgent を設定して、 new Spec(env) した例です。  
-代替デバイスとして、DEVICE_ID に Nexus 5 が設定され、GPU_* や CPU_* も Nexus 5 のものになります。  
-また、CANDIDATE が `["Nexus Ace"]` になり、DETECTED が false になります。
+以下は、env.alt = true を指定し、架空のデバイス(Nexus Ace)の UserAgent を設定して、 new Spec(env) した例です。
+
+- [DEVICE_ID][] に Nexus 5 が設定さます。 [GPU_*][] や [CPU_*][] も Nexus 5 のものになります
+- [CANDIDATE][] が `["Nexus Ace"]` になり、[DETECTED][] が false になります
 
 ```js
 var ua = "Mozilla/5.0 (Linux; Android 4.4; Nexus Ace Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
