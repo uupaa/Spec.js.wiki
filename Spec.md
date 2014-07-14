@@ -25,7 +25,7 @@ if (spec.DETECTED) {
 ## Spec
 
 new Spec(env:Object = {}) は、デバイスのスペックを収集します。  
-収集した情報は、Spec の[パブリックプロパティ](#spec-properties)から直接参照できます。
+収集した情報は、Spec の[パブリックプロパティ](#spec-public-properties)から直接参照できます。
 
 env に指定可能な値は以下の通りです。
 
@@ -61,7 +61,7 @@ env.alt = true を指定している場合は、USER_AGENT から求めた [OS][
 | "Windows Phone" |   | "Lumia 1520"     |
 
 
-### Spec properties
+### Spec Public Properties
 
 | properties            |                               | new Spec(iPhone 5) |
 |-----------------------|-------------------------------|---------------|
@@ -321,7 +321,7 @@ function Spec_can(feature) { // @arg String - "3G" or "GPS" or "LTE" or "NFC"
 
 ## Spec.prototype.copy
 
-Spec#copy():Object は、[Spec properties](#spec-properties) Object を返します。
+Spec#copy():Object は、[Spec Public Properties](#spec-public-properties) だけからなる Object を返します。
 
 ## Spec.prototype.setWebView
 
@@ -364,3 +364,4 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [GPU_*]: #GPU_TYPE
 [RAM]: #RAM
 [DISPLAY_*]: #DISPLAY_DPR
+
