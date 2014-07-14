@@ -51,9 +51,12 @@ UserAgent のフォーマットが不正な場合や、検出した[DEVICE_ID][]
 収集できる情報が限定的になります。
 
 ### Alternate Device ID
-env.alt = true を指定している場合は、USER_AGENT から求めた [OS][] と [OS_VERSION][] に応じて以下の代替IDを設定し、情報の収集を続行します。
+発売されて間もないデバイスや、海外で発売されたマイナーなデバイスはデバイスカタログに載っていないため、DEVICE_ID を頼りにデバイスの情報を収集することができません。  
+そのような場合に備えて、Spec.js では 代替ID の仕組みが実装されています。
 
-| OS | OS_VERSION | 代替ID(Alternate ID) |
+env.alt = true な場合は、未知のデバイスを見つけた場合でも処理を中断せず、USER_AGENT から得られた [OS][] と [OS_VERSION][] に応じて、以下の代替IDをDEVICE_ID に設定し、情報の収集を続行します。
+
+| OS | OS_VERSION | DEVICE_ID(Alternate ID) |
 |-----|-----------|----------------------|
 | "iOS" |           | "iPhone 5s"        |
 | "Android" | 4.3未満 | "XT1058"  (Moto X) |
@@ -67,7 +70,7 @@ Alternate ID を利用した場合は、DETECTED が false になります。
 以下は、env.alt = true を指定し、架空のデバイス(Nexus Ace)の UserAgent を設定して、 new Spec(env) した例です。
 
 - [DEVICE_ID][] が Nexus 5 が設定されており、 [GPU_*][] と [CPU_*][] なども Nexus 5 のものになります
-- [CANDIDATE][] が `["Nexus Ace"]` になり、[DETECTED][] が false になります
+- [CANDIDATE][] が ["Nexus Ace"] になり、[DETECTED][] が false になります
 
 ```js
 var ua = "Mozilla/5.0 (Linux; Android 4.4; Nexus Ace Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
@@ -116,7 +119,7 @@ console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: ua }).copy(), nul
 | <a name="FEATURE_BITS">FEATURE_BITS          | デバイスに実装されている機能を示すビットパターンです | 0x7 |
 | <a name="LANGUAGE">LANGUAGE              | コンテンツ表示用の言語です | "en" |
 | <a name="DETECTED">DETECTED              | DEVICE_ID がデバイスカタログに<br />載っている場合に true になります | true |
-| <a name="CANDIDATE">CANDIDATE             | DEVICE_ID が一意に特定できない場合に、<br />候補となる DEVICE_ID を格納しています | `[`"iPhone 5", "iPhone 5c", "iPhone 5s"`]` |
+| <a name="CANDIDATE">CANDIDATE             | DEVICE_ID が一意に特定できない場合に、<br />候補となる DEVICE_ID を格納しています | ["iPhone 5", "iPhone 5c", "iPhone 5s"] |
 | <a name="OS">OS                    | OS 名です | "iOS" |
 | <a name="OS_VERSION">OS_VERSION            | OS バージョンです。<br /> "Major.Minor.Patch" からなる文字列です | "7.0.0" |
 | <a name="OS_RELEASE_VERSION">OS_RELEASE_VERSION    | デバイス発売時の OS バージョンです | "6.0.0" |
@@ -392,7 +395,7 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [DEVICE_ID]: #DEVICE_ID
 [LANGUAGE]: #LANGUAGE
 [USER_AGENT]: #USER_AGENT
-[CANDIDATE] #CANDIDATE
+[CANDIDATE]: #CANDIDATE
 [DETECTED]: #DETECTED
 [DISPLAY_DPR]: #DISPLAY_DPR
 [DISPLAY_LONG]: #DISPLAY_LONG
