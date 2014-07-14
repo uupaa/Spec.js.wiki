@@ -307,7 +307,7 @@ Spec#get(deviceID:String):Object|null は、デバイスカタログにdeviceID�
 デバイスカタログに deviceID が存在しない場合は null を返します。
 
 Spec#get が返す情報はデバイスの静的な情報に限定された不完全なものです。  
-完全な情報が必要な場合は [Spec](#Spec)を使用してください。
+完全な情報が必要な場合は [new Spec](#spec)を使用してください。
 
 ```js
 function Spec_get(deviceID, // @arg String
@@ -422,5 +422,6 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [RAM]: #RAM
 [DISPLAY_*]: #DISPLAY_DPR
 [WEB_VIEW]: #WEB_VIEW
+
 
 
