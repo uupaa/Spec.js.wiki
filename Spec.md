@@ -1,7 +1,9 @@
 Spec.js は、引数や UserAgent を元にデバイスのハードウェアスペックやブラウザの機能を判別します。
 
+Spec.js の機能を使うと、既知の不具合に個別対応するコードが簡単に記述可能になります。
 
 ```js
+// Android 4.0〜4.3.x の Android Browser で GPU が ADRENO 205 だった場合に Canvas の描画不具合を回避するコードを書く
 var spec = new Spec();
 var osVer = parseFloat(spec.OS_VERSION);
 
