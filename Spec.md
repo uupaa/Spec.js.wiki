@@ -66,81 +66,57 @@ env.alt = true な場合は、未知のデバイスを見つけた場合でも�
 Alternate ID を利用した場合は、DETECTED が false になります。  
 また、UserAgent に DEVICE_ID らしい文字列が見つかった場合は、その文字列を CANDIDATE に設定します。
 
-### 例
-以下は、env.alt = true を指定し、架空のデバイス(Nexus Ace)の UserAgent を設定して、 new Spec(env) した例です。
 
-- [DEVICE_ID][] が Nexus 5 が設定されており、 [GPU_*][] と [CPU_*][] なども Nexus 5 のものになります
-- [CANDIDATE][] が ["Nexus Ace"] になり、[DETECTED][] が false になります
-
-```js
-var ua = "Mozilla/5.0 (Linux; Android 4.4; Nexus Ace Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
-
-console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: ua }).copy(), null, 2 ));
-
-{
-  BRAND_NAME: "GOOGLE"
-  BROWSER_ENGINE: "Blink"
-  BROWSER_NAME: "Chrome"
-  BROWSER_VERSION: "30.0.0"
-  CANDIDATE: ["Nexus Ace"],
-  CPU_CLOCK: 2.2
-  CPU_CORES: 4
-  CPU_TYPE: "ARM"
-  DETECTED: false
-  DEVICE_ID: "Nexus 5"
-  DISPLAY_DPR: 3
-  DISPLAY_INCH: 5
-  DISPLAY_LONG: 1920
-  DISPLAY_PPI: 445
-  DISPLAY_SHORT: 1080
-  DISPLAY_TOUCH: 5
-  FEATURE_BITS: 15
-  GPU_ID: "330"
-  GPU_TYPE: "ADRENO"
-  LANGUAGE: "ja"
-  OS: "Android"
-  OS_HIGHEST_VERSION: "4.4.3"
-  OS_RELEASE_VERSION: "4.4.0"
-  OS_VERSION: "4.4.0"
-  RAM: 2048
-  SOC_ID: "MSM8974AA"
-  USER_AGENT: "Mozilla/5.0 (Linux; Android 4.4; Nexus Ace Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36"
-  WEB_VIEW: false
-}
-```
 
 ### Spec Public Properties
 
-| properties            |                               | new Spec(iPhone 5) |
-|-----------------------|-------------------------------|---------------|
-| <a name="DEVICE_ID">DEVICE_ID             | DeviceごとのユニークなIDです  | "iPhone 5"    |
-| <a name="SOC_ID">SOC_ID                | Soc ID です                   | "A6"          |
-| <a name="BRAND_NAME">BRAND_NAME            | デバイスのブランド/メーカー名です。全て大文字です | "APPLE"   |
-| <a name="FEATURE_BITS">FEATURE_BITS          | デバイスに実装されている機能を示すビットパターンです | 0x7 |
-| <a name="LANGUAGE">LANGUAGE              | コンテンツ表示用の言語です | "en" |
-| <a name="DETECTED">DETECTED              | DEVICE_ID がデバイスカタログに<br />載っている場合に true になります | true |
-| <a name="CANDIDATE">CANDIDATE             | DEVICE_ID が一意に特定できない場合に、<br />候補となる DEVICE_ID を格納しています | ["iPhone 5", "iPhone 5c", "iPhone 5s"] |
-| <a name="OS">OS                    | OS 名です | "iOS" |
-| <a name="OS_VERSION">OS_VERSION            | OS バージョンです。<br /> "Major.Minor.Patch" からなる文字列です | "7.0.0" |
-| <a name="OS_RELEASE_VERSION">OS_RELEASE_VERSION    | デバイス発売時の OS バージョンです | "6.0.0" |
-| <a name="OS_HIGHEST_VERSION">OS_HIGHEST_VERSION    | サポート終了時の OS バージョンです | "7.1.2" |
-| <a name="RAM">RAM                   | RAMサイズです。単位はMBです | 1024 |
-| <a name="GPU_ID">GPU_ID                | GPU ID です                 | "SGX543MP3" |
-| <a name="GPU_TYPE">GPU_TYPE              | GPU TYPE です。全て大文字です  | "POWER_VR" |
-| <a name="CPU_TYPE">CPU_TYPE              | CPU TYPE です。全て大文字です  | "ARM" |
-| <a name="CPU_CLOCK">CPU_CLOCK             | CPU クロック数です。単位は MHz です | 1.3 |
-| <a name="CPU_CORES">CPU_CORES             | CPU のコア数です                    | 2 |
-| <a name="DISPLAY_DPR">DISPLAY_DPR           | Device Pixel Ratio の値です。<br />Retina デバイスでは 2 以上の値になります | 2 |
-| <a name="DISPLAY_PPI">DISPLAY_PPI           | Pixel Per Inch の値です | 326 |
-| <a name="DISPLAY_INCH">DISPLAY_INCH          | ディスプレイのサイズです。単位はinchです | 4 |
-| <a name="DISPLAY_LONG">DISPLAY_LONG          | ディスプレイの長辺です。単位はpixelです | 1136 |
-| <a name="DISPLAY_SHORT">DISPLAY_SHORT         | ディスプレイの短辺です。単位はpixelです | 640 |
-| <a name="DISPLAY_TOUCH">DISPLAY_TOUCH         | 同時にタッチ可能なポイント数を指定します | 5 |
-| <a name="WEB_VIEW">WEB_VIEW              | WebView 動作時に true にします。<br />[setWebView](#specprototypesetwebview)() で値を設定できます | false |
-| <a name="USER_AGENT">USER_AGENT            | UserAgent 文字列です | "Mozilla/5.0 (iPhone; CPU iPhone OS 7_0..." |
-| <a name="BROWSER_NAME">BROWSER_NAME          | ブラウザ名です | "Safari" |
-| <a name="BROWSER_ENGINE">BROWSER_ENGINE        | ブラウザのレンダリングエンジンです | "WebKit" |
-| <a name="BROWSER_VERSION">BROWSER_VERSION       | ブラウザのバージョンです | "7.0.0" |
+Spec インスタンスのパブリックプロパティの一覧です。  
+new Spec(iPhone 5) は iPhone 5 での実行例です。  
+new Spec(Nexus Ace) は架空のデバイス Nexus Ace での実行例です。
+
+```js
+// new Spec(iPhone 5) した結果です
+var iPhone5 = "Mozilla/5.0 (iPhone; CPU iPhone OS 6_0 like Mac OS X) AppleWebKit/536.26 (KHTML, like Gecko) Version/6.0 Mobile/10A403 Safari/8536.25";
+console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: iPhone5 }).copy(), null, 2 ));
+
+// 存在しないデバイス Nexus Ace を指定して new Spec() した結果です
+// DEVICE_ID が Nexus 5 が設定され、 GPU_* と CPU_* などが Nexus 5 のものになります
+// CANDIDATE が ["Nexus Ace"] になり、DETECTED が false になります
+var NexusAce = "Mozilla/5.0 (Linux; Android 4.4; Nexus Ace Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
+console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: NexusAce }).copy(), null, 2 ));
+```
+
+| properties                                    |                               | new Spec(iPhone 5) | new Spec(Nexus Ace) |
+|-----------------------------------------------|-------------------------------|--------------------|---------------------|
+| <a name="DEVICE_ID">DEVICE_ID                 | DeviceごとのユニークなIDです  | "iPhone 5"    | "Nexus 5" |
+| <a name="SOC_ID">SOC_ID                       | Soc ID です                   | "A6"          | "MSM8974AA" |
+| <a name="BRAND_NAME">BRAND_NAME               | デバイスのブランド/メーカー名です。全て大文字です | "APPLE"   | "GOOGLE" |
+| <a name="FEATURE_BITS">FEATURE_BITS           | デバイスに実装されている機能を示すビットパターンです | 0x07 | 0x0f |
+| <a name="LANGUAGE">LANGUAGE                   | コンテンツ表示用の言語です | "en" | "ja" |
+| <a name="DETECTED">DETECTED                   | DEVICE_ID がデバイスカタログに<br />載っている場合に true になります | true | false |
+| <a name="CANDIDATE">CANDIDATE                 | DEVICE_ID が一意に特定できない場合に、<br />候補となる DEVICE_ID を格納しています | ["iPhone 5", "iPhone 5c", "iPhone 5s"] | ["Nexus Ace"] |
+| <a name="OS">OS                               | OS 名です | "iOS" | "Android" |
+| <a name="OS_VERSION">OS_VERSION               | OS バージョンです。<br /> "Major.Minor.Patch" からなる文字列です | "7.0.0" | "4.4.0" |
+| <a name="OS_RELEASE_VERSION">OS_RELEASE_VERSION | デバイス発売時の OS バージョンです | "6.0.0" | "4.4.0" |
+| <a name="OS_HIGHEST_VERSION">OS_HIGHEST_VERSION | サポート終了時の OS バージョンです | "7.1.2" | "4.4.3" |
+| <a name="RAM">RAM                             | RAMサイズです。単位はMBです | 1024 | 2048 |
+| <a name="GPU_ID">GPU_ID                       | GPU ID です                 | "SGX543MP3" | "330" |
+| <a name="GPU_TYPE">GPU_TYPE                   | GPU TYPE です。全て大文字です  | "POWER_VR" | "ADRENO" |
+| <a name="CPU_TYPE">CPU_TYPE                   | CPU TYPE です。全て大文字です  | "ARM" | "ARM" |
+| <a name="CPU_CLOCK">CPU_CLOCK                 | CPU クロック数です。単位は MHz です | 1.3 | 2.2 |
+| <a name="CPU_CORES">CPU_CORES                 | CPU のコア数です                    | 2 | 4 |
+| <a name="DISPLAY_DPR">DISPLAY_DPR             | Device Pixel Ratio の値です。<br />Retina デバイスでは 2 以上の値になります | 2 | 3 |
+| <a name="DISPLAY_PPI">DISPLAY_PPI             | Pixel Per Inch の値です | 326 | 445 |
+| <a name="DISPLAY_INCH">DISPLAY_INCH           | ディスプレイのサイズです。単位はinchです | 4 | 5 |
+| <a name="DISPLAY_LONG">DISPLAY_LONG           | ディスプレイの長辺です。単位はpixelです | 1136 | 1920 |
+| <a name="DISPLAY_SHORT">DISPLAY_SHORT         | ディスプレイの短辺です。単位はpixelです | 640 | 1080 |
+| <a name="DISPLAY_TOUCH">DISPLAY_TOUCH         | 同時にタッチ可能なポイント数を指定します | 5 | 5 |
+| <a name="WEB_VIEW">WEB_VIEW                   | WebView 動作時に true にします。<br />[setWebView](#specprototypesetwebview)() で値を設定できます | false | false |
+| <a name="USER_AGENT">USER_AGENT               | UserAgent 文字列です | 略 | 略 |
+| <a name="BROWSER_NAME">BROWSER_NAME           | ブラウザ名です | "Safari" | "Chrome" |
+| <a name="BROWSER_ENGINE">BROWSER_ENGINE       | ブラウザのレンダリングエンジンです | "WebKit" | "Blink" |
+| <a name="BROWSER_VERSION">BROWSER_VERSION     | ブラウザのバージョンです | "7.0.0" | "30.0.0" |
+
 
 ```js
 function Spec(env) { // @arg Object = {} - { dpr, touch, width, height, language, userAgent }
