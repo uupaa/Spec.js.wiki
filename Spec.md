@@ -63,6 +63,46 @@ env.alt = true を指定している場合は、USER_AGENT から求めた [OS][
 Alternate ID を利用した場合は、DETECTED が false になります。  
 また、UserAgent に DEVICE_ID らしい文字列が見つかった場合は、その文字列を CANDIDATE に設定します。
 
+以下は、env.alt = true を指定し、架空のデバイス(Nexus Ace)の UserAgent を設定して、 new Spec(env) した例です。  
+代替デバイスとして、DEVICE_ID に Nexus 5 が設定され、GPU_* や CPU_* も Nexus 5 のものになります。  
+また、CANDIDATE が `["Nexus Ace"]` になり、DETECTED が false になります。
+
+```js
+var ua = "Mozilla/5.0 (Linux; Android 4.4; Nexus Ace Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
+
+console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: ua }).copy(), null, 2 ));
+
+{
+  BRAND_NAME: "GOOGLE"
+  BROWSER_ENGINE: "Blink"
+  BROWSER_NAME: "Chrome"
+  BROWSER_VERSION: "30.0.0"
+  CANDIDATE: ["Nexus Ace"],
+  CPU_CLOCK: 2.2
+  CPU_CORES: 4
+  CPU_TYPE: "ARM"
+  DETECTED: false
+  DEVICE_ID: "Nexus 5"
+  DISPLAY_DPR: 3
+  DISPLAY_INCH: 5
+  DISPLAY_LONG: 1920
+  DISPLAY_PPI: 445
+  DISPLAY_SHORT: 1080
+  DISPLAY_TOUCH: 5
+  FEATURE_BITS: 15
+  GPU_ID: "330"
+  GPU_TYPE: "ADRENO"
+  LANGUAGE: "ja"
+  OS: "Android"
+  OS_HIGHEST_VERSION: "4.4.3"
+  OS_RELEASE_VERSION: "4.4.0"
+  OS_VERSION: "4.4.0"
+  RAM: 2048
+  SOC_ID: "MSM8974AA"
+  USER_AGENT: "Mozilla/5.0 (Linux; Android 4.4; Nexus Ace Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36"
+  WEB_VIEW: false
+}
+```
 
 ### Spec Public Properties
 
