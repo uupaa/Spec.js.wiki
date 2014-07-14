@@ -52,19 +52,22 @@ UserAgent のフォーマットが不正な場合や、検出した[DEVICE_ID][]
 
 ### Alternate Device ID
 発売されて間もないデバイスや、海外で発売されたマイナーなデバイスはデバイスカタログに載っていないため、DEVICE_ID を頼りにデバイスの情報を収集することができません。  
-そのような場合に備えて、Spec.js では 代替ID の仕組みが実装されています。
+そのような場合に備えて、Spec.js では 代替(Alternate Device) ID の仕組みを提供しています。
 
-env.alt = true な場合は、未知のデバイスを見つけた場合でも処理を中断せず、USER_AGENT から得られた [OS][] と [OS_VERSION][] に応じて、以下の代替IDをDEVICE_ID に設定し、情報の収集を続行します。
+代替ID を有効にするには、env.alt = true を指定します。
 
-| OS | OS_VERSION | DEVICE_ID(Alternate ID) |
+env.alt = true の場合は、未知のデバイスを見つけた場合でも処理を中断せず、
+USER_AGENT から得られた [OS][] と [OS_VERSION][] に応じて、以下の代替ID を DEVICE_ID に設定し、情報の収集を続行します。
+
+| OS | OS_VERSION | DEVICE_ID(Alternate Device ID) |
 |-----|-----------|----------------------|
 | "iOS" |           | "iPhone 5s"        |
 | "Android" | 4.3未満 | "XT1058"  (Moto X) |
 | "Android" | 4.3以上 | "Nexus 5"        |
 | "WPhone" |   | "Lumia 1520"     |
 
-Alternate ID を利用した場合は、DETECTED が false になります。  
-また、UserAgent に DEVICE_ID らしい文字列が見つかった場合は、その文字列を CANDIDATE に設定します。
+代替ID を利用した場合は、DETECTED が false になります。  
+また、UserAgent に DEVICE_ID らしき文字列が見つかった場合は、その文字列を CANDIDATE に設定します。
 
 
 
