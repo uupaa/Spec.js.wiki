@@ -25,7 +25,7 @@ if (spec.DETECTED) {
 ## Spec
 
 new Spec(env:Object = {}) は、デバイスのスペックを収集します。  
-収集した情報は、[DEVICE_ID][] などの[プロパティ](#spec-properties)から直接参照できます。
+収集した情報は、Spec の[パブリックプロパティ](#spec-properties)から直接参照できます。
 
 env に指定可能な値は以下の通りです。
 
