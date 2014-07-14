@@ -57,7 +57,7 @@ UserAgent のフォーマットが不正な場合や、検出した[DEVICE_ID][]
 代替ID を有効にするには、env.alt = true を指定します。
 
 env.alt = true の場合は、未知のデバイスを見つけた場合でも処理を中断せず、
-USER_AGENT から得られた [OS][] と [OS_VERSION][] に応じて、以下の代替ID を DEVICE_ID に設定し、情報の収集を続行します。
+USER_AGENT から得られた [OS][] と [OS_VERSION][] に応じて、以下の代替ID を DEVICE_ID に設定し情報の収集を続行します。
 
 | OS | OS_VERSION | DEVICE_ID(Alternate Device ID) |
 |-----|-----------|----------------------|
@@ -98,7 +98,7 @@ console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: NexusAce }).copy(
 | <a name="BRAND_NAME">BRAND_NAME               | デバイスのブランド/メーカー名です。全て大文字です | "APPLE"   | "GOOGLE" |
 | <a name="FEATURE_BITS">FEATURE_BITS           | デバイスに実装されている機能を示すビットパターンです | 0x07 | 0x0f |
 | <a name="LANGUAGE">LANGUAGE                   | コンテンツ表示用の言語です | "en" | "ja" |
-| <a name="DETECTED">DETECTED                   | DEVICE_ID がデバイスカタログに<br />載っている場合に true になります | true | false |
+| <a name="DETECTED">DETECTED                   | DEVICE_ID がデバイスカタログに<br />載っている場合に true になります。<br />false なら DEVICE_ID には 代替ID が設定されています | true | false |
 | <a name="CANDIDATE">CANDIDATE                 | DEVICE_ID が一意に特定できない場合に、<br />候補となる DEVICE_ID を格納しています | ["iPhone 5", "iPhone 5c", "iPhone 5s"] | ["Nexus Ace"] |
 | <a name="OS">OS                               | OS 名です | "iOS" | "Android" |
 | <a name="OS_VERSION">OS_VERSION               | OS バージョンです。<br /> "Major.Minor.Patch" からなる文字列です | "7.0.0" | "4.4.0" |
