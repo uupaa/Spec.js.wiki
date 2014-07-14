@@ -65,7 +65,7 @@ Alternate ID を利用した場合は、DETECTED が false になります。
 
 以下は、env.alt = true を指定し、架空のデバイス(Nexus Ace)の UserAgent を設定して、 new Spec(env) した例です。
 
-- [DEVICE_ID][] に Nexus 5 が設定さます。 [GPU_*][] や [CPU_*][] も Nexus 5 のものになります
+- [DEVICE_ID][] が Nexus 5 が設定されており、 [GPU_*][] と [CPU_*][] なども Nexus 5 のものになります
 - [CANDIDATE][] が `["Nexus Ace"]` になり、[DETECTED][] が false になります
 
 ```js
