@@ -353,11 +353,9 @@ function Spec_canDeviceFeature(feature) { // @arg IgnoreCaseString - "3G" or "GP
     $valid($some(feature, "3G|GPS|LTE|NFC", true), Spec_canDeviceFeature, "feature");
 //}@dev
 
-    feature = feature.toUpperCase();
-
     var value = this["FEATURE_BITS"];
 
-    switch (feature) {
+    switch ( feature.toUpperCase() ) {
     case "3G":  return !!(value & FE_3G);
     case "GPS": return !!(value & FE_GPS);
     case "LTE": return !!(value & FE_LTE);
