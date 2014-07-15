@@ -25,7 +25,15 @@ if (spec.DETECTED) {
 ## Spec
 
 new Spec(env:Object = {}) は、デバイスのスペックを収集します。  
-収集した情報は、Spec の[パブリックプロパティ](#spec-public-properties)から直接参照できます。
+
+収集した情報は、Spec の[プロパティ](#spec-public-properties)から直接参照できます。
+
+```js
+var spec = new Spec();
+
+console.log( spec.DEVICE_ID ); // デバイスID を表示
+```
+
 
 env に指定可能な値は以下の通りです。
 
@@ -73,7 +81,7 @@ USER_AGENT から得られた [OS][] と [OS_VERSION][] に応じて、以下の
 
 ### Spec Public Properties
 
-Spec インスタンスのパブリックプロパティの一覧と、iPhone 5, Nexus Ace(架空のデバイス)での実行例です。
+Spec インスタンスが直接公開しているプロパティの一覧と、iPhone 5, Nexus Ace(架空のデバイス)での実行例です。
 
 ```js
 // new Spec(iPhone 5)
@@ -91,7 +99,7 @@ var NexusAce = "Mozilla/5.0 (Linux; Android 4.4; Nexus Ace Build/BuildID) AppleW
 console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: NexusAce }).copy(), null, 2 ));
 ```
 
-| properties                                    |                               | new Spec(iPhone 5) | new Spec(Nexus Ace) |
+| public properties                             |                               | new Spec(iPhone 5) | new Spec(Nexus Ace) |
 |-----------------------------------------------|-------------------------------|--------------------|---------------------|
 | <a name="DEVICE_ID">DEVICE_ID                 | DeviceごとのユニークなIDです  | "iPhone 5"    | "Nexus 5" |
 | <a name="SOC_ID">SOC_ID                       | Soc ID です                   | "A6"          | "MSM8974AA" |
@@ -124,30 +132,31 @@ console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: NexusAce }).copy(
 
 
 ```js
-function Spec(env) { // @arg Object = {} - { dpr, touch, width, height, language, userAgent }
+function Spec(env) { // @arg Object = {} - { alt, DISPLAY_DPR, DISPLAY_TOUCH, DISPLAY_LONG, DISPLAY_SHORT, LANGUAGE, USER_AGENT }
                      // @env.alt Boolean = false - use alternate device id.
-                     // @env.dpr Number = 1.0 - devicePixelRatio
-                     // @env.touch Integer = 0
-                     // @env.width Integer = 0
-                     // @env.height Integer = 0
-                     // @env.language String = "en" - content language
-                     // @env.userAgent String = ""
+                     // @env.DISPLAY_DPR Number = 1.0 - devicePixelRatio
+                     // @env.DISPLAY_TOUCH Integer = 0
+                     // @env.DISPLAY_LONG Integer = 0
+                     // @env.DISPLAY_SHORT Integer = 0
+                     // @env.LANGUAGE String = "en" - content language
+                     // @env.USER_AGENT String = ""
+                     // @desc http://git.io/Spec
 //{@dev
     $valid($type(env, "Object|omit"), Spec, "env");
-    $valid($keys(env, "alt|dpr|touch|width|height|language|userAgent"), Spec, "env");
+    $valid($keys(env, "alt|DISPLAY_DPR|DISPLAY_TOUCH|DISPLAY_LONG|DISPLAY_SHORT|LANGUAGE|USER_AGENT"), Spec, "env");
 //}@dev
 
     env = env || {};
 
-    var screen = global["screen"]    || {};
-    var nav    = global["navigator"] || {};
-    var alt    = env["alt"]       || false;
-    var dpr    = env["dpr"]       || global["devicePixelRatio"] || 1.0;
-    var touch  = env["touch"]     || nav["maxTouchPoints"] || 0;
-    var width  = env["width"]     || screen["width"]  || 0;
-    var height = env["height"]    || screen["height"] || 0;
-    var lang   = (env["language"] || nav["language"]  || "en").split("-", 1)[0]; // "en-us" -> "en"
-    var ua     = env["userAgent"] || nav["userAgent"] || "";
+    var screen = global["screen"]     || {};
+    var nav    = global["navigator"]  || {};
+    var alt    = env["alt"]           || false;
+    var dpr    = env["DISPLAY_DPR"]   || global["devicePixelRatio"] || 1.0;
+    var touch  = env["DISPLAY_TOUCH"] || nav["maxTouchPoints"] || 0;
+    var width  = env["DISPLAY_LONG"]  || screen["width"]  || 0;
+    var height = env["DISPLAY_SHORT"] || screen["height"] || 0;
+    var lang   = (env["LANGUAGE"]     || nav["language"]  || "en").split("-", 1)[0]; // "en-us" -> "en"
+    var ua     = env["USER_AGENT"]    || nav["userAgent"] || "";
     var long_  = Math.max(width, height);
     var short_ = Math.min(width, height);
     var os     = _detectOS(ua);
@@ -205,13 +214,13 @@ function Spec(env) { // @arg Object = {} - { dpr, touch, width, height, language
         this["DEVICE_ID"] = deviceID;
         this["CANDIDATE"] = _getCandidateID(deviceID);
 
-        if ( this["has"](deviceID) ) { // wellknown device?
+        if ( this["hasDeviceID"](deviceID) ) { // wellknown device?
             _setDeviceSpec(this, deviceID);
             this["DETECTED"] = true;
         } else if (alt) { // unknown device -> set alternate device id
             var altDeviceID = _getAlternateDeviceID(os, osVer);
 
-            if ( altDeviceID && this["has"](altDeviceID) ) {
+            if ( altDeviceID && this["hasDeviceID"](altDeviceID) ) {
                 _setDeviceSpec(this, altDeviceID);
                 this["DEVICE_ID"] = altDeviceID;
                 this["DETECTED"] = false;
@@ -288,53 +297,63 @@ function _setDeviceSpec(that, deviceID) {
 
 
 
-## Spec.prototype.has
+## Spec.prototype.hasDeviceID
 
-Spec#has(deviceID:String):Boolean は、deviceID がデバイスカタログに存在する場合に true を返します。
+Spec#hasDeviceID(deviceID:String):Boolean は、deviceID がデバイスカタログに存在する場合に true を返します。
 
 ```js
-function Spec_has(deviceID) { // @arg String
-                              // @ret Boolean
-                              // @desc device in the device catalog.
+function Spec_hasDeviceID(deviceID) { // @arg String
+                                      // @ret Boolean
+                                      // @desc device in the device catalog.
+//{@dev
+    $valid($type(deviceID, "String"), Spec_hasDeviceID, "deviceID");
+//}@dev
+
     return deviceID && deviceID in Spec["catalog"]["device"];
 }
 ```
 
-## Spec.prototype.get
+## Spec.prototype.getSpecObject
 
-Spec#get(deviceID:String):Object|null は、デバイスカタログにdeviceIDが存在する場合に、デバイスの静的な情報を反映した Object を返します。
+Spec#getSpecObject(deviceID:String):Object|null は、デバイスカタログにdeviceIDが存在する場合に、デバイスの静的な情報を反映した Object を返します。
 
 デバイスカタログに deviceID が存在しない場合は null を返します。
 
-Spec#get が返す情報はデバイスの静的な情報に限定された不完全なものです。  
+Spec#getSpecObject が返す情報はデバイスの静的な情報に限定された不完全なものです。  
 完全な情報が必要な場合は [new Spec](#spec)を使用してください。
 
 ```js
-function Spec_get(deviceID, // @arg String
-                  env) {    // @arg Object = {}
-                            // @ret Object|null
-                            // @desc get device static information.
-    return this["has"](deviceID) ? _setDeviceSpec(new Spec(env), deviceID).dump()
-                                 : null;
-}
+function Spec_getSpecObject(deviceID, // @arg String
+                            env) {    // @arg Object = {}
+                                      // @ret Object|null
+                                      // @desc get device static information.
+//{@dev
+    $valid($type(deviceID, "String"), Spec_getSpecObject, "deviceID");
+    $valid($type(env, "Object|omit"), Spec_getSpecObject, "env");
+//}@dev
 
+    return this["hasDeviceID"](deviceID) ? _setDeviceSpec(new Spec(env), deviceID).dump()
+                                         : null;
+}
 ```
 
 
-## Spec.prototype.can
+## Spec.prototype.canDeviceFeature
 
-Spec#can(feature:String):Boolean は、デバイスが feature で指定した機能を実装している場合に true を返します。
+Spec#canDeviceFeature(feature:String):Boolean は、デバイスが feature を実装している場合に true を返します。
 
-feature には、"3G", "GPS", "LTE", "NFC" が指定できます。
+feature には、"3G", "GPS", "LTE", "NFC" の何れかを指定できます。大文字小文字は区別しません。
 
 ```js
-function Spec_can(feature) { // @arg String - "3G" or "GPS" or "LTE" or "NFC"
-                             // @ret Boolean
-                             // @desc can feature function.
+function Spec_canDeviceFeature(feature) { // @arg IgnoreCaseString - "3G" or "GPS" or "LTE" or "NFC"
+                                          // @ret Boolean
+                                          // @desc can feature function.
 //{@dev
-    $valid($type(feature, "String"),         Spec_can, "feature");
-    $valid($some(feature, "3G|GPS|LTE|NFC"), Spec_can, "feature");
+    $valid($type(feature, "IgnoreCaseString"),     Spec_canDeviceFeature, "feature");
+    $valid($some(feature, "3G|GPS|LTE|NFC", true), Spec_canDeviceFeature, "feature");
 //}@dev
+
+    feature = feature.toUpperCase();
 
     var value = this["FEATURE_BITS"];
 
@@ -350,7 +369,7 @@ function Spec_can(feature) { // @arg String - "3G" or "GPS" or "LTE" or "NFC"
 
 ## Spec.prototype.dump
 
-Spec#dump():Object は、[Spec Public Properties](#spec-public-properties) だけからなる Object を返します。
+Spec#dump():Object は、Spec の[プロパティ](#spec-public-properties) をまとめた Object を返します。
 
 ```js
 function Spec_dump() { // @ret Object - { DEVICE_ID, SOC_ID, ... BROWSER_VERSION }
@@ -422,6 +441,5 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [RAM]: #RAM
 [DISPLAY_*]: #DISPLAY_DPR
 [WEB_VIEW]: #WEB_VIEW
-
 
 
