@@ -22,8 +22,12 @@ Spec.js の API は、lib/ 以下のファイルに分散した形で存在し�
 - [lib/Media.js](https://github.com/uupaa/Spec.js/blob/master/lib/Media.js)
     - [Spec#canMedia](./Media#specprototypecanmedia)
     - [Spec#isWebAudioCreateMediaStream](./Media#specprototypeiswebaudiocreatemediastream)
-
-
+- [lib/Storage.js](https://github.com/uupaa/Spec.js/blob/master/lib/Storage.js)
+    - [Spec#isWebStoage](./Storage#specprototypeiswebstorage)
+    - [Spec#isWebSQL](./Storage#specprototypeiswebsql)
+    - [Spec#isIndexedDB](./Storage#specprototypeisindexeddb)
+    - [Spec#isApplicationCache](./Storage#specprototypeisapplicationcache)
+    - [Spec#isQuota](./Storage#specprototypeisquota)
 
 ## Spec
 
