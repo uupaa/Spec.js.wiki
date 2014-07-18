@@ -413,9 +413,9 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 | [Browser.isGoodByeAndroidBrowser](https://github.com/uupaa/Browser.js/wiki/Browser#browserisgoodbyeandroidbrowser)() | WEB_VIEW が true の場合は、常に false を返します |
 
 
-## Spec.prototype.proxy
+## Spec.prototype.prefix
 
-Spec#proxy(parent:Object, property:String):Object は、必要に応じてベンダープリフィクスを付与したオブジェクトを返します。  
+Spec#prefix(parent:Object, property:String):Object は、必要に応じてベンダープリフィクスを付与したオブジェクトを返します。  
 parent["property"] または parent["ベンダープリフィクス" + "Property"] にアクセス出来ない場合は null を返します。
 
 ```js
@@ -452,7 +452,7 @@ function Spec_prefix(parent,     // @arg Object - parent Object
 
 ```js
 var spec = new Spec();
-var gamepads = spec.proxy(navigator, "getGamepads");
+var gamepads = spec.prefix(navigator, "getGamepads");
 ```
 
 
