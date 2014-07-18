@@ -421,15 +421,15 @@ parent["property"] または parent["ベンダープリフィクス" + "Property
 ```js
 function Spec_prefix(parent,     // @arg Object - parent Object
                      property) { // @arg String - target property
-                                 // @ret Object - parent[property] or parent["webkit" + Property]
-                                 // @desc add vendor prefix
+                                 // @ret String - property or vendor + Property
+                                 // @desc solve vendor prefix
 //{@dev
     $valid(!$type(parent, "null|undefined"), Spec_prefix, "parent");
     $valid($type(property, "String"),        Spec_prefix, "property");
 //}@dev
 
     if (property in parent) {
-        return parent[property];
+        return property;
     }
     var prefix = "";
 
@@ -442,9 +442,9 @@ function Spec_prefix(parent,     // @arg Object - parent Object
     var prefixed = prefix + property[0].toUpperCase() + property.slice(1);
 
     if (prefixed in parent) {
-        return parent[prefixed];
+        return prefixed;
     }
-    return null;
+    return property;
 }
 ```
 
@@ -452,7 +452,7 @@ function Spec_prefix(parent,     // @arg Object - parent Object
 
 ```js
 var spec = new Spec();
-var gamepads = spec.prefix(navigator, "getGamepads");
+var gamepadList = navigator[ spec.prefix(navigator, "getGamepads") ]();
 ```
 
 
