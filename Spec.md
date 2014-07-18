@@ -1,9 +1,11 @@
 Spec.js は、デバイスとブラウザの機能の把握するためのライブラリです。モバイルブラウザでは特に使い勝手が高くなるように[設計](./Design)しています。
 
-
 ## API List
 
-- lib/Spec.js
+Spec.js の API は、lib/ 以下のファイルに分散した形で存在します。  
+不要な機能はコンパイル対象から外す事もできます。
+
+- [lib/Spec.js](https://github.com/uupaa/Spec.js/blob/master/lib/Spec.js)
     - [Spec](#spec)
     - [Spec#hasDeviceID](#specprototypehasdeviceid)
     - [Spec#getSpecObject](#specprototypegetspecobject)
@@ -11,8 +13,15 @@ Spec.js は、デバイスとブラウザの機能の把握するためのライ
     - [Spec#dump](#specprototypedump)
     - [Spec#setWebView](#specprototypesetwebview)
     - [Spec#prefix](#specprototyprefix)
-
-
+- [lib/Browser.js](https://github.com/uupaa/Spec.js/blob/master/lib/Browser.js)
+    - [Spec#isGoodByeAndroidBrowser](./Browser#specprototypeisgoodbyeandroidbrowser)
+    - [Spec#getHardwareConcurrency](./Browser#specprototypegetHardwareConcurrency)
+    - [Spec#getMaxConnections](./Browser#specprototypegetMaxConnections)
+    - [Spec#getConnectionsPerHost](./Browser#specprototypegetConnectionsPerHost)
+    - [Spec#isMobileDevice](./Browser#specprototypeisMobileDevice)
+- [lib/Media.js](https://github.com/uupaa/Spec.js/blob/master/lib/Media.js)
+    - [Spec#canMedia](./Media#specprototypecanmedia)
+    - [Spec#isWebAudioCreateMediaStream](./Media#specprototypeiswebaudiocreatemediastream)
 
 
 
