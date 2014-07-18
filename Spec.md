@@ -455,16 +455,8 @@ var spec = new Spec();
 var gamepadList = navigator[ spec.prefix(navigator, "getGamepads") ]();
 ```
 
-
-## 関連リンク
-
-- https://github.com/uupaa/Browser.js/wiki/Browser
-
 [Spec.js]:  https://github.com/uupaa/Spec.js/wiki/Spec
-[Browser.js]: https://github.com/uupaa/Browser.js/wiki/Browser
-
 [Spec]:  https://github.com/uupaa/Spec.js/wiki/Spec#spec
-[Browser]: https://github.com/uupaa/Browser.js/wiki/Browser
 
 [DEVICE_ID]: #DEVICE_ID
 [LANGUAGE]: #LANGUAGE
