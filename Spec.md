@@ -1,25 +1,50 @@
-Spec.js は、引数や UserAgent を元にデバイスのハードウェアスペックやブラウザの機能を判別します。
+Spec.js は、デバイスとブラウザの機能の把握するためのライブラリです。  
+他の同様の環境判別系のライブラリとの違いは、以下の2点です。
 
-Spec.js を使うと、既知の不具合にピンポイントで対応するコードが記述できます。
+1. docomo, au, softbank から販売されたモバイルデバイスの特徴をカタログ化した、デバイスカタログを搭載しています
+2. [Can i use](http://caniuse.com/) などのよく知られた(Wellknown)な情報でカバーできる部分については、動的に判別するコードが最小限化され判別時間も大幅にカットできます。Spec.js はデバイスカタログなどを使いこれを行います。
 
-```js
-// Android 4.0〜4.3.x の Android Browser で
-// GPU が ADRENO 205 だった場合に
-// Canvas の描画不具合を回避するコードを書く
+これにより、
 
-var spec = new Spec();
-var osVer = parseFloat(spec.OS_VERSION);
+- 与えられた引数(env)や UserAgent の情報を元に、デバイスのハードウェアスペック(GPU, CPU, RAM, DISPLAY), ブラウザの種類, 機能を判別します
+- 同種のライブラリには不可能な、以下の実装が可能になります
+    - モバイルデバイスの RAMサイズに応じたリソースキャッシュ/GCの余裕がどれぐらいあるか、類推できます
+    - 利用可能なスレッド数が分かるため、WebWorkers の数を制御できます
+    - GPUなどの既知の不具合にピンポイントで対応するコードが記述可能になります
+    ```js
+    // Android 4.0〜4.3.x の Android Browser で
+    // GPU が ADRENO 205 だった場合に
+    // Canvas の描画不具合を回避するコードを書く
 
-if (spec.DETECTED) {
-    if (spec.OS_TYPE === "Android" && spec.BROWSER_NAME === "Browser") {
-        if (osVer >= 4.0 && osVer < 4.4) { 
-            if (spec.GPU_TYPE + spec.GPU_ID === "ADRENO205") {
-                // fix canvas bugs.
+    var spec = new Spec();
+    var osVer = parseFloat(spec.OS_VERSION);
+
+    if (spec.DETECTED) {
+        if (spec.OS_TYPE === "Android" && spec.BROWSER_NAME === "Browser") {
+            if (osVer >= 4.0 && osVer < 4.4) { 
+                if (spec.GPU_TYPE + spec.GPU_ID === "ADRENO205") {
+                    // fix canvas bugs.
+                }
             }
         }
     }
-}
-```
+    ```
+
+といったこれまでにない実装が可能になります。
+
+## API List
+
+- lib/Spec.js
+    - [Spec](#spec)
+    - [Spec#hasDeviceID](#specprototypehasdeviceid)
+    - [Spec#getSpecObject](#specprototypegetspecobject)
+    - [Spec#candevicefeature](#specprototypecandevicefeature)
+    - [Spec#dump](#specprototypedump)
+    - [Spec#setWebView](#specprototypesetwebview)
+    - [Spec#prefix](#specprototyprefix)
+
+
+
 
 
 ## Spec
@@ -406,6 +431,49 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 | [Browser.isGoodByeAndroidBrowser](https://github.com/uupaa/Browser.js/wiki/Browser#browserisgoodbyeandroidbrowser)() | WEB_VIEW が true の場合は、常に false を返します |
 
 
+## Spec.prototype.proxy
+
+Spec#proxy(parent:Object, property:String):Object は、必要に応じてベンダープリフィクスを付与したオブジェクトを返します。  
+parent["property"] または parent["ベンダープリフィクス" + "Property"] にアクセス出来ない場合は null を返します。
+
+```js
+function Spec_prefix(parent,     // @arg Object - parent Object
+                     property) { // @arg String - target property
+                                 // @ret Object - parent[property] or parent["webkit" + Property]
+                                 // @desc add vendor prefix
+//{@dev
+    $valid(!$type(parent, "null|undefined"), Spec_prefix, "parent");
+    $valid($type(property, "String"),        Spec_prefix, "property");
+//}@dev
+
+    if (property in parent) {
+        return parent[property];
+    }
+    var prefix = "";
+
+    switch (this["BROWSER_ENGINE"]) {
+    case "WebKit":
+    case "Blink":   prefix = "webkit"; break;
+    case "Gecko":   prefix = "moz"; break;
+    case "Trident": prefix = "ms";
+    }
+    var prefixed = prefix + property[0].toUpperCase() + property.slice(1);
+
+    if (prefixed in parent) {
+        return parent[prefixed];
+    }
+    return null;
+}
+```
+
+ゲームパッドAPI(navigator.getGamepads または navigator.webkitGetGamepads) にアクセスするには、以下のようにします。
+
+```js
+var spec = new Spec();
+var gamepads = spec.proxy(navigator, "getGamepads");
+```
+
+
 ## 関連リンク
 
 - https://github.com/uupaa/Browser.js/wiki/Browser
@@ -439,5 +507,4 @@ spec.WEB_VIEW が true の場合は、以下の関数で結果が変化します
 [RAM]: #RAM
 [DISPLAY_*]: #DISPLAY_DPR
 [WEB_VIEW]: #WEB_VIEW
-
 
