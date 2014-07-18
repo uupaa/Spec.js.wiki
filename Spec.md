@@ -12,7 +12,7 @@ Spec.js の API は、lib/ 以下のファイルに分散した形で存在し�
     - [Spec#candevicefeature](#specprototypecandevicefeature)
     - [Spec#dump](#specprototypedump)
     - [Spec#setWebView](#specprototypesetwebview)
-    - [Spec#prefix](#specprototyprefix)
+    - [Spec#prefix](#specprototypeprefix)
 - [lib/Browser.js](https://github.com/uupaa/Spec.js/blob/master/lib/Browser.js)
     - [Spec#isGoodByeAndroidBrowser](./Browser#specprototypeisgoodbyeandroidbrowser)
     - [Spec#getHardwareConcurrency](./Browser#specprototypegetHardwareConcurrency)
