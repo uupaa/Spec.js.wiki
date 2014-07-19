@@ -31,7 +31,7 @@ function Spec_isGoodByeAndroidBrowser() { // @ret Boolean
 Spec#getHardwareConcurrency():Boolean は、CPUの物理的なコア数を取得します。  
 このAPIが返す値を使って、そのデバイスで利用可能な WebWorkers の同時スレッド数を推定することができます。
 
-4 core Intel Core i7 では 8 になります。
+4 core の Intel Core i7 では 8 を返します。
 
 ```js
 function Spec_getHardwareConcurrency() { // @ret Integer - from 1
@@ -44,6 +44,51 @@ function Spec_getHardwareConcurrency() { // @ret Integer - from 1
 
 ## Spec.prototype.getMaxConnections
 
+Spec#getMaxConnections():Integer は、ブラウザの同時接続数の上限を返します。  
+
+```js
+function Spec_getMaxConnections() { // @ret Integer - max connections.
+    var ver = parseFloat(this["OS_VERSION"]);
+    var max = 16;
+
+    if ( this["BROWSER_NAME"] === "Browser" ) { // Android Browser
+        max = ver < 4.0 ? 10 : 16;
+    }
+    return max;
+}
+```
+
 ## Spec.prototype.getConnectionsPerHost
 
+Spec#getConnectionsPerHost():Integer は、ブラウザのホスト当たりの同時接続数を返します。
+
+```js
+function Spec_getConnectionsPerHost() { // @ret Integer - connections per host.
+    var ver = parseFloat(this["OS_VERSION"]);
+    var cph = 6;
+
+    switch ( this["BROWSER_NAME"] ) {
+    case "Browser":
+        cph = ver < 4.0 ?  8 :  6;
+        break;
+    case "IE":
+        cph = (ver < 10) ? 6
+            : (ver < 11) ? 8
+                         : 13;
+    }
+    return cph;
+}
+```
+
 ## Sepc.prototype.isMobileDevice
+
+Spec#isMobileDevice():Boolean はモバイルデバイスで true になります。
+
+```js
+function Spec_isMobileDevice() { // @ret Boolean
+                                 // @desc Mobile/Tablet Device.
+    var isMobile = /Android|iOS|Windows Phone/;
+
+    return isMobile.test(this["OS"]);
+}
+```
