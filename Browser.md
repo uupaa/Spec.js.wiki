@@ -26,6 +26,11 @@ function Spec_isGoodByeAndroidBrowser() { // @ret Boolean
 }
 ```
 
+```js
+var spec = new Spec();
+var goodbye = spec.isGoodByeAndroidBrowser();
+```
+
 ## Spec.prototype.getHardwareConcurrency
 
 Spec#getHardwareConcurrency():Boolean は、CPUの物理的なコア数を取得します。  
@@ -42,6 +47,11 @@ function Spec_getHardwareConcurrency() { // @ret Integer - from 1
 }
 ```
 
+```js
+var spec = new Spec();
+var cores = spec.getHardwareConcurrency();
+```
+
 ## Spec.prototype.getMaxConnections
 
 Spec#getMaxConnections():Integer は、ブラウザの同時接続数の上限を返します。  
@@ -56,6 +66,11 @@ function Spec_getMaxConnections() { // @ret Integer - max connections.
     }
     return max;
 }
+```
+
+```js
+var spec = new Spec();
+var maxConnections = spec.getMaxConnections();
 ```
 
 ## Spec.prototype.getConnectionsPerHost
@@ -80,6 +95,11 @@ function Spec_getConnectionsPerHost() { // @ret Integer - connections per host.
 }
 ```
 
+```js
+var spec = new Spec();
+var connectionsPerHost = spec.getConnectionsPerHost();
+```
+
 ## Sepc.prototype.isMobileDevice
 
 Spec#isMobileDevice():Boolean はモバイルデバイスで true になります。
@@ -91,4 +111,9 @@ function Spec_isMobileDevice() { // @ret Boolean
 
     return isMobile.test(this["OS"]);
 }
+```
+
+```js
+var spec = new Spec();
+var mobile = spec.isMobileDevice();
 ```
