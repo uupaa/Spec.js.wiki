@@ -5,9 +5,9 @@ type に指定可能な文字列は以下の通りです。type は大文字小�
 
 | type      |            |
 |-----------|------------|
-| "Audio"   | `<audio>` が利用可能で、MP3, MP4, OGG, WAV のどれかが利用可能か |
-| "Video"   | `<video>` が利用可能か、MP4, OGG, WebM のどれかが利用可能か |
-| "WebAudio" | WebAudio API が利用可能か、MP3, MP4, OGG, WAV のどれかが利用可能か |
+| "Audio"   | `<audio>` が利用可能で、<br />MP3, MP4, OGG, WAV のどれかが利用可能か |
+| "Video"   | `<video>` が利用可能で、<br />MP4, OGG, WebM のどれかが利用可能か |
+| "WebAudio" | WebAudio API が利用可能で、<br />MP3, MP4, OGG, WAV のどれかが利用可能か |
 | "MP3"      | MP3 が利用可能か |
 | "MP4"      | MP4, HE-AAC, AAC-LE が利用可能か |
 | "OGG"      | OGG が利用可能か |
