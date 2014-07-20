@@ -35,7 +35,7 @@ var goodbye = spec.isGoodByeAndroidBrowser();
 
 Spec#getHardwareConcurrency():Boolean は、WebWorkers で同時に利用可能なスレッド数を返します。
 
-スレッド数は、navigator.hardwareConcurrency または、spec.CPU_CORES または、1 を返します。  
+スレッド数は、navigator.hardwareConcurrency の値、または spec.CPU_CORES の値、または 1 を返します。  
 WebWorkers が利用不能な環境では 0 を返します。
 
 | Device                                               | result |
