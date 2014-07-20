@@ -39,10 +39,10 @@ navigator.hardwareConcurrency がサポートされていない場合やデバ�
 
 | Device                                               | result |
 |------------------------------------------------------|---|
-| MacBook Pro Retina<br />(Mid 2012, Intel Core i7, 4 Cores, HTあり) | navigator.hardwareConcurrency = 8 |
-| MacBook Air<br />(Late 2010, Intel Core 2 Duo, 2 Cores, HTなし) | navigator.hardwareConcurrency = 2 |
-| iPhone 5 (iOS 8 beta 3) | navigator.hardwareConcurrency = 3 |
-| iPhone 5 (iOS 7)        | spec.CPU_CORES = 2 |
+| MacBook Pro Retina<br />(Mid 2012, Intel Core i7, 4 Cores, HTあり) | 8 = navigator.hardwareConcurrency  |
+| MacBook Air<br />(Late 2010, Intel Core 2 Duo, 2 Cores, HTなし) | 2 = navigator.hardwareConcurrency  |
+| iPhone 5 (iOS 8 beta 3) | 3 = navigator.hardwareConcurrency |
+| iPhone 5 (iOS 7)        | 2 = spec.CPU_CORES |
 
 ```js
 function Spec_getHardwareConcurrency() { // @ret Integer - from 1
