@@ -38,7 +38,7 @@ Spec#getHardwareConcurrency():Boolean は、WebWorkers で利用可能なスレ�
 | Device                                               | result |
 |------------------------------------------------------|---|
 | MacBook Pro Retina<br />(Mid 2012, Intel Core i7 4 Cores) | 8 |
-| iPhone 5 | 3 |
+| iPhone 5 (iOS 8 beta 3) | 3 |
 
 ```js
 function Spec_getHardwareConcurrency() { // @ret Integer - from 1
