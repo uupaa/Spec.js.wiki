@@ -33,16 +33,25 @@ var goodbye = spec.isGoodByeAndroidBrowser();
 
 ## Spec.prototype.getHardwareConcurrency
 
-Spec#getHardwareConcurrency():Boolean は、CPUの物理的なコア数を取得します。  
-このAPIが返す値を使って、そのデバイスで利用可能な WebWorkers の同時スレッド数を推定することができます。
+Spec#getHardwareConcurrency():Boolean は、WebWorkers で利用可能なスレッド数か、CPUの物理的なコア数 + 1 を返します。
 
-4 core の Intel Core i7 では 8 を返します。
+| Device                                               | result |
+|------------------------------------------------------|---|
+| MacBook Pro Retina<br />(Mid 2012, Intel Core i7 4 Cores) | 8 |
+| iPhone 5 | 3 |
 
 ```js
 function Spec_getHardwareConcurrency() { // @ret Integer - from 1
     var nav = global["navigator"] || {};
-    var cores = nav[ this.prefix(nav, "hardwareConcurrency") ] || this["CPU_CORES"] || 1;
+    var cores = nav[ this.prefix(nav, "hardwareConcurrency") ] || 0;
 
+    if (!cores) {
+        if ( this["CPU_CORES"] ) {
+            cores = this["CPU_CORES"] + 1;
+        } else {
+            cores = 1;
+        }
+    }
     return cores;
 }
 ```
