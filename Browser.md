@@ -33,33 +33,29 @@ var goodbye = spec.isGoodByeAndroidBrowser();
 
 ## Spec.prototype.getHardwareConcurrency
 
-Spec#getHardwareConcurrency():Boolean は、WebWorkers で利用可能なスレッド数か、CPUの物理的なコア数 + 1 を返します。  
+Spec#getHardwareConcurrency():Boolean は、WebWorkers で利用可能なスレッド数か、CPUの物理的なコア数 + 1 を返します。
+
 navigator.hardwareConcurrency がサポートされていない場合やデバイススペックが不明な場合は 1 を返します。
 
 | Device                                               | result |
 |------------------------------------------------------|---|
-| MacBook Pro Retina<br />(Mid 2012, Intel Core i7 4 Cores) | 8 |
-| iPhone 5 (iOS 8 beta 3) | 3 |
+| MacBook Pro Retina<br />(Mid 2012, Intel Core i7, 4 Cores) | navigator.hardwareConcurrency = 8 |
+| MacBook Air<br />(Late 2010, Intel Core 2 Duo, 2 Cores) | navigator.hardwareConcurrency = 2 |
+| iPhone 5 (iOS 8 beta 3) | navigator.hardwareConcurrency = 3 |
+| iPhone 5 (iOS 7)        | spec.CPU_CORES = 2 |
 
 ```js
 function Spec_getHardwareConcurrency() { // @ret Integer - from 1
     var nav = global["navigator"] || {};
-    var cores = nav[ this.prefix(nav, "hardwareConcurrency") ] || 0;
+    var cores = nav[ this.prefix(nav, "hardwareConcurrency") ] || this["CPU_CORES"] || 1;
 
-    if (!cores) {
-        if ( this["CPU_CORES"] ) {
-            cores = this["CPU_CORES"] + 1;
-        } else {
-            cores = 1;
-        }
-    }
     return cores;
 }
 ```
 
 ```js
 var spec = new Spec();
-var cores = spec.getHardwareConcurrency();
+var maxWorkers = spec.getHardwareConcurrency();
 ```
 
 ## Spec.prototype.getMaxConnections
