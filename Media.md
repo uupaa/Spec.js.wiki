@@ -1,13 +1,13 @@
 ## Spec.prototype.canMedia
 
-Spec#canMedia(type:IgnoreCaseString):Boolean は、メディアとコーデックが利用可能か判別します。
+Spec#canMedia(type:IgnoreCaseString):Boolean は、メディアとコーデックが利用可能か判別し、利用可能な場合は true を返します。  
 type に指定可能な文字列は以下の通りです。type は大文字小文字を区別しません。
 
 | type      |            |
 |-----------|------------|
-| "Audio"   | `<audio>` が利用可能で、<br />MP3, MP4, OGG, WAV のどれかが利用可能か |
-| "Video"   | `<video>` が利用可能で、<br />MP4, OGG, WebM のどれかが利用可能か |
-| "WebAudio" | WebAudio API が利用可能で、<br />MP3, MP4, OGG, WAV のどれかが利用可能か |
+| "Audio"   | `<audio>` が利用可能で、<br />MP3, MP4, OGG, WAV の何れかが利用可能か |
+| "Video"   | `<video>` が利用可能で、<br />MP4, OGG, WebM の何れかが利用可能か |
+| "WebAudio" | WebAudio API が利用可能で、<br />MP3, MP4, OGG, WAV の何れかが利用可能か |
 | "MP3"      | MP3 が利用可能か |
 | "MP4"      | MP4, HE-AAC, AAC-LE が利用可能か |
 | "OGG"      | OGG が利用可能か |
