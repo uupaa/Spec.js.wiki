@@ -35,7 +35,8 @@ var goodbye = spec.isGoodByeAndroidBrowser();
 
 Spec#getHardwareConcurrency():Boolean は、WebWorkers で同時に利用可能なスレッド数を返します。
 
-navigator.hardwareConcurrency がサポートされていない場合やデバイススペックが不明な場合は 1 を返します。
+スレッド数は、navigator.hardwareConcurrency または、spec.CPU_CORES または、1 を返します。  
+WebWorkers が利用不能な環境では 0 を返します。
 
 | Device                                               | result |
 |------------------------------------------------------|---|
@@ -45,10 +46,14 @@ navigator.hardwareConcurrency がサポートされていない場合やデバ�
 | iPhone 5 (iOS 7)        | 2 = spec.CPU_CORES |
 
 ```js
-function Spec_getHardwareConcurrency() { // @ret Integer - from 1
+function Spec_getHardwareConcurrency() { // @ret Integer
     var nav = global["navigator"] || {};
-    var cores = nav[ this.prefix(nav, "hardwareConcurrency") ] || this["CPU_CORES"] || 1;
+    var cores = 0;
 
+    if ("Worker" in global) {
+        cores = nav[ this.prefix(nav, "hardwareConcurrency") ] ||
+                this["CPU_CORES"] || 1;
+    }
     return cores;
 }
 ```
