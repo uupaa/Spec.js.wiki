@@ -21,7 +21,7 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
     - WebKit から Blink が fork したタイミングで、幾つかの重要な機能がドロップしています
 
 
-| Feature Define                            | 537.51 (iOS 7) | 538.43.40 |
+| Feature Define                            | 537.51 (iOS 7) | 600.x.x (iOS 8) |
 |-------------------------------------------|-----------|-----------|
 | ENABLE_3D_RENDERING                       | ON        | ON        |
 | ENABLE_ACCELERATED_2D_CANVAS              | OFF       | OFF       |
@@ -32,6 +32,7 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 | ENABLE_CANVAS_PATH                        | ON        | ON        |
 | ENABLE_CANVAS_PROXY                       | OFF       | OFF       |
 | ENABLE_CHANNEL_MESSAGING                  | ON        | ON        |
+| ENABLE_CONTENT_FILTERING                  |           | **ON**    |
 | ENABLE_CSP_NEXT                           |           | OFF       |
 | ENABLE_CSS_BOX_DECORATION_BREAK           | ON        | ON        |
 | ENABLE_CSS_COMPOSITING                    | ON        | ON        |
@@ -42,18 +43,18 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 | ENABLE_CSS_IMAGE_ORIENTATION              | OFF       | OFF       |
 | ENABLE_CSS_IMAGE_RESOLUTION               | OFF       | OFF       |
 | ENABLE_CSS_REGIONS                        | ON        | ON        |
+| ENABLE_CSS_SELECTORS_LEVEL4               |           | **ON** #  |
 | ENABLE_CSS_SHADERS                        | ON        | (REMOVED) |
 | ENABLE_CSS_SHAPES                         | ON        | ON        |
-| // ENABLE_CSS_SHAPE_INSIDE                |           |           |
 | ENABLE_CSS_STICKY_POSITION                | ON        | (STABLE)  |
-| ENABLE_CSS_TRANSFORMS_ANIMATIONS_UNPREFIXED | ON      | ON        |
+| ENABLE_CSS_TRANSFORMS_ANIMATIONS_UNPREFIXED | ON      | (STABLE)  |
 | ENABLE_CSS_VARIABLES                      | OFF       | (REMOVED) |
-| ENABLE_CSS3_CONDITIONAL_RULES             | OFF       | OFF       |
+| ENABLE_CSS3_CONDITIONAL_RULES             | OFF       | **ON**    |
 | ENABLE_CSS3_TEXT                          | OFF       | OFF       |
 | ENABLE_CSS3_TEXT_LINE_BREAK               | OFF       | OFF       |
 | ENABLE_CURSOR_VISIBILITY                  |           | **ON**    |
 | ENABLE_CUSTOM_SCHEME_HANDLER              |           | OFF       |
-| // ENABLE_DASHBOARD_SUPPORT               |           |           |
+| ENABLE_DASHBOARD_SUPPORT                  |           |           |
 | ENABLE_DATALIST_ELEMENT                   | OFF       | OFF       |
 | ENABLE_DATA_TRANSFER_ITEMS                |           | OFF       |
 | ENABLE_DETAILS_ELEMENT                    |           | **ON**    |
@@ -66,9 +67,9 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 | ENABLE_FILTERS                            | ON        | ON        |
 | ENABLE_FONT_LOAD_EVENTS                   | OFF       | OFF       |
 | // ENABLE_FULLSCREEN_API                  |           |           |
-| ENABLE_GAMEPAD                            | OFF       | OFF       |
+| ENABLE_GAMEPAD                            | OFF       | OFF (MacはON) |
 | ENABLE_GEOLOCATION                        | ON        | ON        |
-| // ENABLE_HIDDEN_PAGE_DOM_TIMER_THROTTLING |          |           |
+| // ENABLE_HIDDEN_PAGE_DOM_TIMER_THROTTLING |          | OFF (MacはON) |
 | // ENABLE_HIGH_DPI_CANVAS                 | OFF       |           |
 | // ENABLE_ICONDATABASE                    |           |           |
 | // ENABLE_SERVICE_CONTROLS                |           |           |
@@ -94,7 +95,7 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 | ENABLE_LEGACY_WEB_AUDIO                   |           | **ON**    |
 | ENABLE_LETTERPRESS                        |           | **ON**    |
 | ENABLE_LINK_PREFETCH                      |           | OFF       |
-| ENABLE_LINK_LONG_PRESS                    |           | OFF               |
+| ENABLE_LINK_LONG_PRESS                    |           | OFF       |
 | ENABLE_MATHML                             |           | **ON**    |
 | ENABLE_MEDIA_CONTROLS_SCRIPT              |           | **ON**    |
 | ENABLE_MEDIA_SOURCE                       |           | ?         |
@@ -103,11 +104,11 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 | ENABLE_MHTML                              |           | OFF       |
 | ENABLE_MOUSE_CURSOR_SCALE                 |           | ?         |
 | ENABLE_NAVIGATOR_CONTENT_UTILS            |           | OFF       |
-| ENABLE_NAVIGATOR_HWCONCURRENCY            |           | ON        |
+| ENABLE_NAVIGATOR_HWCONCURRENCY            |           | **ON**    |
 | ENABLE_NOSNIFF                            |           | OFF       |
 | ENABLE_JAVASCRIPT_DEBUGGER                | ON        | (STABLE)  |
 | ENABLE_NOTIFICATIONS                      | OFF       | ?         |
-| ENABLE_PAGE_VISIBILITY_API                | ON        | ON        |
+| ENABLE_PAGE_VISIBILITY_API                | ON        | (STABLE)  |
 | ENABLE_PDFKIT_PLUGIN                      |           | ?         |
 | ENABLE_PICTURE_SIZES                      |           | **ON**        |
 | ENABLE_POINTER_LOCK                       |           | OFF       |
@@ -119,13 +120,14 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 | ENABLE_REQUEST_ANIMATION_FRAME            | ON        | ON        |
 | ENABLE_REMOTE_INSPECTOR                   |           | **ON**    |
 | ENABLE_RESOLUTION_MEDIA_QUERY             | OFF       | OFF       |
-| ENABLE_SCRIPTED_SPEECH                    | OFF       | OFF       |
+| ENABLE_SCRIPTED_SPEECH                    | OFF       | (REMOVED)  |
 | ENABLE_SHADOW_DOM                         | OFF       | (NO MAINT) |
 | ENABLE_SHARED_WORKERS                     | OFF       | **ON**    |
+| ENABLE_CSS_SCROLL_SNAP                    |           | **ON**    |
 | ENABLE_SPEECH_SYNTHESIS                   | OFF       | **ON**    |
 | ENABLE_SQL_DATABASE                       | ON        | ON        |
 | ENABLE_STYLE_SCOPED                       | OFF       | (NO MAINT) |
-| ENABLE_SUBPIXEL_LAYOUT                    | OFF       | **ON**    |
+| // ENABLE_SUBPIXEL_LAYOUT                    | OFF       | **ON**    |
 | ENABLE_SUBTLE_CRYPTO                      |           | **ON**    |
 | ENABLE_SVG                                | ON        | (STABLE)  |
 | ENABLE_SVG_FONTS                          | ON        | ON        |
