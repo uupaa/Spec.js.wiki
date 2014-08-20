@@ -17,8 +17,7 @@
 
 iOS 7 以降の changeset です。重複や重要度の低い changeset はスキップしています
 
-<!-- 今 171900 (7/31) まで調査済み -->
-
+<!-- 今 172796 (8/14) まで調査済み -->
 
 ### JavaScript
 - WebKit latest (iOS 8 相当)
@@ -199,6 +198,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ### Media/Video/Audio
 - WebKit latest (iOS 8 相当)
+    - http://trac.webkit.org/changeset/172657 [Media] Implement a maximum buffer size for SourceBuffer.
     - http://trac.webkit.org/changeset/171081 [Media][iOS] Some videos play as inline audio-only content.
     - http://trac.webkit.org/changeset/170815 [Media][iOS] Prevent page zoom if it started in the video element
     - http://trac.webkit.org/changeset/170485 [Audio][iOS] no need to deactivate audio session
@@ -288,6 +288,8 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ### Canvas
 - WebKit latest (iOS 8 相当)
+    - http://trac.webkit.org/changeset/172723 [Canvas] Implement CanvasRenderingContext2D [direction](http://www.whatwg.org/specs/web-apps/current-work/multipage/scripting.html#dom-context-2d-direction) attribute
+    - http://trac.webkit.org/changeset/172119 [Canvas][iOS] strokeRect does not honor lineJoin.
     - http://trac.webkit.org/changeset/170872 [Canvas][iOS] Turn on accelerated drawing for WebKit2 by default
         - DEFAULT_ACCELERATED_DRAWING_ENABLED
         - DEFAULT_CANVAS_USES_ACCELERATED_DRAWING
@@ -407,6 +409,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ### Render
 - WebKit latest (iOS 8 相当)
+    - http://trac.webkit.org/changeset/172153 [Render] Text-shadow with (0, 0) offset and radius = 0 is ugly.
     - http://trac.webkit.org/changeset/171101 [Render][iOS] Don't progressively re-render tiles while pinch-zooming under memory pressure.
     - http://trac.webkit.org/changeset/170830 [Render][GIF] Don't throttle layer flushes when the main resource is a GIF
     - http://trac.webkit.org/changeset/170282 [Render] Make offset from ancestor computation explicit by moving it to the callers.
@@ -431,6 +434,8 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ### CSS
 - WebKit latest (iOS 8 相当)
+    - http://trac.webkit.org/changeset/172524 [CSS][Text] Add rendering support for the none value of text-justify property.
+    - http://trac.webkit.org/changeset/172220 [CSS] Compile scrollbar pseudoclass css selectors.
     - http://trac.webkit.org/changeset/171886 [CSS][Font Loading] Rename document.fontloader to document.fonts
     - http://trac.webkit.org/changeset/171690 [CSS][Font Loading] Update Font Loading Code.
     - http://trac.webkit.org/changeset/170746 [CSS][iOS] Removing an element with CSS `-webkit-overflow-scrolling:` touch breaks subsequent touch events.
@@ -536,8 +541,14 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/142904 [CSS] Support the `ch` unit from css3-values
     - http://trac.webkit.org/changeset/142739 [CSS] Implement css-conditional's CSS.supports(), `@supports`
 
+### CSS Selector Lv4
+- WebKit latest (iOS 8 相当)
+    - http://trac.webkit.org/changeset/172023 [CSS Selector Lv4] Add a flag for the CSS Selectors level 4 implementation
+
 ### CSS JIT
 - WebKit latest (iOS 8 相当)
+    - http://trac.webkit.org/changeset/172619 [CSS JIT] compile the :empty pseudo class
+    - http://trac.webkit.org/changeset/172408 [CSS JIT] support :scope
     - http://trac.webkit.org/changeset/171588 [CSS JIT] Implement Pseudo Element.
     - http://trac.webkit.org/changeset/170061 [CSS JIT] Enable css jit for armv7 on iOS.
     - http://trac.webkit.org/changeset/170001 [CSS JIT] add support for the :lang() pseudo class
@@ -661,6 +672,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ### Web Replay
 - WebKit latest (iOS 8 相当)
+    - http://trac.webkit.org/changeset/172180 [Web Replay] dispatch timing information should be stored out-of-line in a replay segment.
     - http://trac.webkit.org/changeset/167261 [Web Replay] memoize fallback time values for document.lastModified
     - http://trac.webkit.org/changeset/167174 [Web Replay] code generator should consider enclosing class when computing duplicate type names
     - http://trac.webkit.org/changeset/167173 [Web Replay] consolidate decoding macros used in SerializationMethods
@@ -895,6 +907,9 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ### Other
 - WebKit latest (iOS 8 相当)
+    - http://trac.webkit.org/changeset/172758 Remove ENABLE(SUBPIXEL_LAYOUT).
+    - http://trac.webkit.org/changeset/172548 Enable CSS_SCROLL_SNAP for iOS
+    - http://trac.webkit.org/changeset/172194 ENABLE_CSS_TRANSFORMS_ANIMATIONS_UNPREFIXED is not used anywhere. Remove it.
     - http://trac.webkit.org/changeset/171651 [iOS][WK2] Add support for caret movement for the 3rd party keyboard protocol.
     - http://trac.webkit.org/changeset/171336 [iOS][WK2] Improve event throttling for Scroll Events.
     - http://trac.webkit.org/changeset/170978 [Memory][iOS][WK2] Don't uninstall the memory pressure listener after first signal.
@@ -958,5 +973,6 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/148439 Schedule rendering at regular interval (60fps)
     - http://trac.webkit.org/changeset/147470 [Skia] Enable GPU-accelerated Skia path for FEComposite filter.
     - http://trac.webkit.org/changeset/144043 Implement JIT on Windows 64 bits
+
 
 
