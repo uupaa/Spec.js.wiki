@@ -2,7 +2,7 @@
 
 以下の表は iOS Version, WebKit Version に該当するタグと Changeset の略歴です。
 
-| iOS Version  | Release    | WebKit    | [Changeset](http://trac.webkit.org/search?q=Versioning)                               |
+| iOS Version  | iOS beta<br />release | WebKit    | [Changeset](http://trac.webkit.org/search?q=Versioning)                               |
 |--------------|------------|-----------|-----------------------------------------|
 | iOS 8 beta 6 | 2014-08-20 | 600.xx.x  |                                         |
 | iOS 8 beta 5 | 2014-08-05 | 600.1.4   | [2014-08-08](http://trac.webkit.org/changeset/172354) |
