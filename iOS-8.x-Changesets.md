@@ -27,7 +27,7 @@ WebKit の Changeset から読み取れる情報を元に構成されており�
 - [未検証][HTML] `<img srcset>` をサポートしました [153624](http://trac.webkit.org/changeset/153624) [テスト](http://trac.webkit.org/browser/trunk/LayoutTests/fast/hidpi/image-srcset-data-srcset.html?rev=153627)
 - [未検証][DOM Event][Offline] WorkerGlobalScope が onoffline/ononline イベントをサポートしました [152885](http://trac.webkit.org/changeset/152885)
 
-### 変更された機能
+### 変更された機能と修正された不具合
 - [未検証][Canvas] window.Path は window.Path2D にリネームされました [165651](http://trac.webkit.org/changeset/165651)
     - [spec](http://lists.w3.org/Archives/Public/public-whatwg-archive/2013Nov/0204.html)
     - Safari, Mobile Safari, Chrome は既に Path2D に対応しています。
