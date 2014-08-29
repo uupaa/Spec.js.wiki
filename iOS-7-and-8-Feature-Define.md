@@ -47,7 +47,7 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 | ENABLE_CSS_SHADERS                        | ON        | (REMOVED) |
 | ENABLE_CSS_SHAPES                         | ON        | ON        |
 | ENABLE_CSS_STICKY_POSITION                | ON        | (STABLE)  |
-| ENABLE_CSS_TRANSFORMS_ANIMATIONS_UNPREFIXED | ON      | (STABLE)  |
+| ENABLE_CSS_TRANSFORMS_<br />ANIMATIONS_UNPREFIXED | ON      | (STABLE)  |
 | ENABLE_CSS_VARIABLES                      | OFF       | (REMOVED) |
 | ENABLE_CSS3_CONDITIONAL_RULES             | OFF       | **ON**    |
 | ENABLE_CSS3_TEXT                          | OFF       | OFF       |
@@ -69,7 +69,7 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 | // ENABLE_FULLSCREEN_API                  |           |           |
 | ENABLE_GAMEPAD                            | OFF       | OFF (MacはON) |
 | ENABLE_GEOLOCATION                        | ON        | ON        |
-| // ENABLE_HIDDEN_PAGE_DOM_TIMER_THROTTLING |          | OFF (MacはON) |
+| // ENABLE_HIDDEN_PAGE_<br />DOM_TIMER_THROTTLING |          | OFF (MacはON) |
 | // ENABLE_HIGH_DPI_CANVAS                 | OFF       |           |
 | // ENABLE_ICONDATABASE                    |           |           |
 | // ENABLE_SERVICE_CONTROLS                |           |           |
