@@ -65,7 +65,7 @@ Spec.js の API は、lib/ 以下のファイルに分散した形で存在し�
 
 new Spec(env:Object = {}) は、デバイスのスペックを収集します。  
 
-収集した情報は、getXxx() などのメソッドを通じて[参照](#specs)できます。
+収集した情報は、getXxx() や isXxx() メソッドを通じて[参照](#specs)できます。
 
 ```js
 var spec = new Spec();
@@ -118,7 +118,7 @@ USER_AGENT から得られた [OS][] と [OS_VERSION][] に応じて、以下の
 
 
 
-### Spec
+### Specs
 
 Spec が公開している getXxx() や isXxx() メソッドを通じて参照できプロパティの一覧と、iPhone 5, Nexus Ace(架空のデバイス)での実行例です。
 
@@ -393,7 +393,7 @@ function Spec_canDeviceFeature(feature) { // @arg IgnoreCaseString - "3G" or "GP
     $valid($some(feature, "3G|GPS|LTE|NFC", true), Spec_canDeviceFeature, "feature");
 //}@dev
 
-    var value = this["FEATURE_BITS"];
+    var value = this._DEVICE_FEATURE;
 
     switch ( feature.toUpperCase() ) {
     case "3G":  return !!(value & FE_3G);
@@ -527,3 +527,4 @@ var gamepadList = navigator[ spec.prefix(navigator, "getGamepads") ]();
 [RAM]: #RAM
 [DISPLAY_*]: #DISPLAY_DPR
 [WEB_VIEW]: #WEB_VIEW
+
