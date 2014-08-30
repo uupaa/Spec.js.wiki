@@ -40,12 +40,12 @@ Spec.js はそれらの環境判別系のライブラリとは、ちょっとだ
     // Canvas の描画不具合を回避するコードを書く
 
     var spec = new Spec();
-    var osVer = parseFloat(spec.OS_VERSION);
+    var osVer = parseFloat( spec.getOSVersion() );
 
-    if (spec.DETECTED) {
-        if (spec.OS_TYPE === "Android" && spec.BROWSER_NAME === "Browser") {
+    if ( spec.isDeviceDetected() ) {
+        if ( spec.isOS("Android") && spec.isBrowser("Browser") ) {
             if (osVer >= 4.0 && osVer < 4.4) { 
-                if (spec.GPU_TYPE + spec.GPU_ID === "ADRENO205") {
+                if ( spec.isGPU("ADRENO205") ) {
                     // fix canvas bugs.
                 }
             }
