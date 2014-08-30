@@ -45,7 +45,7 @@ Spec.js はそれらの環境判別系のライブラリとは、ちょっとだ
     if ( spec.isDeviceDetected() ) {
         if ( spec.isOS("Android") && spec.isBrowser("Browser") ) {
             if (osVer >= 4.0 && osVer < 4.4) { 
-                if ( spec.isGPU("ADRENO205") ) {
+                if ( spec.isGPU("ADRENO 205") ) {
                     // fix canvas bugs.
                 }
             }
