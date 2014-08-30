@@ -13,36 +13,37 @@ Spec.js の API は、lib/ 以下のファイルに分散した形で存在し�
     - [Spec#dump](#specprototypedump)
     - [Spec#setWebView](#specprototypesetwebview)
     - [Spec#prefix](#specprototypeprefix)
-    - [Spec#getDeviceID](#specprototypegetdeviceid)
-    - [Spec#getDeviceRAM](#specprototypegetdeviceram)
-    - [Spec#getDeviceBrand](#specprototypegetdevicebrand)
-    - [Spec#getDeviceFeature](#specprototypegetdevicefeature)
-    - [Spec#isDeviceDetected](#specprototypeisdevicedetected)
-    - [Spec#getDeviceCandidate](#specprototypegetdevicecandidate)
-    - [Spec#getSoCID](#specprototypegetsocid)
-    - [Spec#getOS](#specprototypegetos)
-    - [Spec#getOSVersion](#specprototypegetosversion)
-    - [Spec#getOSReleaseVersion](#specprototypegetosreleaseversion)
-    - [Spec#getOSFinalVersion](#specprototypegetosfinalversion)
-    - [Spec#getGPUID](#specprototypegetgpuid)
-    - [Spec#getGPUType](#specprototypegetgputype)
-    - [Spec#getCPUType](#specprototypegetcputype)
-    - [Spec#getCPUClock](#specprototypegetcpuclock)
-    - [Spec#getCPUCores](#specprototypegetcpucores)
-    - [Spec#getDisplayDPR](#specprototypegetdisplaydpr)
-    - [Spec#getDisplayPPI](#specprototypegetdisplayppi)
-    - [Spec#getDisplayInch](#specprototypegetdisplayinch)
-    - [Spec#getDisplayLong](#specprototypegetdisplaylong)
-    - [Spec#getDisplayShort](#specprototypegetdisplayshort)
-    - [Spec#getDisplayTouch](#specprototypegetdisplaytouch)
-    - [Spec#isWebView](#specprototypeiswebview)
-    - [Spec#getUserAgent](#specprototypegetuseragent)
-    - [Spec#getBrowserName](#specprototypegetbrowsername)
-    - [Spec#getBrowserEngine](#specprototypegetbrowserengine)
-    - [Spec#getBrowserVersion](#specprototypegetbrowserversion)
-    - [Spec#getContentLanguage](#specprototypegetcontentlanguage)
+    - [Spec#getDeviceID](#DEVICE_ID)
+    - [Spec#getDeviceRAM](#DEVICE_RAM)
+    - [Spec#getDeviceBrand](#DEVICE_BRAND)
+    - [Spec#getDeviceFeature](#DEVICE_FEATURE)
+    - [Spec#isDeviceDetected](#DEVICE_DETECTED)
+    - [Spec#getDeviceCandidate](#DEVICE_CANDIDATE)
+    - [Spec#getSoCID](#SOC_ID)
+    - [Spec#getOS](#OS)
+    - [Spec#getOSVersion](#OS_VERSION)
+    - [Spec#getOSReleaseVersion](#OS_RELEASE_VERSION)
+    - [Spec#getOSFinalVersion](#OS_FINAL_VERSION)
+    - [Spec#getGPUID](#GPU_ID)
+    - [Spec#getGPUType](#GPU_TYPE)
+    - [Spec#getCPUType](#CPU_TYPE)
+    - [Spec#getCPUClock](#CPU_CLOCK)
+    - [Spec#getCPUCores](#CPU_CORES)
+    - [Spec#getDisplayDPR](#DISPLAY_DPR)
+    - [Spec#getDisplayPPI](#DISPLAY_PPI)
+    - [Spec#getDisplayInch](#DISPLAY_INCH)
+    - [Spec#getDisplayLong](#DISPLAY_LONG)
+    - [Spec#getDisplayShort](#DISPLAY_SHORT)
+    - [Spec#getDisplayTouch](#DISPLAY_TOUCH)
+    - [Spec#isWebView](#WEB_VIEW)
+    - [Spec#getUserAgent](#USER_AGENT)
+    - [Spec#getBrowserName](#BROWSER_NAME)
+    - [Spec#getBrowserEngine](#BROWSER_ENGINE)
+    - [Spec#getBrowserVersion](#BROWSER_VERSION)
+    - [Spec#getContentLanguage](#CONTENT_LANGUAGE)
     - [Spec#isDeviceBrand](#specprototypeisdevicebrand)
     - [Spec#isOS](#specprototypeisos)
+    - [Spec#isGPU](#specprototypeisgpu)
     - [Spec#isBrowser](#specprototypeisbrowser)
     - [Spec#isBrowserEngine](#specprototypeisbrowserengine)
 - [lib/Browser.js](https://github.com/uupaa/Spec.js/blob/master/lib/Browser.js)
@@ -497,8 +498,107 @@ var gamepadList = navigator[ spec.prefix(navigator, "getGamepads") ]();
 
 
 
+## Spec.prototype.isDeviceBrand
+
+Spec#isDeviceBrand(name:IgnoreCaseString):Boolean は、name に指定された文字列が
+APPLE, GOOGLE, AMAZON, NOKIA, SONY, SHARP, SAMSUNG, LG, HTC のいずれかで、
+さらに [DEVICE_BRAND][] と一致する場合に true を返します。
+
+大文字小文字は区別せずに比較します。
+
+```js
+function Spec_isDeviceBrand(name) { // @arg IgnoreCaseString - OS name
+                           // @ret Boolean
+//{@dev
+    $valid($type(name, "String"), Spec_isDeviceBrand, "name");
+    $valid($some(name, "apple|google|amazon|nokia|sony|sharp|samsung|lg|htc", true), Spec_isDeviceBrand, "name");
+//}@dev
+
+    return this._DEVICE_BRAND.toLowerCase() === name.toLowerCase();
+}
+```
 
 
+## Spec.prototype.isOS
+
+Spec#isOS(name:IgnoreCaseString):Boolean は、name に指定された文字列が
+Android, iOS, WPhone, Windows, Mac, Firefox, Fire, Game のいずれかで、
+さらに [OS][] と一致する場合に true を返します。
+
+大文字小文字は区別せずに比較します。
+
+
+```js
+function Spec_isOS(name) { // @arg IgnoreCaseString - OS name
+                           // @ret Boolean
+//{@dev
+    $valid($type(name, "String"), Spec_isOS, "name");
+    $valid($some(name, "android|ios|wphone|windows|mac|firefox|fire|game", true), Spec_isOS, "name");
+//}@dev
+
+    return this._OS.toLowerCase() === name.toLowerCase();
+}
+```
+
+## Spec.prototype.isGPU
+
+Spec#isGPU(name:IgnoreCaseString):Boolean は、name に指定された文字列が
+[GPU_TYPE][] と [GPU_ID][] を連結した文字列と一致する場合に true を返します。
+
+文字列の途中の空白文字は無視して比較します。
+大文字小文字は区別せずに比較します。
+
+```js
+function Spec_isGPU(name) { // @arg IgnoreCaseString - GPU Type + GPU ID
+                            // @ret Boolean
+//{@dev
+    $valid($type(name, "String"), Spec_isOS, "name");
+//}@dev
+
+    return (this._GPU_TYPE + this._GPU_ID).toLowerCase() === name.replace(/ /g, "").toLowerCase();
+}
+```
+
+## Spec.prototype.isBrowser
+
+Spec#isBrowser(name:IgnoreCaseString):Boolean は、name に指定された文字列が
+Chrome, Firefox, Browser, IE, Safari, Webkit のいずれかで、
+さらに、[BROWSER_NAME][] と一致する場合に true を返します。
+
+大文字小文字は区別せずに比較します。
+
+```js
+function Spec_isBrowser(name) { // @arg IgnoreCaseString - browser name
+                                // @ret Boolean
+//{@dev
+    $valid($type(name, "String"), Spec_isBrowser, "name");
+    $valid($some(name, "chrome|firefox|browser|ie|safari|webKit", true), Spec_isBrowser, "name");
+//}@dev
+
+    return this._BROWSER_NAME.toLowerCase() === name.toLowerCase();
+}
+```
+
+
+## Spec.prototype.isBrowserEngine
+
+Spec#isBrowserEngine(name:IgnoreCaseString):Boolean は、name に指定された文字列が
+Blink, Trident, Gecko, WebKit のいずれかで、
+さらに、[BROWSER_ENGINE][] と一致する場合に true を返します。
+
+大文字小文字は区別せずに比較します。
+
+```js
+function Spec_isBrowserEngine(name) { // @arg IgnoreCaseString - browser engine name
+                                      // @ret Boolean
+//{@dev
+    $valid($type(name, "String"), Spec_isBrowserEngine, "name");
+    $valid($some(name, "blink|trident|gecko|webkit", true), Spec_isBrowserEngine, "name");
+//}@dev
+
+    return this._BROWSER_ENGINE.toLowerCase() === name.toLowerCase();
+}
+```
 
 
 
