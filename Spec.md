@@ -97,78 +97,6 @@ Spec は以下のフェーズで分析を行います。
 UserAgent のフォーマットが不正な場合や、検出した[DEVICE_ID][]がデバイスカタログに記載されていない場合は、
 収集できる情報が限定的になります。
 
-### Alternate Device ID
-発売されて間もないデバイスや、海外で発売されたマイナーなデバイスはデバイスカタログに載っていないため、DEVICE_ID を頼りにデバイスの情報を収集することができません。  
-そのような場合に備えて、Spec.js では 代替(Alternate Device) ID の仕組みを提供しています。
-
-代替ID を有効にするには、env.alt = true を指定します。
-
-env.alt = true の場合は、未知のデバイスを見つけた場合でも処理を中断せず、
-USER_AGENT から得られた [OS][] と [OS_VERSION][] に応じて、以下の代替ID を DEVICE_ID に設定し情報の収集を続行します。
-
-| OS        | OS_VERSION | DEVICE_ID(Alternate Device ID) |
-|-----------|------------|---------------------|
-| "iOS"     |            | "iPhone 5s"         |
-| "Android" | 4.3未満    | "XT1058"  (Moto X)  |
-| "Android" | 4.3以上    | "Nexus 5"           |
-| "WPhone"  |            | "Lumia 1520"        |
-
-代替ID を利用した場合は、DETECTED が false になります。  
-また、UserAgent に DEVICE_ID らしき文字列が見つかった場合は、その文字列を CANDIDATE に設定します。
-
-
-
-### Specs
-
-Spec が公開している getXxx() や isXxx() メソッドを通じて参照できプロパティの一覧と、iPhone 5, Nexus Ace(架空のデバイス)での実行例です。
-
-```js
-// new Spec(iPhone 5)
-
-var iPhone5 = "Mozilla/5.0 (iPhone; CPU iPhone OS 6_0 like Mac OS X) AppleWebKit/536.26 (KHTML, like Gecko) Version/6.0 Mobile/10A403 Safari/8536.25";
-console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: iPhone5 }).copy(), null, 2 ));
-```
-
-```js
-// new Spec(Nexus Ace)
-//      getDeviceID() の値 が "Nexus 5" になり、 getGPUType() や getCPUType() などの値が Nexus 5 のものになります
-//      getDeviceCandidate() の値が ["Nexus Ace"] になり、isDeviceDetected() が false になります
-
-var NexusAce = "Mozilla/5.0 (Linux; Android 4.4; Nexus Ace Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
-console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: NexusAce }).copy(), null, 2 ));
-```
-
-| methods                                             | result value                  | new Spec(iPhone 5) | new Spec(Nexus Ace) |
-|-----------------------------------------------------|-------------------------------|--------------------|---------------------|
-| <a name="DEVICE_ID">getDeviceID()                   | デバイスごとのユニークなIDです  | "iPhone 5"    | "Nexus 5" |
-| <a name="DEVICE_RAM">getDeviceRAM()                 | デバイスのRAMサイズです。単位はMBです   | 1024 | 2048 |
-| <a name="DEVICE_BRAND">getDeviceBrand()             | デバイスのブランド/メーカー名です。全て大文字です | "APPLE"   | "GOOGLE" |
-| <a name="DEVICE_FEATURE">getDeviceFeature()         | デバイスに実装されている機能を示すビットパターンです | 0x07 | 0x0f |
-| <a name="DEVICE_DETECTED">isDeviceDetected()        | getDeviceID() の返す値がデバイスカタログに載っている場合に true になります。<br />false なら getDeviceID() の返す値には 代替ID が設定されています | true | false |
-| <a name="DEVICE_CANDIDATE">getDeviceCandidate()     | getDeviceID() の返す値が一意に特定できない場合に、候補となる DEVICE_ID を格納しています。<br />また代替ID を利用した場合に、UserAgentから見つかった DEVICE_ID らしき文字列が格納される場合があります | ["iPhone 5", "iPhone 5c", "iPhone 5s"] | ["Nexus Ace"] |
-| <a name="SOC_ID">getSoCID()                         | Soc IDです                   | "A6"          | "MSM8974AA" |
-| <a name="OS">getOS()                                | OS 名です | "iOS" | "Android" |
-| <a name="OS_VERSION">getOSVersion()                 | OS バージョンです。<br /> "Major.Minor.Patch" からなる文字列です | "7.0.0" | "4.4.0" |
-| <a name="OS_RELEASE_VERSION">getOSReleaseVersion()  | デバイス発売時の OS バージョンです | "6.0.0" | "4.4.0" |
-| <a name="OS_FINAL_VERSION">getOSFinalVersion()      | サポート終了時の OS バージョンです | "7.1.2" | "4.4.3" |
-| <a name="GPU_ID">getGPUID()                         | GPU ID です                 | "SGX543MP3" | "330" |
-| <a name="GPU_TYPE">getGPUType()                     | GPU TYPE です。全て大文字です  | "POWER_VR" | "ADRENO" |
-| <a name="CPU_TYPE">getCPUType()                     | CPU TYPE です。全て大文字です  | "ARM" | "ARM" |
-| <a name="CPU_CLOCK">getCPUClock()                   | CPU クロック数です。単位は MHz です | 1.3 | 2.2 |
-| <a name="CPU_CORES">getCPUCores()                   | CPU のコア数です                    | 2 | 4 |
-| <a name="DISPLAY_DPR">getDisplayDPR()               | Device Pixel Ratio の値です。<br />Retina デバイスでは 2 以上の値になります | 2 | 3 |
-| <a name="DISPLAY_PPI">getDisplayPPI()               | Pixel Per Inch の値です | 326 | 445 |
-| <a name="DISPLAY_INCH">getDisplayInch()             | ディスプレイのサイズです。単位はinchです | 4 | 5 |
-| <a name="DISPLAY_LONG">getDisplayLong()             | ディスプレイの長辺です。単位はpixelです | 1136 | 1920 |
-| <a name="DISPLAY_SHORT">getDisplayShort()           | ディスプレイの短辺です。単位はpixelです | 640 | 1080 |
-| <a name="DISPLAY_TOUCH">getDisplayTouch()           | 同時にタッチ可能なポイント数を指定します | 5 | 5 |
-| <a name="WEB_VIEW">isWebView()                      | WebView 動作時に true にします。<br />[setWebView](#specprototypesetwebview)() で値を設定できます | false | false |
-| <a name="USER_AGENT">getUserAgent()                 | UserAgent 文字列です | 略 | 略 |
-| <a name="BROWSER_NAME">getBrowserName()             | ブラウザ名です | "Safari" | "Chrome" |
-| <a name="BROWSER_ENGINE">getBrowserEngine()         | ブラウザのレンダリングエンジンです | "WebKit" | "Blink" |
-| <a name="BROWSER_VERSION">getBrowserVersion()       | ブラウザのバージョンです | "7.0.0" | "30.0.0" |
-| <a name="CONTENT_LANGUAGE">getContentLanguage()     | コンテンツ表示用の言語です | "en" | "ja" |
-
 
 ```js
 function Spec(env) { // @arg Object = {} - { alt, DISPLAY_DPR, DISPLAY_TOUCH, DISPLAY_LONG, DISPLAY_SHORT, LANGUAGE, USER_AGENT }
@@ -334,6 +262,82 @@ function _setDeviceSpec(that, deviceID) {
     }
 }
 ```
+
+
+### Alternate Device ID
+発売されて間もないデバイスや、海外で発売されたマイナーなデバイスはデバイスカタログに載っていないため、DEVICE_ID を頼りにデバイスの情報を収集することができません。  
+そのような場合に備えて、Spec.js では 代替(Alternate Device) ID の仕組みを提供しています。
+
+代替ID を有効にするには、env.alt = true を指定します。
+
+env.alt = true の場合は、未知のデバイスを見つけた場合でも処理を中断せず、
+USER_AGENT から得られた [OS][] と [OS_VERSION][] に応じて、以下の代替ID を DEVICE_ID に設定し情報の収集を続行します。
+
+| OS        | OS_VERSION | DEVICE_ID(Alternate Device ID) |
+|-----------|------------|---------------------|
+| "iOS"     |            | "iPhone 5s"         |
+| "Android" | 4.3未満    | "XT1058"  (Moto X)  |
+| "Android" | 4.3以上    | "Nexus 5"           |
+| "WPhone"  |            | "Lumia 1520"        |
+
+代替ID を利用した場合は、DETECTED が false になります。  
+また、UserAgent に DEVICE_ID らしき文字列が見つかった場合は、その文字列を CANDIDATE に設定します。
+
+
+
+### Specs
+
+以下は getXxx() や isXxx() メソッドを通じて取得できる値の一覧です。
+
+| methods                                             | result value                  | new Spec(iPhone 5) | new Spec(Nexus Ace) |
+|-----------------------------------------------------|-------------------------------|--------------------|---------------------|
+| <a name="DEVICE_ID">getDeviceID()                   | デバイスごとのユニークなIDです  | "iPhone 5"    | "Nexus 5" |
+| <a name="DEVICE_RAM">getDeviceRAM()                 | デバイスのRAMサイズです。単位はMBです   | 1024 | 2048 |
+| <a name="DEVICE_BRAND">getDeviceBrand()             | デバイスのブランド/メーカー名です。全て大文字です | "APPLE"   | "GOOGLE" |
+| <a name="DEVICE_FEATURE">getDeviceFeature()         | デバイスに実装されている機能を示すビットパターンです | 0x07 | 0x0f |
+| <a name="DEVICE_DETECTED">isDeviceDetected()        | getDeviceID() の返す値がデバイスカタログに載っている場合に true になります。<br />false なら getDeviceID() の返す値には 代替ID が設定されています | true | false |
+| <a name="DEVICE_CANDIDATE">getDeviceCandidate()     | getDeviceID() の返す値が一意に特定できない場合に、候補となる DEVICE_ID を格納しています。<br />また代替ID を利用した場合に、UserAgentから見つかった DEVICE_ID らしき文字列が格納される場合があります | ["iPhone 5", "iPhone 5c", "iPhone 5s"] | ["Nexus Ace"] |
+| <a name="SOC_ID">getSoCID()                         | Soc IDです                   | "A6"          | "MSM8974AA" |
+| <a name="OS">getOS()                                | OS 名です | "iOS" | "Android" |
+| <a name="OS_VERSION">getOSVersion()                 | OS バージョンです。<br /> "Major.Minor.Patch" からなる文字列です | "7.0.0" | "4.4.0" |
+| <a name="OS_RELEASE_VERSION">getOSReleaseVersion()  | デバイス発売時の OS バージョンです | "6.0.0" | "4.4.0" |
+| <a name="OS_FINAL_VERSION">getOSFinalVersion()      | サポート終了時の OS バージョンです | "7.1.2" | "4.4.3" |
+| <a name="GPU_ID">getGPUID()                         | GPU ID です                 | "SGX543MP3" | "330" |
+| <a name="GPU_TYPE">getGPUType()                     | GPU TYPE です。全て大文字です  | "POWER_VR" | "ADRENO" |
+| <a name="CPU_TYPE">getCPUType()                     | CPU TYPE です。全て大文字です  | "ARM" | "ARM" |
+| <a name="CPU_CLOCK">getCPUClock()                   | CPU クロック数です。単位は MHz です | 1.3 | 2.2 |
+| <a name="CPU_CORES">getCPUCores()                   | CPU のコア数です                    | 2 | 4 |
+| <a name="DISPLAY_DPR">getDisplayDPR()               | Device Pixel Ratio の値です。<br />Retina デバイスでは 2 以上の値になります | 2 | 3 |
+| <a name="DISPLAY_PPI">getDisplayPPI()               | Pixel Per Inch の値です | 326 | 445 |
+| <a name="DISPLAY_INCH">getDisplayInch()             | ディスプレイのサイズです。単位はinchです | 4 | 5 |
+| <a name="DISPLAY_LONG">getDisplayLong()             | ディスプレイの長辺です。単位はpixelです | 1136 | 1920 |
+| <a name="DISPLAY_SHORT">getDisplayShort()           | ディスプレイの短辺です。単位はpixelです | 640 | 1080 |
+| <a name="DISPLAY_TOUCH">getDisplayTouch()           | 同時にタッチ可能なポイント数を指定します | 5 | 5 |
+| <a name="WEB_VIEW">isWebView()                      | WebView 動作時に true にします。<br />[setWebView](#specprototypesetwebview)() で値を設定できます | false | false |
+| <a name="USER_AGENT">getUserAgent()                 | UserAgent 文字列です | 略 | 略 |
+| <a name="BROWSER_NAME">getBrowserName()             | ブラウザ名です | "Safari" | "Chrome" |
+| <a name="BROWSER_ENGINE">getBrowserEngine()         | ブラウザのレンダリングエンジンです | "WebKit" | "Blink" |
+| <a name="BROWSER_VERSION">getBrowserVersion()       | ブラウザのバージョンです | "7.0.0" | "30.0.0" |
+| <a name="CONTENT_LANGUAGE">getContentLanguage()     | コンテンツ表示用の言語です | "en" | "ja" |
+
+以下は、iPhone 5, Nexus Ace(架空のデバイス)での実行例です。
+
+```js
+// new Spec(iPhone 5)
+
+var iPhone5 = "Mozilla/5.0 (iPhone; CPU iPhone OS 6_0 like Mac OS X) AppleWebKit/536.26 (KHTML, like Gecko) Version/6.0 Mobile/10A403 Safari/8536.25";
+console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: iPhone5 }).copy(), null, 2 ));
+```
+
+```js
+// new Spec(Nexus Ace)
+//      getDeviceID() の値 が "Nexus 5" になり、 getGPUType() や getCPUType() などの値が Nexus 5 のものになります
+//      getDeviceCandidate() の値が ["Nexus Ace"] になり、isDeviceDetected() が false になります
+
+var NexusAce = "Mozilla/5.0 (Linux; Android 4.4; Nexus Ace Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
+console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: NexusAce }).copy(), null, 2 ));
+```
+
 
 
 
