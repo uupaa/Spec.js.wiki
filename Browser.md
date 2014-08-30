@@ -5,12 +5,12 @@ Spec#isGoodByeAndroidBrowser():Boolean は、spec.WEB_VIEW が false で Android
 ```js
 function Spec_isGoodByeAndroidBrowser() { // @ret Boolean
                                           // @desc is Android 4.0-4.3 Browser
-    var osVer = parseFloat(this["OS_VERSION"]);
+    var osVer = parseFloat( this["getOSVersion"]() );
 
-    if (!this["WEB_VIEW"]) {
-        if (this["OS"] === "Android") {
+    if ( !this["isWebView"]() ) {
+        if ( this["isOS"]("Android") ) {
             if (osVer >= 4.0 && osVer < 4.4) {
-                var ua = this["USER_AGENT"];
+                var ua = this["getUserAgent"]();
 
                 if ( /Chrome/.test(ua) ) {
                     if ( /Version/.test(ua) ) {
@@ -52,7 +52,7 @@ function Spec_getHardwareConcurrency() { // @ret Integer
 
     if ("Worker" in global) {
         cores = nav[ this.prefix(nav, "hardwareConcurrency") ] ||
-                this["CPU_CORES"] || 1;
+                this["getCPUCores"]() || 1;
     }
     return cores;
 }
@@ -69,10 +69,10 @@ Spec#getMaxConnections():Integer は、ブラウザの同時接続数の上限�
 
 ```js
 function Spec_getMaxConnections() { // @ret Integer - max connections.
-    var ver = parseFloat(this["OS_VERSION"]);
+    var ver = parseFloat( this["getOSVersion"]() );
     var max = 16;
 
-    if ( this["BROWSER_NAME"] === "Browser" ) { // Android Browser
+    if ( this["isBrowser"]("Browser") ) { // Android Browser
         max = ver < 4.0 ? 10 : 16;
     }
     return max;
@@ -90,10 +90,10 @@ Spec#getConnectionsPerHost():Integer は、ブラウザのホスト当たりの�
 
 ```js
 function Spec_getConnectionsPerHost() { // @ret Integer - connections per host.
-    var ver = parseFloat(this["OS_VERSION"]);
+    var ver = parseFloat( this["getOSVersion"]() );
     var cph = 6;
 
-    switch ( this["BROWSER_NAME"] ) {
+    switch ( this["getBrowserName"]() ) {
     case "Browser":
         cph = ver < 4.0 ?  8 :  6;
         break;
@@ -120,7 +120,7 @@ function Spec_isMobileDevice() { // @ret Boolean
                                  // @desc Mobile/Tablet Device.
     var isMobile = /Android|iOS|Windows Phone/;
 
-    return isMobile.test(this["OS"]);
+    return isMobile.test( this["getOS"]() );
 }
 ```
 
