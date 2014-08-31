@@ -40,10 +40,10 @@ WebWorkers が利用できない場合は 0 を返します。
 
 | Device                                               | result |
 |------------------------------------------------------|---|
-| MacBook Pro Retina<br />(Mid 2012, Intel Core i7, 4 Cores, HTあり) | 8 = navigator.hardwareConcurrency  |
-| MacBook Air<br />(Late 2010, Intel Core 2 Duo, 2 Cores, HTなし) | 2 = navigator.hardwareConcurrency  |
-| iPhone 5 (iOS 8 beta 3) | 3 = navigator.hardwareConcurrency |
-| iPhone 5 (iOS 7)        | 2 = spec.CPU_CORES |
+| MacBook Pro Retina Mid 2012 <br />Intel Core i7, 4 Cores, HTあり | 8 = navigator.hardwareConcurrency  |
+| MacBook Air Late 2010 <br />Intel Core 2 Duo, 2 Cores, HTなし | 2 = navigator.hardwareConcurrency  |
+| iPhone 5 iOS 8 beta 3 | 3 = navigator.hardwareConcurrency |
+| iPhone 5 iOS 7        | 2 = spec.CPU_CORES |
 
 ```js
 function Spec_getHardwareConcurrency() { // @ret Integer
