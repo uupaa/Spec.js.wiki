@@ -1,3 +1,18 @@
+## Spec.prototype.isFullScreenEnable
+
+Spec#isFullScreenEnable():Boolean は、document.fullscreenEnabled の値を返します。
+
+```js
+function Spec_isFullScreenEnable() { // @ret Boolean
+    if (_runOnBrowser) {
+        // Chrome WebView: document.webkitFullscreenEnabled -> false
+        // Chrome:         document.webkitFullscreenEnabled -> true
+        return document[ this["prefix"](document, "fullscreenEnabled") ];
+    }
+    return false;
+}
+```
+
 ## Spec.prototype.isGoodByeAndroidBrowser
 
 Spec#isGoodByeAndroidBrowser():Boolean は、spec.WEB_VIEW が false で Android 4.0〜4.3 の Android Browser の場合に true を返します。 
