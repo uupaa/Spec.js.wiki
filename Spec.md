@@ -47,6 +47,7 @@ Spec.js の API は、lib/ 以下のファイルに分散した形で存在し�
     - [Spec#isBrowser](#specprototypeisbrowser)
     - [Spec#isBrowserEngine](#specprototypeisbrowserengine)
 - [lib/Browser.js](https://github.com/uupaa/Spec.js/blob/master/lib/Browser.js)
+    - [Spec#isFullScreenEnable](./Browser#specprototypeisfullscreenenable)
     - [Spec#isGoodByeAndroidBrowser](./Browser#specprototypeisgoodbyeandroidbrowser)
     - [Spec#getHardwareConcurrency](./Browser#specprototypegetHardwareConcurrency)
     - [Spec#getMaxConnections](./Browser#specprototypegetMaxConnections)
@@ -631,4 +632,3 @@ function Spec_isBrowserEngine(name) { // @arg IgnoreCaseString - browser engine 
 [RAM]: #RAM
 [DISPLAY_*]: #DISPLAY_DPR
 [WEB_VIEW]: #WEB_VIEW
-
