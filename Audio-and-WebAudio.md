@@ -4,13 +4,6 @@
 4. WebAudio(arraybuffer)
 5. WebAudio(blob)
 
-
-- iOS 6.1 -> iPhone 3GS iOS 6.1
-- iOS 7.1 -> iPhone 4S iOS 7.1
-- iOS 8.0 -> iPhone 5 iOS 8.0 GM Seed
-- Android Chrome 37 -> Nexus 7 (2012) Chrome for Android 37
-
-
 ## Local audio file access
 
 MBP に簡易なHTTPDサーバに建ててアクセスした結果
@@ -21,6 +14,11 @@ MBP に簡易なHTTPDサーバに建ててアクセスした結果
 | iOS 7.1           |     |     |       | YES | YES |
 | iOS 8.0           |     | YES | YES   | YES | YES |
 | Android Chrome 37 | YES |     | FUZZY | YES | YES |
+
+- iOS 6.1 -> iPhone 3GS iOS 6.1
+- iOS 7.1 -> iPhone 4S iOS 7.1
+- iOS 8.0 -> iPhone 5 iOS 8.0 GM Seed
+- Android Chrome 37 -> Nexus 7 (2012) Chrome for Android 37
 
 ## Remote audio file access
 
