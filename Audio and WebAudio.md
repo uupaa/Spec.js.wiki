@@ -15,6 +15,9 @@ MBP に簡易なHTTPDサーバに建ててアクセスした結果
 | iOS 8.0           |     | YES | YES   | YES | YES |
 | Android Chrome 37 | YES |     | FUZZY | YES | YES |
 
+- YES -> `[loadAudio]` 押下するとしばらくして画面が緑になり、`[playAudio]`で再生が始まる
+- 空白 -> `[loadAudio]` 押下でも変化がなく、`[playAudio]`で再生も始まらない
+- FUZZY -> `[loadAudio]` 押下で変化が見られないが、`[playAudio]`で突然再生が始まる。canplay や progress イベントが規定どおりに発生しない
 - iOS 6.1 -> iPhone 3GS iOS 6.1
 - iOS 7.1 -> iPhone 4S iOS 7.1
 - iOS 8.0 -> iPhone 5 iOS 8.0 GM Seed
@@ -37,8 +40,7 @@ http://uupaa.net/issues/3/ の結果
     - iOS デバイスは、サーバやProxyの設定により`<audio>`が利用できないケースがある
     - iOS デバイスは `<audio>` の実装が変化している
 - Web Audio API は、Blob または ArrayBuffer の両方で利用可能 (iOS 6.x を除く)
-- iPhone 3GS は 256RAM のため、Web Audio は使わないほうがよい(メモリ不足で落ちる)
-- FUZZY は画面が緑にならないが、再生は一応される状態。canplay や progress イベントが規定どおりに発生しない
+- iPhone 3GS は 256RAM のため、Web Audio は使わないほうがよい(複数ファイルを扱うとメモリ不足で落ちることも)
 
 
 ```html
