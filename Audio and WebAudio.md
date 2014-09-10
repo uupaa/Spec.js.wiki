@@ -53,6 +53,7 @@ http://uupaa.net/issues/3/ の結果
 - iPhone 3GS は 256RAM のため、Web Audio は使わないほうがよい(複数ファイルを扱うとメモリ不足で落ちることも)
 - Mac Chrome が優秀なため、全てのシチュエーションで再生できてしまうが、それを鵜呑みにすると、モバイルデバイスで再生されずドハマりする
     - Audio/WebAudio 周りの実装は、必ず実機を用意し、実際の動作を確認しながら行うこと
+- Tegra2 などの NEON非搭載のAndroid端末では Web Audio は利用不能(window.AudioContext がない) 
 
 ```html
 <!DOCTYPE html><html><head><title>test</title>
