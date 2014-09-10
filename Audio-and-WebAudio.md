@@ -12,16 +12,11 @@ MBP に簡易なHTTPDサーバに建ててアクセスした結果
 |-------------------|-----|-----|-------|-----|-----|
 | iOS 6.1           |     |     |       | YES |     |
 | iOS 7.1           |     |     |       | YES | YES |
+| iOS sim           |     |     |       | YES | YES |
 | iOS 8.0           |     | YES | YES   | YES | YES |
+| Mac Safari 600    |     |     |       | YES | YES |
+| Mac Chrome 39     | YES | YES | YES   | YES | YES |
 | Android Chrome 37 | YES |     | FUZZY | YES | YES |
-
-- iOS 6.1 -> iPhone 3GS iOS 6.1
-- iOS 7.1 -> iPhone 4S iOS 7.1
-- iOS 8.0 -> iPhone 5 iOS 8.0 GM Seed
-- Android Chrome 37 -> Nexus 7 (2012) Chrome for Android 37
-- YES -> `[loadAudio]` を押下後にしばらくすると画面が緑になり、`[playAudio]`で再生が始まる
-- 空白 -> `[loadAudio]` を押下しても変化がなく、`[playAudio]`で再生も始まらない
-- FUZZY -> `[loadAudio]` を押下しても変化が見られないが、`[playAudio]`で突然再生が始まる。canplay や progress イベントが規定どおりに発生しない
 
 ## Remote audio file access
 
@@ -31,8 +26,23 @@ http://uupaa.net/issues/3/ の結果
 |-------------------|-----|-----|-------|-----|-----|
 | iOS 6.1           | YES |     | FUZZY | YES |     |
 | iOS 7.1           | YES |     |       | YES | YES |
+| iOS sim           | YES |     |       | YES | YES |
 | iOS 8.0           | YES |     |       | YES | YES |
+| Mac Safari 600    | YES |     |       | YES | YES |
+| Mac Chrome 39     | YES | YES | YES   | YES | YES |
 | Android Chrome 37 | YES |     | FUZZY | YES | YES |
+
+- iOS 6.1 -> iPhone 3GS iOS 6.1
+- iOS 7.1 -> iPhone 4S iOS 7.1
+- iOS sim -> iPhone 7.x simulator
+- iOS 8.0 -> iPhone 5 iOS 8.0 GM Seed
+- Mac Safari 600 -> Mac Book Pro + WebKit 6.0.x nightly
+- Mac Chrome 39 ->  Mac Book Pro + Chrome canary 39 (64 bit)
+- Android Chrome 37 -> Nexus 7 (2012) Chrome for Android 37
+
+- YES -> `[loadAudio]` を押下後にしばらくすると画面が緑になり、`[playAudio]`で再生が始まる
+- 空白 -> `[loadAudio]` を押下しても変化がなく、`[playAudio]`で再生も始まらない
+- FUZZY -> `[loadAudio]` を押下しても変化が見られないが、`[playAudio]`で突然再生が始まる。canplay や progress イベントが規定どおりに発生しない
 
 ## 雑感
 
@@ -41,7 +51,8 @@ http://uupaa.net/issues/3/ の結果
     - iOS デバイスは `<audio>` の実装が変化している
 - Web Audio API は、Blob または ArrayBuffer の両方で利用可能 (iOS 6.x を除く)
 - iPhone 3GS は 256RAM のため、Web Audio は使わないほうがよい(複数ファイルを扱うとメモリ不足で落ちることも)
-
+- Mac 上で確認すると、全てのシチュエーションで再生できてしまうが、モバイルデバイスでは再生されずドハマりする
+    - Audio 周りの実装は、必ず実機を用意し実際の動作を確認しながら行うこと
 
 ```html
 <!DOCTYPE html><html><head><title>test</title>
