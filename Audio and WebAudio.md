@@ -42,9 +42,9 @@ http://uupaa.net/issues/3/ の結果
 - Mac Chrome 39 -  Mac Book Pro + Chrome canary 39 (64 bit)
 - Android Chrome 37 - Nexus 7 (2012) Chrome for Android 37
 
-- YES - `[loadAudio]` ▶ 待つ ▶  `[playAudio]` で再生が始まる
-- 空白 - `[loadAudio]` ▶ 変化がない ▶ `[playAudio]` で再生も始まらない
-- FUZZY - `[loadAudio]` ▶ 変化がない ▶ `[playAudio]` で突然再生が始まる
+- YES - `[loadAudio]` ▶ 待つ ▶ 緑になる ▶  `[playAudio]` で再生が始まる
+- 空白 - `[loadAudio]` ▶ 待つ ▶ 変化がない ▶ `[playAudio]` で再生も始まらない
+- FUZZY - `[loadAudio]` ▶ 待つ ▶ 変化がない ▶ `[playAudio]` で突然再生が始まる
     canplay や progress イベントが信用できない
 
 ## 雑感
