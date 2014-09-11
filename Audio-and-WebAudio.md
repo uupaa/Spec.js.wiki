@@ -8,6 +8,8 @@
 
 MBP に簡易な Web サーバを設置しアクセスした結果(ストリーミングなし)
 
+操作方法: `loadAudio` ▶ 画面が緑になるまで待つ ▶ `playAudio` の順にクリックする
+
 |                   | 1   | 2   | 3     | 4   | 5   |
 |-------------------|-----|-----|-------|-----|-----|
 | iOS 6.1           |     |     |       | YES |     |
@@ -40,9 +42,10 @@ http://uupaa.net/issues/3/ の結果
 - Mac Chrome 39 ->  Mac Book Pro + Chrome canary 39 (64 bit)
 - Android Chrome 37 -> Nexus 7 (2012) Chrome for Android 37
 
-- YES -> `[loadAudio]` を押下後にしばらくすると画面が緑になり、`[playAudio]`で再生が始まる
-- 空白 -> `[loadAudio]` を押下しても変化がなく、`[playAudio]`で再生も始まらない
-- FUZZY -> `[loadAudio]` を押下しても変化が見られないが、`[playAudio]`で突然再生が始まる。canplay や progress イベントが規定どおりに発生しない
+- YES -> `[loadAudio]` ▶ 待つ ▶  `[playAudio]` で再生が始まる
+- 空白 -> `[loadAudio]` ▶ 変化がない ▶ `[playAudio]` で再生も始まらない
+- FUZZY -> `[loadAudio]` ▶ 変化がない ▶ `[playAudio]` で突然再生が始まる
+    canplay や progress イベントが信用できない
 
 ## 雑感
 
