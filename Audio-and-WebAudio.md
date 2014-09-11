@@ -4,21 +4,6 @@
 4. WebAudio(arraybuffer)
 5. WebAudio(blob)
 
-## Local audio file access
-
-MBP に簡易な Web サーバを設置しアクセスした結果(ストリーミングなし)
-
-操作方法: `loadAudio` ▶ 画面が緑になるまで待つ ▶ `playAudio` の順にクリックする
-
-|                   | 1   | 2   | 3     | 4   | 5   |
-|-------------------|-----|-----|-------|-----|-----|
-| iOS 6.1           |     |     |       | YES |     |
-| iOS 7.1           |     |     |       | YES | YES |
-| iOS sim           |     |     |       | YES | YES |
-| iOS 8.0           |     | YES | YES   | YES | YES |
-| Mac Safari 600    |     |     |       | YES | YES |
-| Mac Chrome 39     | YES | YES | YES   | YES | YES |
-| Android Chrome 37 | YES |     | FUZZY | YES | YES |
 
 ## Remote audio file access
 
@@ -31,6 +16,22 @@ http://uupaa.net/issues/3/ の結果
 | iOS sim           | YES |     |       | YES | YES |
 | iOS 8.0           | YES |     |       | YES | YES |
 | Mac Safari 600    | YES |     |       | YES | YES |
+| Mac Chrome 39     | YES | YES | YES   | YES | YES |
+| Android Chrome 37 | YES |     | FUZZY | YES | YES |
+
+## Local audio file access
+
+MBP に簡素な Web サーバを設置し http://uupaa.net/issues/3/ と同じテストを行った結果
+
+操作方法: `loadAudio` ▶ 画面が緑になるまで待つ ▶ `playAudio` の順にクリックする
+
+|                   | 1   | 2   | 3     | 4   | 5   |
+|-------------------|-----|-----|-------|-----|-----|
+| iOS 6.1           |     |     |       | YES |     |
+| iOS 7.1           |     |     |       | YES | YES |
+| iOS sim           |     |     |       | YES | YES |
+| iOS 8.0           |     | YES | YES   | YES | YES |
+| Mac Safari 600    |     |     |       | YES | YES |
 | Mac Chrome 39     | YES | YES | YES   | YES | YES |
 | Android Chrome 37 | YES |     | FUZZY | YES | YES |
 
