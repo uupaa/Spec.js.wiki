@@ -160,7 +160,6 @@ function _downloaded(n) {
             webAudioContext.decodeAudioData(data, function(decodedBuffer) {
                 target.sound.buffer = decodedBuffer;
                 _ready();
-                //_playWebAudio(n);
             });
         } else if (data instanceof Blob) {
             var reader = new FileReader();
@@ -168,7 +167,6 @@ function _downloaded(n) {
                 webAudioContext.decodeAudioData(reader.result, function(decodedBuffer) {
                     target.sound.buffer = decodedBuffer;
                     _ready();
-                    //_playWebAudio(n);
                 });
             };
             reader.readAsArrayBuffer(data);
@@ -206,7 +204,7 @@ function playAudio(n) {
         if (target.sound.source.start) {
             target.sound.source.start(0);
         } else {
-            target.sound.source.noteOn(0);
+            target.sound.source.noteOn(0); // [iOS 6.x]
         }
     }
 }
@@ -223,7 +221,7 @@ function stopAudio(n) {
             if (target.sound.source.stop) {
                 target.sound.source.stop(0);
             } else {
-                target.sound.source.noteOff(0);
+                target.sound.source.noteOff(0); // [iOS 6.x]
             }
             target.sound.source = null;
         }
@@ -234,9 +232,6 @@ var lime = 80;
 function _ready() {
     lime += 32;
     document.body.style.cssText = "background-color: rgb(0, " + lime + ", 0)";
-}
-function _error() {
-    document.body.style.cssText = "background-color: red";
 }
 
 </script>
