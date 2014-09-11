@@ -15,7 +15,7 @@ http://uupaa.net/issues/3/ の結果
 | iOS 7.1           | YES |     |       | YES | YES |
 | iOS sim           | YES |     |       | YES | YES |
 | iOS 8.0           | YES |     |       | YES | YES |
-| Mac Safari 600    | YES |     |       | YES | YES |
+| Mac WebKit 6.0.x  | YES |     |       | YES | YES |
 | Mac Chrome 39     | YES | YES | YES   | YES | YES |
 | Android Chrome 37 | YES |     | FUZZY | YES | YES |
 
@@ -31,7 +31,7 @@ MBP に簡素な Web サーバを設置し http://uupaa.net/issues/3/ と同じ�
 | iOS 7.1           |     |     |       | YES | YES |
 | iOS sim           |     |     |       | YES | YES |
 | iOS 8.0           |     | YES | YES   | YES | YES |
-| Mac Safari 600    |     |     |       | YES | YES |
+| Mac WebKit 6.0.x  |     |     |       | YES | YES |
 | Mac Chrome 39     | YES | YES | YES   | YES | YES |
 | Android Chrome 37 | YES |     | FUZZY | YES | YES |
 
@@ -39,7 +39,7 @@ MBP に簡素な Web サーバを設置し http://uupaa.net/issues/3/ と同じ�
 - iOS 7.1 - iPhone 4S iOS 7.1
 - iOS sim - iPhone 7.x simulator
 - iOS 8.0 - iPhone 5 iOS 8.0 GM Seed
-- Mac Safari 600 - Mac Book Pro + WebKit 6.0.x nightly
+- Mac WebKit 6.0.x - Mac Book Pro + WebKit 6.0.x nightly
 - Mac Chrome 39 -  Mac Book Pro + Chrome canary 39 (64 bit)
 - Android Chrome 37 - Nexus 7 (2012) Chrome for Android 37
 
