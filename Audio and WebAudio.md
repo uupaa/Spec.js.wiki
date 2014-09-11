@@ -34,13 +34,13 @@ http://uupaa.net/issues/3/ の結果
 | Mac Chrome 39     | YES | YES | YES   | YES | YES |
 | Android Chrome 37 | YES |     | FUZZY | YES | YES |
 
-- iOS 6.1 -> iPhone 3GS iOS 6.1
-- iOS 7.1 -> iPhone 4S iOS 7.1
-- iOS sim -> iPhone 7.x simulator
-- iOS 8.0 -> iPhone 5 iOS 8.0 GM Seed
-- Mac Safari 600 -> Mac Book Pro + WebKit 6.0.x nightly
-- Mac Chrome 39 ->  Mac Book Pro + Chrome canary 39 (64 bit)
-- Android Chrome 37 -> Nexus 7 (2012) Chrome for Android 37
+- iOS 6.1 - iPhone 3GS iOS 6.1
+- iOS 7.1 - iPhone 4S iOS 7.1
+- iOS sim - iPhone 7.x simulator
+- iOS 8.0 - iPhone 5 iOS 8.0 GM Seed
+- Mac Safari 600 - Mac Book Pro + WebKit 6.0.x nightly
+- Mac Chrome 39 -  Mac Book Pro + Chrome canary 39 (64 bit)
+- Android Chrome 37 - Nexus 7 (2012) Chrome for Android 37
 
 - YES -> `[loadAudio]` ▶ 待つ ▶  `[playAudio]` で再生が始まる
 - 空白 -> `[loadAudio]` ▶ 変化がない ▶ `[playAudio]` で再生も始まらない
