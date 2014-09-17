@@ -125,6 +125,6 @@ WebKit の Changeset から読み取れる情報を元に構成されており�
 | Math functions        | YES       |           |
 | Promises              | YES       |           |
 | const                 | YES       |           |
-| let                   | YES       |           |
+| let                   |           |           |
 | ArrayBuffer.isView    | YES       |           |
 
