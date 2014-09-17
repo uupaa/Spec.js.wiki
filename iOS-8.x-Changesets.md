@@ -128,3 +128,4 @@ WebKit の Changeset から読み取れる情報を元に構成されており�
 | let                   |           |           |
 | ArrayBuffer.isView    | YES       |           |
 
+[ES6 compatibility table](http://kangax.github.io/compat-table/es6/) も参照してください
