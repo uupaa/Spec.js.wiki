@@ -146,7 +146,7 @@ function Spec(env) { // @arg Object = {} - { alt, DISPLAY_DPR, DISPLAY_TOUCH, DI
     this._OS = os;                    // OS name. eg: "Android", "iOS", "WPhone", "Windows", "Mac", "Firefox", "Fire", "Game"
     this._OS_VERSION = osVer;         // Detected OS version from UserAgent string. format "{{Major}},{{Minor}},{{Patch}}"
                                       // Convert to a floating point number are `parseFloat(spec["OS_VERSION"])`
-    this._OS_RELASE_VERSION = "0.0.0";// OS release version. format "{{Major}},{{Minor}},{{Patch}}"
+    this._OS_RELEASE_VERSION="0.0.0"; // OS release version. format "{{Major}},{{Minor}},{{Patch}}"
     this._OS_FINAL_VERSION = "0.0.0"; // OS final version.   format "{{Major}},{{Minor}},{{Patch}}"
     // --- GPU ---
     this._GPU_ID = "";                // GPU ID. eg: "330"
@@ -278,8 +278,7 @@ USER_AGENT から得られた [OS][] と [OS_VERSION][] に応じて、以下の
 | OS        | OS_VERSION | DEVICE_ID(Alternate Device ID) |
 |-----------|------------|---------------------|
 | "iOS"     |            | "iPhone 5s"         |
-| "Android" | 4.3未満    | "XT1058"  (Moto X)  |
-| "Android" | 4.3以上    | "Nexus 5"           |
+| "Android" |            | "Android One"       |
 | "WPhone"  |            | "Lumia 1520"        |
 
 代替ID を利用した場合は、DETECTED が false になります。  
@@ -333,11 +332,11 @@ console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: iPhone5 }).copy()
 
 ```js
 // new Spec(Nexus Ace)
-//      getDeviceID() の値 が "Nexus 5" になり、 getGPUType() や getCPUType() などの値が Nexus 5 のものになります
+//      getDeviceID() の値 が "Android One" になり、 getGPUType() や getCPUType() などの値が Android One のものになります
 //      getDeviceCandidate() の値が ["Nexus Ace"] になり、isDeviceDetected() が false になります
 
 var NexusAce = "Mozilla/5.0 (Linux; Android 4.4; Nexus Ace Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
-console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: NexusAce }).copy(), null, 2 ));
+console.log( JSON.stringify( new Spec({ alt: true, USER_AGENT: NexusAce }).dump(), null, 2 ));
 ```
 
 
