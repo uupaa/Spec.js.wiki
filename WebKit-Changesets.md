@@ -21,14 +21,14 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ## diff
 - iOS 8.0 ▶ 8.0.1 の差分
-    - WebAudio [172816](http://trac.webkit.org/changeset/172816) WebAudio FFT analysis uses incorrect scaling.
-    - Canvas [172871](http://trac.webkit.org/changeset/172871) Google Canvas2D maps are too slow and uncontrollable with Safari with full screen mode.
-    - HTML [172914](http://trac.webkit.org/changeset/172914) Merge r172317 - HTML <sub> and <sup> elements do not work in some 64-bit builds.
-    - Render [172832](http://trac.webkit.org/changeset/172832) overflow:scroll elements should support rubber-banding.
-    - Render [172797](http://trac.webkit.org/changeset/172797) Dashed/dotted borders do not paint.
-    - CSS Selector Lv4 [172833](http://trac.webkit.org/changeset/172833) REGRESSION: CSS not() selector does not work when it appears after or within @supports.
-    - CSS Selector Lv4 [172826](http://trac.webkit.org/changeset/172826) Implement the :placeholder-shown pseudo-class from Selectors Level 4.
-    - Blink [172883](http://trac.webkit.org/changeset/172883) Remove LevelDB.
+    - [WebAudio][webaudio] [172816](http://trac.webkit.org/changeset/172816) WebAudio FFT analysis uses incorrect scaling.
+    - [Canvas][canvas] [172871](http://trac.webkit.org/changeset/172871) Google Canvas2D maps are too slow and uncontrollable with Safari with full screen mode.
+    - [HTML][html] [172914](http://trac.webkit.org/changeset/172914) Merge r172317 - HTML <sub> and <sup> elements do not work in some 64-bit builds.
+    - [Render][render] [172832](http://trac.webkit.org/changeset/172832) overflow:scroll elements should support rubber-banding.
+    - [Render][render] [172797](http://trac.webkit.org/changeset/172797) Dashed/dotted borders do not paint.
+    - [CSS Selector Lv4][css-selector-lv4] [172833](http://trac.webkit.org/changeset/172833) REGRESSION: CSS not() selector does not work when it appears after or within @supports.
+    - [CSS Selector Lv4][css-selector-lv4] [172826](http://trac.webkit.org/changeset/172826) Implement the :placeholder-shown pseudo-class from Selectors Level 4.
+    - [Blink][blink] [172883](http://trac.webkit.org/changeset/172883) Remove LevelDB.
 
 ## Index
 
@@ -72,7 +72,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 - [UI](#ui)
 - [Web Crypto](#web-crypto)
 - [Plugin](#plugin)
-- [Blink/Chromium/Android](#blink-chromium-android)
+- [Blink](#blink), [Chromium](#chromium), [Android](#android)
 - [Web Timing](#web-timing)
 - [Game Pad API](#game-pad-api)
 - [Pointer Lock](#pointer-lock)
@@ -953,7 +953,9 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/168079 [Plugin][Video] Remove ENABLE_PLUGIN_PROXY_FOR_VIDEO
     - http://trac.webkit.org/changeset/167759 [Plugin][Flash][GTK] `wmode='transparent'` for flash plugin doesn't work
 
-### Blink/Chromium/Android
+### Blink
+### Chromium
+### Android
 - latest
     - [172883](http://trac.webkit.org/changeset/172883) Remove LevelDB.
 - WebKit 600.1.4 (iOS 8 相当)
@@ -1061,4 +1063,5 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/148439 Schedule rendering at regular interval (60fps)
     - http://trac.webkit.org/changeset/147470 [Skia] Enable GPU-accelerated Skia path for FEComposite filter.
     - http://trac.webkit.org/changeset/144043 Implement JIT on Windows 64 bits
+
 
