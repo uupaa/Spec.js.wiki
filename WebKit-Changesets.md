@@ -4,8 +4,8 @@
 
 - [Version table](./iOS-and-WebKit-version-table)
 - [Feature define](./iOS-7-and-8-Feature-Define)
-- [iOS 7.x](./iOS-7.x-Changesets)
 - [iOS 8.x](./iOS-8.x-Changesets)
+- [iOS 7.x](./iOS-7.x-Changesets)
 
 # WebKit1(WK1) と WebKit2(WK2) について
 
@@ -17,10 +17,62 @@
 
 iOS 7 以降の changeset です。重複や重要度の低い changeset はスキップしています
 
-<!-- 今 172796 (8/14) まで調査済み -->
+<!-- 今 173253 (9/03) まで調査済み -->
+
+- [JavaScript](#javascript)
+- [ES6](#es6)
+- [Promises](#promises)
+- [ApplicationCache](#applicationcache)
+- [WebStorage](#webstorage)
+- [WebSQL](#websql)
+- [Quota](#quota)
+- [XMLHttpRequest](#xmlhttprequest)
+- [WebSocket](#websocket)
+- [WebWorker](#webworker)
+- [Media/Video/Audio](#media-video-audio)
+- [WebAudio](#webaudio)
+- [Graphics](#graphics)
+- [Canvas](#canvas)
+- [WebGL](#webgl)
+- [HTML](#html)
+- [Render](#render)
+- [CSS Generic](#css-generic)
+- [CSS Selector Lv4](#css-selector-lv4)
+- [CSS JIT](#css-jit)
+- [CSS Multicolumn](#css-multicolumn)
+- [CSS Shapes](#css-shapes)
+- [CSS Regions](#css-regions)
+- [CSS Blending](#css-blending)
+- [CSS Grid Layout](#css-grid-layout)
+- [CSS Custom filter/Shaders](#css-custom-filter-Shaders)
+- [Web Replay](#web-replay)
+- [DOM](#dom)
+- [DOM Event](#dom-event)
+- [Shadow DOM](#shadow-dom)
+- [SVG](#svg)
+- [Font](#font)
+- [Web Animation](#web-animation)
+- [Battery](#Battery)
+- [Vibration](#vibration)
+- [WebView](#webview)
+- [Web Notification](#web-notification)
+- [UI](#ui)
+- [Web Crypto](#web-crypto)
+- [Plugin](#plugin)
+- [Blink/Chromium/Android](#blink-chromium-android)
+- [Web Timing](#web-timing)
+- [Game Pad API](#game-pad-api)
+- [Pointer Lock](#pointer-lock)
+- [Other](#other)
+
+
+
+
+
+
 
 ### JavaScript
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/171323 [JS][TypedArray] new Int32Array(new ArrayBuffer(100), 1, 1) shouldn't throw an error that says "RangeError: Byte offset and length out of range of buffer"
     - http://trac.webkit.org/changeset/170063 [JS] Avoid synchronous layout in window.scrollTo(0,0) when already at (0,0)
     - http://trac.webkit.org/changeset/169316 [JS] Object.prototype.toString() should use cached strings for null/undefined.
@@ -80,7 +132,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/144485 [JS] `getComputedStyle` not implemented for `-webkit-column-rule` shorthand
 
 ### ES6
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170517 [ES6][iOS] iOS 8 beta 2 ES6 'Set' clear() broken.
     - http://trac.webkit.org/changeset/169751 [ES6] In a certain app state, Array.prototype.filter() returns incorrect results
     - http://trac.webkit.org/changeset/169598 [ES6] ArrayIterator should not be exposed in Safari 8
@@ -109,7 +161,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/149159 [ES6] Add support for Math.imul
 
 ### Promises
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/164722 [Promises] ENABLE_PROMISES is improperly specified as ENABLE_PROMISE in Features.pm
     - http://trac.webkit.org/changeset/164396 [Promises] Convert Promise.prototype.catch to be a built-in
     - http://trac.webkit.org/changeset/161365 [Promises] Implement Promise.all()
@@ -121,7 +173,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/154629 [Promises] Add support for Promises
 
 ### ApplicationCache
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/169208 [ApplicationCache][iOS][WK2] Application cache is broken
     - http://trac.webkit.org/changeset/166847 [ApplicationCache] REGRESSION (NetworkProcess): Subresources fail to load from AppCache
     - http://trac.webkit.org/changeset/166844 [ApplicationCache] REGRESSION (r163914): Application cache cannot be used in main frame
@@ -133,7 +185,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/149733 [ApplicationCache] Crash when loading link to audio file. Do not access a null pointer frame.
 
 ### WebStorage
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/171661 [LocalStorage][[WK2] Crash when accessing window.localStorage after calling window.close()
     - http://trac.webkit.org/changeset/170471 [LocalStorage] Don't allow sudden termination while writing to local storage.
     - http://trac.webkit.org/changeset/163212 [LocalStorage] Expose creation and modification times for LocalStorage
@@ -144,7 +196,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/148695 [LocalStorage] Differentiate between creating local storage maps and session storage maps
 
 ### WebSQL
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170303 [WebSQL][Cocoa] No way to grant storage quotas for WebSQL
     - http://trac.webkit.org/changeset/169587 [SQLite] WebKit should adopt journal_mode=wal for all SQLite databases.
 - WebKit 537.51 (iOS 7 相当)
@@ -153,7 +205,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/144006 [WebSQL] Need a more robust WebSQL disk usage computation.
 
 ### Quota
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
 - WebKit 537.51 (iOS 7 相当)
     - http://trac.webkit.org/changeset/146764 [Quota] Support Quota API in Workers.
         - http://trac.webkit.org/browser/trunk/Source/WebCore/Modules/quota/WorkerNavigatorStorageQuota.idl?rev=146764
@@ -161,7 +213,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
         - navigator.webkitTemporaryStorage.queryUsageAndQuota
 
 ### XMLHttpRequest
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170960 [XMLHttpRequest] overrideMimeType() should be able to change encoding in HEADERS RECEIVED state
     - http://trac.webkit.org/changeset/170530 [XMLHttpRequest] open method must uppercase only standard method types.
     - http://trac.webkit.org/changeset/170534 [XMLHttpRequest] XHR should keep attributes on instance.
@@ -178,13 +230,13 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/150938 [XMLHttpRequest] WebKit should expose HSTS APIs to determine whether a host is in the HSTS cache and to reset HSTS policies
 
 ### WebSocket
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
 - WebKit 537.51 (iOS 7 相当)
     - http://trac.webkit.org/changeset/150991 [WebSocket] Fix double hash lookup in WebSocket::connect loop
     - http://trac.webkit.org/changeset/148968 [WebSocket] WebSocket: Return type of send() should be void if hybi-10 protocol is chosen
 
 ### WebWorker
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/167436 [Worker] Add INDEXED_DATABASE_IN_WORKERS
     - http://trac.webkit.org/changeset/156277 [Worker] SharedWorkerProcess code is dead
     - http://trac.webkit.org/changeset/152885 [Worker] WorkerGlobalScope should support onoffline/ononline event handlers
@@ -197,7 +249,8 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/146633 [Worker][Quota][Chromium] Support Quota API in Worker
 
 ### Media/Video/Audio
-- WebKit latest (iOS 8 相当)
+    - [172828](http://trac.webkit.org/changeset/172828) WebkitWebProcess crashing navigating away from ogg video element.
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/172657 [Media] Implement a maximum buffer size for SourceBuffer.
     - http://trac.webkit.org/changeset/171081 [Media][iOS] Some videos play as inline audio-only content.
     - http://trac.webkit.org/changeset/170815 [Media][iOS] Prevent page zoom if it started in the video element
@@ -252,7 +305,9 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/148099 [Media][Video][Audio] Update all float attributes in HTMLMediaElement to double
 
 ### WebAudio
-- WebKit latest (iOS 8 相当)
+- WebKit latest
+    - [172816](http://trac.webkit.org/changeset/172816) WebAudio FFT analysis uses incorrect scaling.
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/167309 [WebAudio] ScriptProcessorNode is garbage collected while still active if unreachable (breaks multiple webaudio test)
     - http://trac.webkit.org/changeset/167131 [WebAudio] "playbackTime" parameter is not present in AudioProcessingEvent Interface as per W3C spec
     - http://trac.webkit.org/changeset/159931 [WebAudio] Fix a crash in the webaudio source provider when the audio track is going away.
@@ -278,8 +333,10 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/144402 [WebAudio] Implement the memory report on IPP FFTFrame on Web Audio
     - http://trac.webkit.org/changeset/144235 [WebAudio] Implement channel up-mixing and down-mixing rules
 
-### Graphics(jpeg/png/gif/webp)
-- WebKit latest (iOS 8 相当)
+### Graphics
+ jpeg/png/gif/webp
+
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/163928 [GIF] animations should be suspended when outside of viewport
 - WebKit 537.51 (iOS 7 相当)
     - http://trac.webkit.org/changeset/150666 [GIF] Animated GIFs don't repaint after TiledCoreAnimationDrawingArea un-suspends painting
@@ -287,7 +344,13 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/147048 [Webp] Add webp image color profile support
 
 ### Canvas
-- WebKit latest (iOS 8 相当)
+- latest
+    - [172871](http://trac.webkit.org/changeset/172871) Google Canvas2D maps are too slow and uncontrollable with Safari with full screen mode.
+        - CanvasアクセラレーションがOFFになる条件が変更。2048px 固定からOSが返すIOSurfaceGetPropertyMaximum の値になった
+        - https://developer.apple.com/library/mac/documentation/Miscellaneous/Reference/IOSurfaceAPI_header_reference/Reference/reference.html#//apple_ref/c/func/IOSurfaceGetPropertyMaximum
+        - http://answers.unity3d.com/questions/563094/mobile-max-texture-size.html
+        - これにより、2048px 以上の Canvas を生成すると GPU を OFF に出来るというワークアラウンドな知識はもはや通用しない
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/172723 [Canvas] Implement CanvasRenderingContext2D [direction](http://www.whatwg.org/specs/web-apps/current-work/multipage/scripting.html#dom-context-2d-direction) attribute
     - http://trac.webkit.org/changeset/172119 [Canvas][iOS] strokeRect does not honor lineJoin.
     - http://trac.webkit.org/changeset/170872 [Canvas][iOS] Turn on accelerated drawing for WebKit2 by default
@@ -324,7 +387,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/143502 [Canvas][Chromium] Add runtime flag for CanvasPath
 
 ### WebGL
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170718 [WebGL] Fix crash when glsl expressions are too complex.
     - http://trac.webkit.org/changeset/170849 [WebGL][iOS] Fix crash with too many nested glsl functions.
     - http://trac.webkit.org/changeset/170295 [WebGL][iOS] Fix video in WebGL.
@@ -374,7 +437,9 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/144535 [WebGL] Support for texImage2D of type HALF_FLOAT_OES with ArrayBufferView.
 
 ### HTML
-- WebKit latest (iOS 8 相当)
+- latest
+    - [172914](http://trac.webkit.org/changeset/172914) Merge r172317 - HTML <sub> and <sup> elements do not work in some 64-bit builds.
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170576 [HTML] Add support for HTMLImageElement's sizes attribute. `<img sizes=...>`
     - http://trac.webkit.org/changeset/169660 [HTML][iOS] Support pasting HTML
     - http://trac.webkit.org/changeset/169637 [HTML] Align srcset parser with recent spec changes
@@ -408,7 +473,10 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/145772 [HTML] `<template>` EOF should unwind the stack of template insertion modes iteratively
 
 ### Render
-- WebKit latest (iOS 8 相当)
+- WebKit latest (iOS 8.x 相当)
+    - [172832](http://trac.webkit.org/changeset/172832) overflow:scroll elements should support rubber-banding.
+    - [172797](http://trac.webkit.org/changeset/172797) Dashed/dotted borders do not paint.
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/172153 [Render] Text-shadow with (0, 0) offset and radius = 0 is ugly.
     - http://trac.webkit.org/changeset/171101 [Render][iOS] Don't progressively re-render tiles while pinch-zooming under memory pressure.
     - http://trac.webkit.org/changeset/170830 [Render][GIF] Don't throttle layer flushes when the main resource is a GIF
@@ -432,8 +500,8 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/151327 [Render] REGRESSION: Lines jump up and down while typing Chinese or Japanese
     - http://trac.webkit.org/changeset/149918 [Render] REGRESSION (r14568http://trac.webkit.org/changeset/1615910): No box shadow rendered on element with positioned child that obscures it
 
-### CSS
-- WebKit latest (iOS 8 相当)
+### CSS Generic
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/172524 [CSS][Text] Add rendering support for the none value of text-justify property.
     - http://trac.webkit.org/changeset/172220 [CSS] Compile scrollbar pseudoclass css selectors.
     - http://trac.webkit.org/changeset/171886 [CSS][Font Loading] Rename document.fontloader to document.fonts
@@ -542,11 +610,14 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/142739 [CSS] Implement css-conditional's CSS.supports(), `@supports`
 
 ### CSS Selector Lv4
-- WebKit latest (iOS 8 相当)
+- WebKit latest
+    - [172833](http://trac.webkit.org/changeset/172833) REGRESSION: CSS not() selector does not work when it appears after or within @supports.
+    - [172826](http://trac.webkit.org/changeset/172826) Implement the :placeholder-shown pseudo-class from Selectors Level 4.
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/172023 [CSS Selector Lv4] Add a flag for the CSS Selectors level 4 implementation
 
 ### CSS JIT
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/172619 [CSS JIT] compile the :empty pseudo class
     - http://trac.webkit.org/changeset/172408 [CSS JIT] support :scope
     - http://trac.webkit.org/changeset/171588 [CSS JIT] Implement Pseudo Element.
@@ -569,8 +640,8 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/166862 [CSS JIT] add support for `:last-child` and `:only-child`
     - http://trac.webkit.org/changeset/166537 [CSS JIT] compile the `:first-child` pseudo class
 
-### Multicolumn
-- WebKit latest (iOS 8 相当)
+### CSS Multicolumn
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/168380 [CSS][Multicolumn] Begin Removal of Old Multi-Column Code.
     - http://trac.webkit.org/changeset/168046 [CSS][Multicolumn] Enable new multi-column mode
     - http://trac.webkit.org/changeset/168024 [CSS][Multicolumn] Region offset not factored in when mapping to local coords
@@ -581,7 +652,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/164649 [CSS][Multicolumn] `-webkit-column-break-inside:avoid` doesn't work
 
 ### CSS Shapes
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/169606 [CSS Shapes] Image lifetime is not properly handled for gradient shapes
     - http://trac.webkit.org/changeset/169604 [CSS Shapes] Fix off by one in creating a RasterShape
     - http://trac.webkit.org/changeset/167518 [CSS Shapes] Add parsing support for gradients
@@ -596,7 +667,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/150904 [CSS Shapes] Support parsing inset-rectangle shapes
 
 ### CSS Regions
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/169639 [CSS Regions] Region box incorrectly overlaps floating box
     - http://trac.webkit.org/changeset/168288 [CSS Regions] Elements with overflow:auto are not painted inside regions when following a float
     - http://trac.webkit.org/changeset/167215 [CSS Regions] Hit testing doesn't work in video
@@ -615,7 +686,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/149168 [CSS Regions] Hit testing is broken for absolutely positioned regions that have overflow: hidden
 
 ### CSS Blending
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/168314 [CSS Blending] Webkit-blend-mode fails for accelerated parent with overflow:hidden
     - http://trac.webkit.org/changeset/168167 [CSS Blending] Remove support for non-separable blend modes from background-blend-mode
     - http://trac.webkit.org/changeset/167796 [CSS Blending] Incomplete body painting when using blend modes.
@@ -631,7 +702,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/151547 [CSS Blending] Gradients don't blend with any of the layers behind.
 
 ### CSS Grid Layout
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/171010 [CSS Grid Layout] Implement justify-self css property
     - http://trac.webkit.org/changeset/170996 [CSS Grid Layout] Update grid-auto-flow to the new syntax
     - http://trac.webkit.org/changeset/170474 [CSS Grid Layout] Properly support for z-index on grid items
@@ -649,7 +720,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/146274 [CSS Grid Layout] Add parsing for `grid-auto-{row|column}`
 
 ### CSS Custom filter/Shaders
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
 - WebKit 537.51 (iOS 7 相当)
     - http://trac.webkit.org/changeset/151784 [CSS Shaders] Add WebCore files for CSS Shaders to CMakeLists.txt
     - http://trac.webkit.org/changeset/151513 [CSS Shaders] Animations and transitions should use validated custom programs
@@ -658,7 +729,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/148581 [CSS Shaders] Add a test with a vertex, fragment shader pair that compiles but don't link
 
 ### Subpixel rendering
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/169620 [Subpixel rendering] border-radius painting falls back to rectangle when the snapped rounded rect becomes non-renderable.
     - http://trac.webkit.org/changeset/169615 [Subpixel rendering] Buttons in default media controls shift vertically when controls fade in or out.
     - http://trac.webkit.org/changeset/169515 [Subpixel rendering] Selection gap produces a pixel line overlap on inline boxes.
@@ -671,7 +742,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/162732 [Subpixel rendering] Make PaintInfo layout unit aware.
 
 ### Web Replay
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/172180 [Web Replay] dispatch timing information should be stored out-of-line in a replay segment.
     - http://trac.webkit.org/changeset/167261 [Web Replay] memoize fallback time values for document.lastModified
     - http://trac.webkit.org/changeset/167174 [Web Replay] code generator should consider enclosing class when computing duplicate type names
@@ -689,7 +760,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/164986 [Web Replay] upstream input storage, capture/replay machinery, and inspector domain
 
 ### DOM
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/167818 [DOM] Crash applying editing commands from iframe onload event
     - http://trac.webkit.org/changeset/162062 [DOM] DocumentFragment should be constructable.
     - http://trac.webkit.org/changeset/158186 [DOM] Text selected with http://trac.webkit.org/changeset/161591 double-click gets unselected after DOM modification
@@ -709,7 +780,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/142701 [DOM][iOS] Enable PAGE_VISIBILITY_API
 
 ### DOM Event
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170808 [DOM Event] input type=range element should only fire change events after committing a value.
     - http://trac.webkit.org/changeset/170629 [DOM Event][iOS][WK2] The long press gesture recognizers should not block the pinch gesture.
     - http://trac.webkit.org/changeset/170622 [DOM Event][iOS][WK2] Improve double-tap-to-scroll on image documents.
@@ -736,7 +807,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/143560 [DOM Event] Mouseup event does not fire on Scroll Bar
 
 ### Shadow DOM
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
 - WebKit 537.51 (iOS 7 相当)
     - http://trac.webkit.org/changeset/150430 [Shadow DOM] Simplify Shadow DOM distribution code
     - http://trac.webkit.org/changeset/150192 [Shadow DOM] Disable the shadow DOM
@@ -745,7 +816,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/142855 [Shadow DOM] Implements a '::distributed()' pseudo element.
 
 ### SVG
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170433 [CSS][Canvas][SVG] Add all blend modes to feBlend. feBlend should support all blend modes from CSS and Canvas
     - http://trac.webkit.org/changeset/169689 [SVG][Subpixel rendering] Mask with transformed text does not render.
     - http://trac.webkit.org/changeset/169591 [SVG] Lists styled with SVG fonts are not rendered as expected
@@ -778,7 +849,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/146515 [SVG] SVG text path referencing parent text infinite loops
 
 ### Font
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/167046 [Font] Remove "System Font" from whitelisted DRT fonts and char width calculations
     - http://trac.webkit.org/changeset/165455 [Font] Add "System Font" to the list of whitelisted DRT fonts
 - WebKit 537.51 (iOS 7 相当)
@@ -786,25 +857,25 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/149698 Support -webkit-system-font on OS X.
     - http://trac.webkit.org/changeset/149102 SVG: Fix viewBox animations on shapes with non-scaling-stroke.
 
-### WebAnimation
-- WebKit latest (iOS 8 相当)
+### Web Animation
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/166535 [WebAnimation] Remove WEB_ANIMATIONS. (Remove this feature flag until we plan to implement).
     - http://trac.webkit.org/changeset/157479 [WebAnimation] Add ENABLE_WEB_ANIMATIONS flag
 
 ### Battery
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
 - WebKit 537.51 (iOS 7 相当)
     - http://trac.webkit.org/changeset/149600 [Battery] Make the WebBatteryManagerProxy a supplement to the WebContext
     - http://trac.webkit.org/changeset/149063 [Battery] API won't return updated battery status until client calls didChangeBatteryStatus
 
 ### Vibration
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
 - WebKit 537.51 (iOS 7 相当)
     - http://trac.webkit.org/changeset/152070 [Vibration] cannot be canceled during pattern vibration.
     - http://trac.webkit.org/changeset/151727 [Vibration] can be canceled even if page visibility status is hidden
 
 ### WebView
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170157 [WebView] No way to handle HTTP Authentication with WKWebView
     - http://trac.webkit.org/changeset/170111 [WebView] Give WKWebView on iOS a mobile user agent
     - http://trac.webkit.org/changeset/164618 Add WebViewGroup
@@ -814,7 +885,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/149207 Layer-backed WebViews don't repaint content outside the visible area
 
 ### Web Notification
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
 - WebKit 537.51 (iOS 7 相当)
     - http://trac.webkit.org/changeset/147979 [WebNotification][Chromium] Remove HTML Notification.
         - http://trac.webkit.org/browser/trunk/Source/WebCore/Modules/notifications/NotificationCenter.idl
@@ -823,7 +894,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
             - requestPermission
 
 ### UI
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - iOS 8 β1 ではアドレスバーにIPアドレスを直接入力可能になりました
         - iOS 6 では正しく機能していたのですが、iOS 7 では http://192.168.1.1 の形で入力しないとアクセスできませんでした
     - http://trac.webkit.org/changeset/169245 [iOS][WK2] Add support for minimal-ui viewports
@@ -844,8 +915,8 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/152198 [UI] An element with -webkit-user-select: all should be selected on single click
     - http://trac.webkit.org/changeset/148508 [UI] REGRESSION(r148128): window.resizeTo doesn't work from Safari address bar.
 
-### WebCrypto
-- WebKit latest (iOS 8 相当)
+### Web Crypto
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/163025 [WebCrypto] Add a WebCrypto test to verify that BigInteger allows for leading zeroes
     - http://trac.webkit.org/changeset/160455 [WebCrypto] keys should support structured clone
     - http://trac.webkit.org/changeset/159966 [WebCrypto] Support WebCrypto AES-KW
@@ -863,14 +934,16 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/158485 [WebCrypto] Add WebCrypto AES-CBC
 
 ### Plugin
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/169724 Flash video controls hit-test incorrectly after changing topContentInset
     - http://trac.webkit.org/changeset/169618 [Plugin][Mac][Silverlight] Tweak plug-in sandbox profiles
     - http://trac.webkit.org/changeset/168079 [Plugin][Video] Remove ENABLE_PLUGIN_PROXY_FOR_VIDEO
     - http://trac.webkit.org/changeset/167759 [Plugin][Flash][GTK] `wmode='transparent'` for flash plugin doesn't work
 
 ### Blink/Chromium/Android
-- WebKit latest (iOS 8 相当)
+- latest
+    - [172883](http://trac.webkit.org/changeset/172883) Remove LevelDB.
+- WebKit 600.1.4 (iOS 8 相当)
 - WebKit 537.51 (iOS 7 相当)
     - http://trac.webkit.org/changeset/167760 [Blink][Chromiun] Remove screenColorProfile(). Only chromium used screenColorProfile() since [r120789](http://trac.webkit.org/changeset/120789).
     - http://trac.webkit.org/changeset/149270 [Blink][Chromium] Remove Chromium code from Tools/BuildSlaveSupport
@@ -880,13 +953,13 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/143735 [Blink][Android] Add support for emulating legacy Android WebView 'setInitialScale' method
 
 ### Web Timing
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/169641 [Web Timing] WebTiming information not shown in the inspector
     - http://trac.webkit.org/changeset/169082 [Web Timing] Collect web timing data on iOS.
     - http://trac.webkit.org/changeset/167377 [Web Timing] Add WEB_TIMING support
 
 ### Game Pad API
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170957 [Game Pad] Fire connected/disconnected events for Gamepads.
     - http://trac.webkit.org/changeset/170911 [Game Pad] DOMWindows should register themselves with the GamepadManager when they have event listeners
     - http://trac.webkit.org/changeset/170553 [Game Pad] The user pressing a button on a gamepad should cause gamepads to become visible to all NavigatorGamepads.
@@ -899,14 +972,16 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/170314 [Game Pad] Add skeleton code for updated Gamepad API
 
 ### Pointer Lock
-- WebKit latest (iOS 8 相当)
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170897 [Pointer Lock] Remove webkit prefix from pointer lock tests.
     - http://trac.webkit.org/changeset/170648 [Pointer Lock][iOS] Compile fix with pointer lock enabled.
     - http://trac.webkit.org/changeset/170585 [Pointer Lock] Remove webkit prefix from pointer lock.
     - http://trac.webkit.org/changeset/170585 [Pointer Lock] Remove webkit prefix from pointer lock.
 
 ### Other
-- WebKit latest (iOS 8 相当)
+- laterst
+    - [172989](http://trac.webkit.org/changeset/172989) FileReader cannot read files selected with `<input type="file">` in iOS 8
+- WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/172758 Remove ENABLE(SUBPIXEL_LAYOUT).
     - http://trac.webkit.org/changeset/172548 Enable CSS_SCROLL_SNAP for iOS
     - http://trac.webkit.org/changeset/172194 ENABLE_CSS_TRANSFORMS_ANIMATIONS_UNPREFIXED is not used anywhere. Remove it.
@@ -973,6 +1048,3 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/148439 Schedule rendering at regular interval (60fps)
     - http://trac.webkit.org/changeset/147470 [Skia] Enable GPU-accelerated Skia path for FEComposite filter.
     - http://trac.webkit.org/changeset/144043 Implement JIT on Windows 64 bits
-
-
-
