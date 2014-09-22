@@ -26,6 +26,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - [Canvas](#canvas)
         - [172871](http://trac.webkit.org/changeset/172871) Google Canvas2D maps are too slow and uncontrollable with Safari with full screen mode.
     - [HTML](#html)
+        - [172989](http://trac.webkit.org/changeset/172989) FileReader cannot read files selected with `<input type="file">` in iOS 8
         - [172914](http://trac.webkit.org/changeset/172914) Merge r172317 - HTML `<sub>` and `<sup>` elements do not work in some 64-bit builds.
     - [Render](#render)
         - [172832](http://trac.webkit.org/changeset/172832) overflow:scroll elements should support rubber-banding.
@@ -457,6 +458,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ### HTML
 - latest
+    - [172989](http://trac.webkit.org/changeset/172989) FileReader cannot read files selected with `<input type="file">` in iOS 8
     - [172914](http://trac.webkit.org/changeset/172914) Merge r172317 - HTML `<sub>` and `<sup>` elements do not work in some 64-bit builds.
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170576 [HTML] Add support for HTMLImageElement's sizes attribute. `<img sizes=...>`
@@ -1000,8 +1002,6 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/170585 [Pointer Lock] Remove webkit prefix from pointer lock.
 
 ### Other
-- laterst
-    - [172989](http://trac.webkit.org/changeset/172989) FileReader cannot read files selected with `<input type="file">` in iOS 8
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/172758 Remove ENABLE(SUBPIXEL_LAYOUT).
     - http://trac.webkit.org/changeset/172548 Enable CSS_SCROLL_SNAP for iOS
