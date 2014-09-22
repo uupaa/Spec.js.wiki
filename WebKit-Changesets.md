@@ -26,7 +26,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - [Canvas](#canvas)
         - [172871](http://trac.webkit.org/changeset/172871) Google Canvas2D maps are too slow and uncontrollable with Safari with full screen mode.
     - [HTML](#html)
-        - [172914](http://trac.webkit.org/changeset/172914) Merge r172317 - HTML <sub> and <sup> elements do not work in some 64-bit builds.
+        - [172914](http://trac.webkit.org/changeset/172914) Merge r172317 - HTML `<sub>` and `<sup>` elements do not work in some 64-bit builds.
     - [Render](#render)
         - [172832](http://trac.webkit.org/changeset/172832) overflow:scroll elements should support rubber-banding.
         - [172797](http://trac.webkit.org/changeset/172797) Dashed/dotted borders do not paint.
@@ -457,7 +457,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ### HTML
 - latest
-    - [172914](http://trac.webkit.org/changeset/172914) Merge r172317 - HTML <sub> and <sup> elements do not work in some 64-bit builds.
+    - [172914](http://trac.webkit.org/changeset/172914) Merge r172317 - HTML `<sub>` and `<sup>` elements do not work in some 64-bit builds.
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170576 [HTML] Add support for HTMLImageElement's sizes attribute. `<img sizes=...>`
     - http://trac.webkit.org/changeset/169660 [HTML][iOS] Support pasting HTML
