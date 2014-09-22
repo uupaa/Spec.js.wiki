@@ -21,14 +21,14 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ## diff
 - iOS 8.0 ▶ 8.0.1 の差分
-    - [WebAudio][webaudio] [172816](http://trac.webkit.org/changeset/172816) WebAudio FFT analysis uses incorrect scaling.
-    - [Canvas][canvas] [172871](http://trac.webkit.org/changeset/172871) Google Canvas2D maps are too slow and uncontrollable with Safari with full screen mode.
-    - [HTML][html] [172914](http://trac.webkit.org/changeset/172914) Merge r172317 - HTML <sub> and <sup> elements do not work in some 64-bit builds.
-    - [Render][render] [172832](http://trac.webkit.org/changeset/172832) overflow:scroll elements should support rubber-banding.
-    - [Render][render] [172797](http://trac.webkit.org/changeset/172797) Dashed/dotted borders do not paint.
-    - [CSS Selector Lv4][css-selector-lv4] [172833](http://trac.webkit.org/changeset/172833) REGRESSION: CSS not() selector does not work when it appears after or within @supports.
-    - [CSS Selector Lv4][css-selector-lv4] [172826](http://trac.webkit.org/changeset/172826) Implement the :placeholder-shown pseudo-class from Selectors Level 4.
-    - [Blink][blink] [172883](http://trac.webkit.org/changeset/172883) Remove LevelDB.
+    - [WebAudio](#webaudio) [172816](http://trac.webkit.org/changeset/172816) WebAudio FFT analysis uses incorrect scaling.
+    - [Canvas](#canvas) [172871](http://trac.webkit.org/changeset/172871) Google Canvas2D maps are too slow and uncontrollable with Safari with full screen mode.
+    - [HTML](#html) [172914](http://trac.webkit.org/changeset/172914) Merge r172317 - HTML <sub> and <sup> elements do not work in some 64-bit builds.
+    - [Render](#render) [172832](http://trac.webkit.org/changeset/172832) overflow:scroll elements should support rubber-banding.
+    - [Render](#render) [172797](http://trac.webkit.org/changeset/172797) Dashed/dotted borders do not paint.
+    - [CSS Selector Lv4](#css-selector-lv4) [172833](http://trac.webkit.org/changeset/172833) REGRESSION: CSS not() selector does not work when it appears after or within @supports.
+    - [CSS Selector Lv4](#css-selector-lv4) [172826](http://trac.webkit.org/changeset/172826) Implement the :placeholder-shown pseudo-class from Selectors Level 4.
+    - [Blink](#blink) [172883](http://trac.webkit.org/changeset/172883) Remove LevelDB.
 
 ## Index
 
