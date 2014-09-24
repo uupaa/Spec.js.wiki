@@ -17,11 +17,26 @@
 
 iOS 7 以降の changeset です。重複や重要度の低い changeset はスキップしています
 
-<!-- 今 173686 (9/16) まで調査済み -->
+<!-- 今 173930 (9/24) まで調査済み -->
 
 ## diff
-- iOS 8.0 ▶ 8.0.1 の差分
+- iOS 8.0 ▶ 8.0.2 の差分
+    - [JavaScript](#javascirpt)
+        - [173851](http://trac.webkit.org/changeset/173851) [Cocoa] Add UI delegate callback when window.close() is called
+        - [173839](http://trac.webkit.org/changeset/173839) Simple ES6 feature: Number constructor extras.
+            - Number.EPSILON
+            - Number.MAX_SAFE_INTEGER
+            - Number.MIN_SAFE_INTEGER
+            - Number.isFinite
+            - Number.isInteger
+            - Number.parseFloat
+            - Number.parseInt
+        - [173761](http://trac.webkit.org/changeset/173761) Simple ES6 feature:String prototype additions.
+            - String#startWith
+            - String#endWith
+            - String#contains
     - [WebGL](#webgl)
+        - [173776](http://trac.webkit.org/changeset/173776) Multithreaded WebGL is a bad idea - remove it.
         - [173323](http://trac.webkit.org/changeset/173323) Increase number of maximum active WebGL contexts.
     - [IndexedDB](#indexeddb)
         - [173324](http://trac.webkit.org/changeset/173324) IDB version changed events should have a valid eventType().
@@ -38,7 +53,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - [CSS](#css-generic)
         - [173572](http://trac.webkit.org/changeset/173572) Unprefix the flexbox CSS properties.
         - [173294](http://trac.webkit.org/changeset/173294) CSS filter on a compositing layer should not cause unncessary backing store allocation.
-    - [CSS Selector Lv4](#css-selector-lv4)
+    - [CSS Selector](#css-selector)
         - [173328](http://trac.webkit.org/changeset/173328) Update the current matching of :read-only and :read-write to the latest spec.
         - [172833](http://trac.webkit.org/changeset/172833) REGRESSION: CSS not() selector does not work when it appears after or within @supports.
         - [172826](http://trac.webkit.org/changeset/172826) Implement the :placeholder-shown pseudo-class from Selectors Level 4.
@@ -48,6 +63,10 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
         - [172883](http://trac.webkit.org/changeset/172883) Remove LevelDB.
     - [XMLHttpRequest](#xmlhttprequest)
         - [173254](http://trac.webkit.org/changeset/173254) XMLHttpRequest always defaults Content-Type to application/xml, while it should depend on data type
+    - [WebSotcket](#websocket)
+        - [173848](http://trac.webkit.org/changeset/173848) WebSocket crash when a connection is closed from server side.
+    - [Other](#other)
+        - [173651](http://trac.webkit.org/changeset/173651) Add [Wayland](http://ja.wikipedia.org/wiki/Wayland)Display.
 
 ## Index
 
@@ -69,7 +88,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 - [HTML](#html)
 - [Render](#render)
 - [CSS Generic](#css-generic)
-- [CSS Selector Lv4](#css-selector-lv4)
+- [CSS Selector](#css-selector)
 - [CSS JIT](#css-jit)
 - [CSS Multicolumn](#css-multicolumn)
 - [CSS Shapes](#css-shapes)
@@ -104,6 +123,20 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 
 ### JavaScript
+- latest
+    - [173851](http://trac.webkit.org/changeset/173851) [Cocoa] Add UI delegate callback when window.close() is called
+    - [173839](http://trac.webkit.org/changeset/173839) Simple ES6 feature: Number constructor extras.
+        - Number.EPSILON
+        - Number.MAX_SAFE_INTEGER
+        - Number.MIN_SAFE_INTEGER
+        - Number.isFinite
+        - Number.isInteger
+        - Number.parseFloat
+        - Number.parseInt
+    - [173761](http://trac.webkit.org/changeset/173761) Simple ES6 feature:String prototype additions.
+        - String#startWith
+        - String#endWith
+        - String#contains
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/171323 [JS][TypedArray] new Int32Array(new ArrayBuffer(100), 1, 1) shouldn't throw an error that says "RangeError: Byte offset and length out of range of buffer"
     - http://trac.webkit.org/changeset/170063 [JS] Avoid synchronous layout in window.scrollTo(0,0) when already at (0,0)
@@ -273,10 +306,12 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/150938 [XMLHttpRequest] WebKit should expose HSTS APIs to determine whether a host is in the HSTS cache and to reset HSTS policies
 
 ### WebSocket
+- latest
+    - [173848](http://trac.webkit.org/changeset/173848) WebSocket crash when a connection is closed from server side.
 - WebKit 600.1.4 (iOS 8 相当)
 - WebKit 537.51 (iOS 7 相当)
-    - http://trac.webkit.org/changeset/150991 [WebSocket] Fix double hash lookup in WebSocket::connect loop
-    - http://trac.webkit.org/changeset/148968 [WebSocket] WebSocket: Return type of send() should be void if hybi-10 protocol is chosen
+    - [150991](http://trac.webkit.org/changeset/150991) Fix double hash lookup in WebSocket::connect loop
+    - [148968](http://trac.webkit.org/changeset/148968) Return type of send() should be void if hybi-10 protocol is chosen
 
 ### WebWorkers
 - WebKit 600.1.4 (iOS 8 相当)
@@ -378,7 +413,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/144235 [WebAudio] Implement channel up-mixing and down-mixing rules
 
 ### Graphics
- jpeg/png/gif/webp
+jpeg/png/gif/webp
 
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/163928 [GIF] animations should be suspended when outside of viewport
@@ -389,6 +424,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ### Canvas
 - latest
+    - [173709](http://trac.webkit.org/changeset/173709) Unreviewed. Use a power-of-2 image size instead so that WebGL tests won’t complain.
     - [173591](http://trac.webkit.org/changeset/173591) CanvasRenderingContext2D should update the computed style while setting the font.
     - [172871](http://trac.webkit.org/changeset/172871) Google Canvas2D maps are too slow and uncontrollable with Safari with full screen mode.
         - CanvasアクセラレーションがOFFになる条件が変更。2048px 固定からOSが返すIOSurfaceGetPropertyMaximum の値になった
@@ -433,6 +469,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ### WebGL
 - latest
+    - [173776](http://trac.webkit.org/changeset/173776) Multithreaded WebGL is a bad idea - remove it.
     - [173323](http://trac.webkit.org/changeset/173323) Increase number of maximum active WebGL contexts.
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170718 [WebGL] Fix crash when glsl expressions are too complex.
@@ -522,6 +559,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ### Render
 - WebKit latest (iOS 8.x 相当)
+    - [173741](http://trac.webkit.org/changeset/173741) Improve fullscreen video rotation animation.
     - [172832](http://trac.webkit.org/changeset/172832) overflow:scroll elements should support rubber-banding.
     - [172797](http://trac.webkit.org/changeset/172797) Dashed/dotted borders do not paint.
 - WebKit 600.1.4 (iOS 8 相当)
@@ -661,13 +699,14 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/142904 [CSS] Support the `ch` unit from css3-values
     - http://trac.webkit.org/changeset/142739 [CSS] Implement css-conditional's CSS.supports(), `@supports`
 
-### CSS Selector Lv4
+### CSS Selector
 - latest
+    - [173698](http://trac.webkit.org/changeset/173698) Add parsing for :nth-child(An+B of selector).
     - [173328](http://trac.webkit.org/changeset/173328) Update the current matching of :read-only and :read-write to the latest spec.
     - [172833](http://trac.webkit.org/changeset/172833) REGRESSION: CSS not() selector does not work when it appears after or within @supports.
     - [172826](http://trac.webkit.org/changeset/172826) Implement the :placeholder-shown pseudo-class from Selectors Level 4.
 - WebKit 600.1.4 (iOS 8 相当)
-    - http://trac.webkit.org/changeset/172023 [CSS Selector Lv4] Add a flag for the CSS Selectors level 4 implementation
+    - [172023](http://trac.webkit.org/changeset/172023) Add a flag for the CSS Selectors level 4 implementation
 
 ### CSS JIT
 - WebKit 600.1.4 (iOS 8 相当)
@@ -813,6 +852,8 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/164986 [Web Replay] upstream input storage, capture/replay machinery, and inspector domain
 
 ### DOM
+- latest
+    - [173694](http://trac.webkit.org/changeset/173694) DOM timer throttling for hidden plugins.
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/167818 [DOM] Crash applying editing commands from iframe onload event
     - http://trac.webkit.org/changeset/162062 [DOM] DocumentFragment should be constructable.
@@ -1037,6 +1078,8 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/170585 [Pointer Lock] Remove webkit prefix from pointer lock.
 
 ### Other
+- latest
+    - [173651](http://trac.webkit.org/changeset/173651) Add [Wayland](http://ja.wikipedia.org/wiki/Wayland)Display.
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/172758 Remove ENABLE(SUBPIXEL_LAYOUT).
     - http://trac.webkit.org/changeset/172548 Enable CSS_SCROLL_SNAP for iOS
