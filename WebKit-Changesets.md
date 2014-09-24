@@ -17,10 +17,14 @@
 
 iOS 7 以降の changeset です。重複や重要度の低い changeset はスキップしています
 
-<!-- 今 173253 (9/03) まで調査済み -->
+<!-- 今 173686 (9/16) まで調査済み -->
 
 ## diff
 - iOS 8.0 ▶ 8.0.1 の差分
+    - [WebGL](#webgl)
+        - [173323](http://trac.webkit.org/changeset/173323) Increase number of maximum active WebGL contexts.
+    - [IndexedDB](#indexeddb)
+        - [173324](http://trac.webkit.org/changeset/173324) IDB version changed events should have a valid eventType().
     - [WebAudio](#webaudio)
         - [172816](http://trac.webkit.org/changeset/172816) WebAudio FFT analysis uses incorrect scaling.
     - [Canvas](#canvas)
@@ -31,11 +35,19 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - [Render](#render)
         - [172832](http://trac.webkit.org/changeset/172832) overflow:scroll elements should support rubber-banding.
         - [172797](http://trac.webkit.org/changeset/172797) Dashed/dotted borders do not paint.
+    - [CSS](#css-generic)
+        - [173572](http://trac.webkit.org/changeset/173572) Unprefix the flexbox CSS properties.
+        - [173294](http://trac.webkit.org/changeset/173294) CSS filter on a compositing layer should not cause unncessary backing store allocation.
     - [CSS Selector Lv4](#css-selector-lv4)
+        - [173328](http://trac.webkit.org/changeset/173328) Update the current matching of :read-only and :read-write to the latest spec.
         - [172833](http://trac.webkit.org/changeset/172833) REGRESSION: CSS not() selector does not work when it appears after or within @supports.
         - [172826](http://trac.webkit.org/changeset/172826) Implement the :placeholder-shown pseudo-class from Selectors Level 4.
+    - [Promise](#promise)
+        - [173681](http://trac.webkit.org/changeset/173681) Drop Promise.cast.
     - [Blink](#blink)
         - [172883](http://trac.webkit.org/changeset/172883) Remove LevelDB.
+    - [XMLHttpRequest](#xmlhttprequest)
+        - [173254](http://trac.webkit.org/changeset/173254) XMLHttpRequest always defaults Content-Type to application/xml, while it should depend on data type
 
 ## Index
 
@@ -181,6 +193,8 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/149159 [ES6] Add support for Math.imul
 
 ### Promises
+- latest
+    - [173681](http://trac.webkit.org/changeset/173681) Drop Promise.cast.
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/164722 [Promises] ENABLE_PROMISES is improperly specified as ENABLE_PROMISE in Features.pm
     - http://trac.webkit.org/changeset/164396 [Promises] Convert Promise.prototype.catch to be a built-in
@@ -193,6 +207,8 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/154629 [Promises] Add support for Promises
 
 ### ApplicationCache
+- latest
+    - [173419](http://trac.webkit.org/changeset/173419) Application Cache Storage: failed to execute statement "DELETE FROM CacheGroups" error "no such table: CacheGroups".
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/169208 [ApplicationCache][iOS][WK2] Application cache is broken
     - http://trac.webkit.org/changeset/166847 [ApplicationCache] REGRESSION (NetworkProcess): Subresources fail to load from AppCache
@@ -215,6 +231,10 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/148716 [LocalStorage] Dispatch local storage events
     - http://trac.webkit.org/changeset/148695 [LocalStorage] Differentiate between creating local storage maps and session storage maps
 
+### IndexedDB
+- latest
+    - [173324](http://trac.webkit.org/changeset/173324) IDB version changed events should have a valid eventType().
+
 ### WebSQL
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170303 [WebSQL][Cocoa] No way to grant storage quotas for WebSQL
@@ -224,7 +244,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/144760 [WebSQL] Improve robustness of WebSQL quota management.
     - http://trac.webkit.org/changeset/144006 [WebSQL] Need a more robust WebSQL disk usage computation.
 
-### Quota
+### Disk Quota
 - WebKit 600.1.4 (iOS 8 相当)
 - WebKit 537.51 (iOS 7 相当)
     - http://trac.webkit.org/changeset/146764 [Quota] Support Quota API in Workers.
@@ -233,6 +253,9 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
         - navigator.webkitTemporaryStorage.queryUsageAndQuota
 
 ### XMLHttpRequest
+- latest
+    - [173552](http://trac.webkit.org/changeset/173552) The overrideMimeType in XMLHttpRequest should throw the exception.
+    - [173254](http://trac.webkit.org/changeset/173254) XMLHttpRequest always defaults Content-Type to application/xml, while it should depend on data type
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170960 [XMLHttpRequest] overrideMimeType() should be able to change encoding in HEADERS RECEIVED state
     - http://trac.webkit.org/changeset/170530 [XMLHttpRequest] open method must uppercase only standard method types.
@@ -255,7 +278,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/150991 [WebSocket] Fix double hash lookup in WebSocket::connect loop
     - http://trac.webkit.org/changeset/148968 [WebSocket] WebSocket: Return type of send() should be void if hybi-10 protocol is chosen
 
-### WebWorker
+### WebWorkers
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/167436 [Worker] Add INDEXED_DATABASE_IN_WORKERS
     - http://trac.webkit.org/changeset/156277 [Worker] SharedWorkerProcess code is dead
@@ -269,6 +292,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/146633 [Worker][Quota][Chromium] Support Quota API in Worker
 
 ### Media/Video/Audio
+- latest
     - [172828](http://trac.webkit.org/changeset/172828) WebkitWebProcess crashing navigating away from ogg video element.
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/172657 [Media] Implement a maximum buffer size for SourceBuffer.
@@ -365,6 +389,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ### Canvas
 - latest
+    - [173591](http://trac.webkit.org/changeset/173591) CanvasRenderingContext2D should update the computed style while setting the font.
     - [172871](http://trac.webkit.org/changeset/172871) Google Canvas2D maps are too slow and uncontrollable with Safari with full screen mode.
         - CanvasアクセラレーションがOFFになる条件が変更。2048px 固定からOSが返すIOSurfaceGetPropertyMaximum の値になった
         - https://developer.apple.com/library/mac/documentation/Miscellaneous/Reference/IOSurfaceAPI_header_reference/Reference/reference.html#//apple_ref/c/func/IOSurfaceGetPropertyMaximum
@@ -407,6 +432,8 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/143502 [Canvas][Chromium] Add runtime flag for CanvasPath
 
 ### WebGL
+- latest
+    - [173323](http://trac.webkit.org/changeset/173323) Increase number of maximum active WebGL contexts.
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/170718 [WebGL] Fix crash when glsl expressions are too complex.
     - http://trac.webkit.org/changeset/170849 [WebGL][iOS] Fix crash with too many nested glsl functions.
@@ -522,6 +549,10 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/149918 [Render] REGRESSION (r14568http://trac.webkit.org/changeset/1615910): No box shadow rendered on element with positioned child that obscures it
 
 ### CSS Generic
+- latest
+    - [173572](http://trac.webkit.org/changeset/173572) Unprefix the flexbox CSS properties.
+    - [173295](http://trac.webkit.org/changeset/173295) border-radius should not force layer backing store.
+    - [173294](http://trac.webkit.org/changeset/173294) CSS filter on a compositing layer should not cause unncessary backing store allocation.
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/172524 [CSS][Text] Add rendering support for the none value of text-justify property.
     - http://trac.webkit.org/changeset/172220 [CSS] Compile scrollbar pseudoclass css selectors.
@@ -631,7 +662,8 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/142739 [CSS] Implement css-conditional's CSS.supports(), `@supports`
 
 ### CSS Selector Lv4
-- WebKit latest
+- latest
+    - [173328](http://trac.webkit.org/changeset/173328) Update the current matching of :read-only and :read-write to the latest spec.
     - [172833](http://trac.webkit.org/changeset/172833) REGRESSION: CSS not() selector does not work when it appears after or within @supports.
     - [172826](http://trac.webkit.org/changeset/172826) Implement the :placeholder-shown pseudo-class from Selectors Level 4.
 - WebKit 600.1.4 (iOS 8 相当)
@@ -870,6 +902,9 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - http://trac.webkit.org/changeset/146515 [SVG] SVG text path referencing parent text infinite loops
 
 ### Font
+- latest
+    - [173531](http://trac.webkit.org/changeset/173531) Enable CSS Font Loading on Mac.
+    - [173521](http://trac.webkit.org/changeset/173521) Initial implementation of SVG to OTF font converter.
 - WebKit 600.1.4 (iOS 8 相当)
     - http://trac.webkit.org/changeset/167046 [Font] Remove "System Font" from whitelisted DRT fonts and char width calculations
     - http://trac.webkit.org/changeset/165455 [Font] Add "System Font" to the list of whitelisted DRT fonts
