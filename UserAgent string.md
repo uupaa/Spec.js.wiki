@@ -2,25 +2,14 @@
 
 ##
 
-- iPhone 5
-    - iOS 8.0.2
-        - Mozilla/5.0 (iPhone; CPU iPhone OS 8_0_2 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12A405 Safari/600.1.4
-    - iOS 8 GM Seed
-        - Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12A365 Safari/600.1.4
-    - iOS 8 beta 5
-        - Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4
-
-
-## iPhone Device ID
-
-    // Examples:
-    //
-    //      Mozilla/5.0 (iPad;   CPU        OS 6_0   like Mac OS X) AppleWebKit/536.26 (KHTML, like Gecko) Version/6.0 Mobile/10A403 Safari/8536.25
-    //      Mozilla/5.0 (iPod;   CPU iPhone OS 5_0_1 like Mac OS X) AppleWebKit/534.46 (KHTML, like Gecko) Version/5.1 Mobile/9A405 Safari/7534.48.3
-    //      Mozilla/5.0 (iPhone; CPU iPhone OS 6_0   like Mac OS X) AppleWebKit/536.26 (KHTML, like Gecko) Version/6.0 Mobile/10A403 Safari/8536.25
-    //                   ~~~~~~
-    //                  device id
-
+```
+iPhone 5 iOS 8.0.2     | Mozilla/5.0 (iPhone; CPU iPhone OS 8_0_2 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12A405 Safari/600.1.4
+iPhone 5 iOS 8 GM Seed | Mozilla/5.0 (iPhone; CPU iPhone OS 8_0   like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12A365 Safari/600.1.4
+iPhone iOS 8 beta 5    | Mozilla/5.0 (iPhone; CPU iPhone OS 8_0   like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4
+iPad 2 iOS 6           | Mozilla/5.0 (iPad;   CPU        OS 6_0   like Mac OS X) AppleWebKit/536.26  (KHTML, like Gecko) Version/6.0 Mobile/10A403 Safari/8536.25
+iPod 5 iOS 5.0.1       | Mozilla/5.0 (iPod;   CPU iPhone OS 5_0_1 like Mac OS X) AppleWebKit/534.46  (KHTML, like Gecko) Version/5.1 Mobile/9A405  Safari/7534.48.3
+iPhone 3GS iOS 6.0     | Mozilla/5.0 (iPhone; CPU iPhone OS 6_0   like Mac OS X) AppleWebKit/536.26  (KHTML, like Gecko) Version/6.0 Mobile/10A403 Safari/8536.25
+```
 
 ### Android Device ID
 
