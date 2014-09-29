@@ -44,8 +44,6 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
         - [172816](http://trac.webkit.org/changeset/172816) WebAudio FFT analysis uses incorrect scaling.
     - [Canvas](#canvas)
         - [172871](http://trac.webkit.org/changeset/172871) Google Canvas2D maps are too slow and uncontrollable with Safari with full screen mode.
-            - Remove the hardcoded limit on IOSurface sizes とあるように、ハードコードされていたマジックナンバー(2048 px)の制限を撤廃して、OSが返すOpenGLで扱える最大のpxサイズの値が使用されるようになった
-            - つまりどういう事かというと、従来は1辺が2048px以上の大きな Canvas を作成するとその Canvas はGPUアクセラレーションモードではなく、強制的にソフトウェアレンダリングモードにフォールバックできたが、今後は通用しないということ。
     - [HTML](#html)
         - [172989](http://trac.webkit.org/changeset/172989) FileReader cannot read files selected with `<input type="file">` in iOS 8
         - [172914](http://trac.webkit.org/changeset/172914) Merge r172317 - HTML `<sub>` and `<sup>` elements do not work in some 64-bit builds.
@@ -428,10 +426,10 @@ jpeg/png/gif/webp
     - [173709](http://trac.webkit.org/changeset/173709) Unreviewed. Use a power-of-2 image size instead so that WebGL tests won’t complain.
     - [173591](http://trac.webkit.org/changeset/173591) CanvasRenderingContext2D should update the computed style while setting the font.
     - [172871](http://trac.webkit.org/changeset/172871) Google Canvas2D maps are too slow and uncontrollable with Safari with full screen mode.
-        - CanvasアクセラレーションがOFFになる条件が変更。2048px 固定からOSが返すIOSurfaceGetPropertyMaximum の値になった
+        - Canvas のGPUアクセラレーションがOFFになる条件が変更。2048px 固定からOSが返すIOSurfaceGetPropertyMaximum の値になった
         - https://developer.apple.com/library/mac/documentation/Miscellaneous/Reference/IOSurfaceAPI_header_reference/Reference/reference.html#//apple_ref/c/func/IOSurfaceGetPropertyMaximum
         - http://answers.unity3d.com/questions/563094/mobile-max-texture-size.html
-        - これにより、2048px 以上の Canvas を生成すると GPU を OFF に出来るというワークアラウンドな知識はもはや通用しない
+        - これにより、2048px 以上の Canvas を生成すると GPUアクセラレーションモード を OFF に出来るというワークアラウンドな知識はもはや通用しない
 - WebKit 600.1.4 (iOS 8 相当)
     - [172723](http://trac.webkit.org/changeset/172723) Implement CanvasRenderingContext2D [direction](http://www.whatwg.org/specs/web-apps/current-work/multipage/scripting.html#dom-context-2d-direction) attribute
     - [172119](http://trac.webkit.org/changeset/172119) [iOS] strokeRect does not honor lineJoin.
@@ -1150,4 +1148,3 @@ jpeg/png/gif/webp
     - [148439](http://trac.webkit.org/changeset/148439) Schedule rendering at regular interval (60fps)
     - [147470](http://trac.webkit.org/changeset/147470) [Skia] Enable GPU-accelerated Skia path for FEComposite filter.
     - [144043](http://trac.webkit.org/changeset/144043) Implement JIT on Windows 64 bits
-
