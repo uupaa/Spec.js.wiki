@@ -44,6 +44,8 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
         - [172816](http://trac.webkit.org/changeset/172816) WebAudio FFT analysis uses incorrect scaling.
     - [Canvas](#canvas)
         - [172871](http://trac.webkit.org/changeset/172871) Google Canvas2D maps are too slow and uncontrollable with Safari with full screen mode.
+            - Remove the hardcoded limit on IOSurface sizes とあるように、ハードコードされていたマジックナンバー(2048 px)の制限を撤廃して、OSが返すOpenGLで扱える最大のpxサイズの値が使用されるようになった
+            - つまりどういう事かというと、従来は1辺が2048px以上の大きな Canvas を作成するとその Canvas はGPUアクセラレーションモードではなく、強制的にソフトウェアレンダリングモードにフォールバックできたが、今後は通用しないということ。
     - [HTML](#html)
         - [172989](http://trac.webkit.org/changeset/172989) FileReader cannot read files selected with `<input type="file">` in iOS 8
         - [172914](http://trac.webkit.org/changeset/172914) Merge r172317 - HTML `<sub>` and `<sup>` elements do not work in some 64-bit builds.
@@ -1148,5 +1150,4 @@ jpeg/png/gif/webp
     - [148439](http://trac.webkit.org/changeset/148439) Schedule rendering at regular interval (60fps)
     - [147470](http://trac.webkit.org/changeset/147470) [Skia] Enable GPU-accelerated Skia path for FEComposite filter.
     - [144043](http://trac.webkit.org/changeset/144043) Implement JIT on Windows 64 bits
-
 
