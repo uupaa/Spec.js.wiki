@@ -9,8 +9,8 @@ function Spec_isWebStoage() { // @ret Boolean
          !("localStorage" in global) ) {
         return false;
     }
-    return !_writeSesscionStorage(global["sessionStorage"], "__SPEC__", "OK") &&
-           !_writeSesscionStorage(global["localStorage"],   "__SPEC__", "OK");
+    return _writeSesscionStorage(global["sessionStorage"], "__SPEC__", "OK") &&
+           _writeSesscionStorage(global["localStorage"],   "__SPEC__", "OK");
 
     function _writeSesscionStorage(storage, key, value) {
         try {
