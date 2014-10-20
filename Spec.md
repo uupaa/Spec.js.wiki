@@ -61,7 +61,7 @@ Spec.js の API は、lib/ 以下のファイルに分散した形で存在し�
     - [Spec#isWebSQL](./Storage#specprototypeiswebsql)
     - [Spec#isIndexedDB](./Storage#specprototypeisindexeddb)
     - [Spec#isApplicationCache](./Storage#specprototypeisapplicationcache)
-    - [Spec#isQuota](./Storage#specprototypeisquota)
+    - [Spec#isDiskQuota](./Storage#specprototypeisdiskquota)
 
 ## Spec
 
