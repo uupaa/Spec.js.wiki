@@ -13,6 +13,7 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 
 ### diff
 - iOS 8.0 ▶ 9.0 の差分
+    - ENABLE_CSS_SELECTORS_LEVEL4
     - ENABLE_FONT_LOAD_EVENTS
     - ENABLE_IOS_GESTURE_EVENTS
     - ENABLE_IOS_TOUCH_EVENTS
@@ -79,7 +80,6 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 | ENABLE_CSS_REGIONS                        | ON        | ON        | ON       |
 | ENABLE_CSS_SELECTORS_LEVEL4               |           | **ON**    | ON       |
 | ENABLE_CSS_SHAPES                         | ON        | ON        | ON       |
-| ENABLE_CSS3_CONDITIONAL_RULES             | OFF       | **ON**    | ON       |
 | ENABLE_CSS3_TEXT                          | OFF       | OFF       | OFF      |
 | ENABLE_CSS3_TEXT_LINE_BREAK               | OFF       | OFF       | OFF      |
 | ENABLE_CURSOR_VISIBILITY                  |           | **ON**    | ON       |
@@ -160,6 +160,7 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 
 ### 削除されたフラグ
 
+
 #### コンパイルフラグの追加と削除について
 
 コンパイルフラグは状況に応じて追加と削除が行われます。
@@ -178,6 +179,7 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 | ENABLE_CSS_STICKY_POSITION                | ON        | (STABLE)  |          |
 | ENABLE_CSS_TRANSFORMS_<br />ANIMATIONS_UNPREFIXED | ON  | (STABLE) |         |
 | ENABLE_CSS_VARIABLES                      | OFF       | (REMOVED) |          |
+| ENABLE_CSS3_CONDITIONAL_RULES             | OFF       | **ON**    | **OFF**  |
 | ENABLE_DIRECTORY_UPLOAD                   | OFF       | (REMOVED) |          |
 | ENABLE_FILE_SYSTEM                        | OFF       | (REMOVED) |          |
 | ENABLE_FILTERS                            | ON        | ON        |          |
@@ -211,4 +213,5 @@ WebKit では、仕様や実装が安定するまでの間は、試験的な機�
 | ENABLE_MEDIA_SOURCE                       |           | ?         | ?        |
 | ENABLE_METER_ELEMENT                      | ON        | ?         | ?        |
 | ENABLE_MOUSE_CURSOR_SCALE                 |           | ?         | ?        |
+
 
