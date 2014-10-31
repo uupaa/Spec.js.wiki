@@ -17,12 +17,9 @@
 
 iOS 7 以降の changeset です。重複や重要度の低い changeset はスキップしています
 
-<!-- 今 175395 (10/30) まで調査済み -->
+<!-- 今 173930 (9/24) まで調査済み -->
 
 ## diff
-- iOS 8.0.2 ▶ 8.1.0 の差分
-    - なし
-
 - iOS 8.0 ▶ 8.0.2 の差分
     - [JavaScript](#javascirpt)
         - [173851](http://trac.webkit.org/changeset/173851) [Cocoa] Add UI delegate callback when window.close() is called
@@ -77,7 +74,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - [JavaScript](#javascript)
         - [ES6](#es6)
         - [Promises](#promises)
-    - [WebWorkers](#webworkers)
+    - [Web Workers](#webworkers)
     - [Web Replay](#web-replay)
     - [Web Notification](#web-notification)
     - [Web Crypto](#web-crypto)
@@ -124,16 +121,8 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
     - [Blink](#blink), [Chromium](#chromium), [Android](#android)
 
 
-### Web Inspector
-- latest
-    - [172404](http://trac.webkit.org/changeset/172404) console.profile shouldn't stop auto-recorded profiles
-
 ### JavaScript
 - latest
-    - [174049](http://trac.webkit.org/changeset/174049) Simple ES6 feature: Number constructor extras
-        - Number.isNaN
-        - Number.isSafeInteger
-    - [174036](http://trac.webkit.org/changeset/174036) Disable function.arguments
     - [173851](http://trac.webkit.org/changeset/173851) [Cocoa] Add UI delegate callback when window.close() is called
     - [173839](http://trac.webkit.org/changeset/173839) Simple ES6 feature: Number constructor extras.
         - Number.EPSILON
@@ -147,7 +136,6 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
         - String#startWith
         - String#endWith
         - String#contains
-    - [172380](http://trac.webkit.org/changeset/172380) JSC Lexer is allowing octals 08 and 09 in strict mode functions
 - WebKit 600.1.4 (iOS 8 相当)
     - [171323](http://trac.webkit.org/changeset/171323) [TypedArray] new Int32Array(new ArrayBuffer(100), 1, 1) shouldn't throw an error that says "RangeError: Byte offset and length out of range of buffer"
     - [170063](http://trac.webkit.org/changeset/170063) Avoid synchronous layout in window.scrollTo(0,0) when already at (0,0)
@@ -277,10 +265,7 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ### IndexedDB
 - latest
-    - [175378](http://trac.webkit.org/changeset/175378) IndexedDB is deleting data when a PK is shared amongst two objectStores
     - [173324](http://trac.webkit.org/changeset/173324) IDB version changed events should have a valid eventType().
-    - [172603](http://trac.webkit.org/changeset/172603) IndexedDB should respect SchemeRegistry's database access setting.
-    - [172193](http://trac.webkit.org/changeset/172193) IDB transactions never reset if the Web Process ends before cleaning up
 
 ### WebSQL
 - WebKit 600.1.4 (iOS 8 相当)
@@ -301,7 +286,6 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 
 ### XMLHttpRequest
 - latest
-    - [175053](http://trac.webkit.org/changeset/175053) XMLHttpRequest should support attribute responseURL as per latest XHR spec.
     - [173552](http://trac.webkit.org/changeset/173552) The overrideMimeType in XMLHttpRequest should throw the exception.
     - [173254](http://trac.webkit.org/changeset/173254) XMLHttpRequest always defaults Content-Type to application/xml, while it should depend on data type
 - WebKit 600.1.4 (iOS 8 相当)
@@ -344,7 +328,6 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 ### Media/Video/Audio
 - latest
     - [172828](http://trac.webkit.org/changeset/172828) WebkitWebProcess crashing navigating away from ogg video element.
-    - [171973](http://trac.webkit.org/changeset/171973) Support both window and view based video fullscreen.
 - WebKit 600.1.4 (iOS 8 相当)
     - [172657](http://trac.webkit.org/changeset/172657) Implement a maximum buffer size for SourceBuffer.
     - [171081](http://trac.webkit.org/changeset/171081) [iOS] Some videos play as inline audio-only content.
@@ -402,7 +385,6 @@ iOS 7 以降の changeset です。重複や重要度の低い changeset はス�
 ### WebAudio
 - WebKit latest
     - [172816](http://trac.webkit.org/changeset/172816) WebAudio FFT analysis uses incorrect scaling.
-    - [172657](http://trac.webkit.org/changeset/172657) [MSE] Implement a maximum buffer size for SourceBuffer
 - WebKit 600.1.4 (iOS 8 相当)
     - [167309](http://trac.webkit.org/changeset/167309) ScriptProcessorNode is garbage collected while still active if unreachable (breaks multiple webaudio test)
     - [167131](http://trac.webkit.org/changeset/167131) "playbackTime" parameter is not present in AudioProcessingEvent Interface as per W3C spec
@@ -486,10 +468,6 @@ jpeg/png/gif/webp
 
 ### WebGL
 - latest
-    - [174915](http://trac.webkit.org/changeset/174915) Use glFinish instead of glFlush when drawing WebGL output to screen.
-    - [174855](http://trac.webkit.org/changeset/174855) Calling glReadPixels with BGRA format on an NVIDIA machine with an opaque context returns the wrong alpha values.
-    - [174744](http://trac.webkit.org/changeset/174744) glReadPixels on NVIDIA cards returns the wrong values for the alpha channel when alpha is off.
-    - [174414](http://trac.webkit.org/changeset/174414) Safari 8 on OSX 10.10 does not run WebGL in Retina HiDPI mode.
     - [173776](http://trac.webkit.org/changeset/173776) Multithreaded WebGL is a bad idea - remove it.
     - [173323](http://trac.webkit.org/changeset/173323) Increase number of maximum active WebGL contexts.
 - WebKit 600.1.4 (iOS 8 相当)
@@ -545,9 +523,6 @@ jpeg/png/gif/webp
 - latest
     - [172989](http://trac.webkit.org/changeset/172989) FileReader cannot read files selected with `<input type="file">` in iOS 8
     - [172914](http://trac.webkit.org/changeset/172914) Merge r172317 - HTML `<sub>` and `<sup>` elements do not work in some 64-bit builds.
-    - [172796](http://trac.webkit.org/changeset/172796) Ignore usemap attributes without '#' in img element
-    - [172600](http://trac.webkit.org/changeset/172600) srcset with w descriptor doesn't behave as expected when sizes is not supported.
-    - [172317](http://trac.webkit.org/changeset/172317) HTML `<sub>` and `<sup>` elements do not work in some 64-bit builds
 - WebKit 600.1.4 (iOS 8 相当)
     - [170576](http://trac.webkit.org/changeset/170576) Add support for HTMLImageElement's sizes attribute. `<img sizes=...>`
     - [169660](http://trac.webkit.org/changeset/169660) [iOS] Support pasting HTML
@@ -582,9 +557,7 @@ jpeg/png/gif/webp
     - [145772](http://trac.webkit.org/changeset/145772) `<template>` EOF should unwind the stack of template insertion modes iteratively
 
 ### Render
-- latest
-    - [174971](http://trac.webkit.org/changeset/174971) Introduce an isCSSAnimated flag on RenderElement for performance
-    - [174716](http://trac.webkit.org/changeset/174716) REGRESSION (Safari 7.1/8.0): Border-radius and overflow hidden renders incorrectly.
+- WebKit latest (iOS 8.x 相当)
     - [173741](http://trac.webkit.org/changeset/173741) Improve fullscreen video rotation animation.
     - [172832](http://trac.webkit.org/changeset/172832) overflow:scroll elements should support rubber-banding.
     - [172797](http://trac.webkit.org/changeset/172797) Dashed/dotted borders do not paint.
@@ -614,11 +587,6 @@ jpeg/png/gif/webp
 
 ### CSS Generic
 - latest
-    - [174191](http://trac.webkit.org/changeset/174191) Add support for midpoint to CSS gradients
-    - [172711](http://trac.webkit.org/changeset/172711) calc() doesn't work for SVG CSS properties
-    - [172620](http://trac.webkit.org/changeset/172620) Preserve editing style for `-webkit-tap-highlight-color` on all ports that enable ENABLE_TOUCH_EVENTS
-    - [172192](http://trac.webkit.org/changeset/172192) Implement parsing for CSS scroll snap points
-    - [172033](http://trac.webkit.org/changeset/172033) Fixing calc() parameter parsing in cubic-bezier functions
     - [173572](http://trac.webkit.org/changeset/173572) Unprefix the flexbox CSS properties.
     - [173295](http://trac.webkit.org/changeset/173295) border-radius should not force layer backing store.
     - [173294](http://trac.webkit.org/changeset/173294) CSS filter on a compositing layer should not cause unncessary backing store allocation.
@@ -732,7 +700,6 @@ jpeg/png/gif/webp
 
 ### CSS Selector
 - latest
-    - [175301](http://trac.webkit.org/changeset/175301) CSS4 Selectors: Add the pseudo class :any-link
     - [173698](http://trac.webkit.org/changeset/173698) Add parsing for :nth-child(An+B of selector).
     - [173328](http://trac.webkit.org/changeset/173328) Update the current matching of :read-only and :read-write to the latest spec.
     - [172833](http://trac.webkit.org/changeset/172833) REGRESSION: CSS not() selector does not work when it appears after or within @supports.
@@ -741,7 +708,6 @@ jpeg/png/gif/webp
     - [172023](http://trac.webkit.org/changeset/172023) Add a flag for the CSS Selectors level 4 implementation
 
 ### CSS JIT
-- latest
 - WebKit 600.1.4 (iOS 8 相当)
     - [172619](http://trac.webkit.org/changeset/172619) compile the :empty pseudo class
     - [172408](http://trac.webkit.org/changeset/172408) support :scope
@@ -847,7 +813,6 @@ jpeg/png/gif/webp
 ### CSS Custom filter
 - WebKit 537.51 (iOS 7 相当)
     - [148802](http://trac.webkit.org/changeset/148802) [CSS Custom filter] Parse color value for custom() function parameters
-
 ### CSS Shaders
 - WebKit 600.1.4 (iOS 8 相当)
 - WebKit 537.51 (iOS 7 相当)
@@ -889,8 +854,6 @@ jpeg/png/gif/webp
 
 ### DOM
 - latest
-    - [174336](http://trac.webkit.org/changeset/174336) Add a deprecation warning for Element.webkitMatchesSelector
-    - [174324](http://trac.webkit.org/changeset/174324) Implement Element.closest() API
     - [173694](http://trac.webkit.org/changeset/173694) DOM timer throttling for hidden plugins.
 - WebKit 600.1.4 (iOS 8 相当)
     - [167818](http://trac.webkit.org/changeset/167818) Crash applying editing commands from iframe onload event
@@ -912,9 +875,6 @@ jpeg/png/gif/webp
     - [142701](http://trac.webkit.org/changeset/142701) [iOS] Enable PAGE_VISIBILITY_API
 
 ### DOM Event
-- latest
-    - [172367](http://trac.webkit.org/changeset/172367) [Mac][LONG_MOUSE_PRESS] Implement long mouse press over links. Part of 135257 - Add long mouse press gesture.
-
 - WebKit 600.1.4 (iOS 8 相当)
     - [170808](http://trac.webkit.org/changeset/170808) input type=range element should only fire change events after committing a value.
     - [170629](http://trac.webkit.org/changeset/170629) [iOS][WK2] The long press gesture recognizers should not block the pinch gesture.
@@ -1014,7 +974,6 @@ jpeg/png/gif/webp
 
 ### WebView
 - WebKit 600.1.4 (iOS 8 相当)
-    - [174029](http://trac.webkit.org/changeset/174029) Add API for loading local files
     - [170157](http://trac.webkit.org/changeset/170157) No way to handle HTTP Authentication with WKWebView
     - [170111](http://trac.webkit.org/changeset/170111) Give WKWebView on iOS a mobile user agent
     - [164618](http://trac.webkit.org/changeset/164618) Add WebViewGroup
@@ -1121,19 +1080,10 @@ jpeg/png/gif/webp
 
 ### Other
 - latest
-    - [175389](http://trac.webkit.org/changeset/175389) Enable bmalloc in 32bit builds
-    - [174927](http://trac.webkit.org/changeset/174927) [SOUP] Disable SSLv3
-    - [174827](http://trac.webkit.org/changeset/174827) [iOS] Crash when load is canceled while waiting for the user to type HTTP authentication credentials
-    - [174819](http://trac.webkit.org/changeset/174819) [EFL] window.screen.width returns wrong value if more displays are available
-    - [174808](http://trac.webkit.org/changeset/174808) Update target platform to remove Leopard, Snow Leopard, Lion. Add Yosemite.
-    - [174633](http://trac.webkit.org/changeset/174633) [EFL] Enable WebP support.
-    - [173949](http://trac.webkit.org/changeset/173949) Remove WinCE port from trunk
-- WebKit 600.1.4 (iOS 8 相当)
     - [173651](http://trac.webkit.org/changeset/173651) Add [Wayland](http://ja.wikipedia.org/wiki/Wayland)Display.
+- WebKit 600.1.4 (iOS 8 相当)
     - [172758](http://trac.webkit.org/changeset/172758) Remove ENABLE(SUBPIXEL_LAYOUT).
     - [172548](http://trac.webkit.org/changeset/172548) Enable CSS_SCROLL_SNAP for iOS
-    - [172316](http://trac.webkit.org/changeset/172316) Get rid of SCRIPTED_SPEECH
-    - [172259](http://trac.webkit.org/changeset/172259) Get rid of INPUT_SPEECH
     - [172194](http://trac.webkit.org/changeset/172194) ENABLE_CSS_TRANSFORMS_ANIMATIONS_UNPREFIXED is not used anywhere. Remove it.
     - [171651](http://trac.webkit.org/changeset/171651) [iOS][WK2] Add support for caret movement for the 3rd party keyboard protocol.
     - [171336](http://trac.webkit.org/changeset/171336) [iOS][WK2] Improve event throttling for Scroll Events.
@@ -1198,4 +1148,3 @@ jpeg/png/gif/webp
     - [148439](http://trac.webkit.org/changeset/148439) Schedule rendering at regular interval (60fps)
     - [147470](http://trac.webkit.org/changeset/147470) [Skia] Enable GPU-accelerated Skia path for FEComposite filter.
     - [144043](http://trac.webkit.org/changeset/144043) Implement JIT on Windows 64 bits
-
