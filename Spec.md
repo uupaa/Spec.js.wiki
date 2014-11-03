@@ -6,7 +6,7 @@ Spec.js の API は、lib/ 以下のファイルに分散した形で存在し�
 不要な機能はコンパイル対象から外す事もできます。
 
 - [lib/Spec.js](https://github.com/uupaa/Spec.js/blob/master/lib/Spec.js)
-    - [Spec](#spec)
+    - [new Spec](#spec)
     - [Spec#hasDeviceID](#specprototypehasdeviceid)
     - [Spec#getSpecObject](#specprototypegetspecobject)
     - [Spec#candevicefeature](#specprototypecandevicefeature)
