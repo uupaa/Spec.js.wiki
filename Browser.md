@@ -53,12 +53,12 @@ Spec#getHardwareConcurrency():Boolean は、WebWorkers で同時に利用可能�
 スレッド数は、navigator.hardwareConcurrency の値か、spec.CPU_CORES の値か 1 を返します。  
 WebWorkers が利用できない場合(WebWorkers をサポートしていない場合)は 0 を返します。
 
-| Device                                               | result |
-|------------------------------------------------------|---|
-| MacBook Pro Retina Mid 2012 <br />Intel Core i7, 4 Cores, HTあり | 8 = navigator.hardwareConcurrency  |
-| MacBook Air Late 2010 <br />Intel Core 2 Duo, 2 Cores, HTなし | 2 = navigator.hardwareConcurrency  |
-| iPhone 5 iOS 8 beta 3 | 3 = navigator.hardwareConcurrency |
-| iPhone 5 iOS 7        | 2 = spec.CPU_CORES |
+| Device                                               | result | reason |
+|------------------------------------------------------|---|---|
+| MacBook Pro Retina Mid 2012 <br />Intel Core i7, 4 Cores, HTあり | 8 | navigator.hardwareConcurrency  |
+| MacBook Air Late 2010 <br />Intel Core 2 Duo, 2 Cores, HTなし | 2 | navigator.hardwareConcurrency  |
+| iPhone 5 iOS 8 beta 3 | 3 | navigator.hardwareConcurrency |
+| iPhone 5 iOS 7        | 2 | spec.CPU_CORES |
 
 ```js
 function Spec_getHardwareConcurrency() { // @ret Integer
