@@ -99,6 +99,8 @@ Mozilla/5.0 (compatible; MSIE 10.0; Windows Phone 8.0; Trident/6.0; IEMobile/10.
 |-----------|----------|--------|
 | LGL25     | Fx0      | 2.0    |
 
+[Gecko Version to Firefox OS Version table](https://developer.mozilla.org/ja/docs/Gecko_user_agent_string_reference)
+
 ```
 Mozilla/5.0 (Mobile; LGL25; rv:32.0) Gecko/32.0 Firefox/32.0
                      ~~~~~
