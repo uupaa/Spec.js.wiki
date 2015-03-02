@@ -28,7 +28,7 @@ spec.CPU_CLOCK                  // -> 1.5
 spec.CPU_CORES                  // -> 8
 spec.GPU                        // -> "ADRENO 320"
 spec.GPU_GFLOPS                 // -> 21.6
-spec.WEBGL_VERSION              // -> 1.0
+spec.WEBGL_CONTEXT              // -> "webgl"
 spec.MAX_TEXTURE_SIZE           // -> 4096
 spec.LOW_END_DEVICE             // -> false
 spec.LOW_END_GPU                // -> false
@@ -56,3 +56,4 @@ spec.hasApp("AOSP")             // -> false
 ```
 
 Feature Phone の情報を提供する [FPSpec.js](https://github.com/uupaa/FPSpec.js/wiki/FPSpec)もあります。
+
