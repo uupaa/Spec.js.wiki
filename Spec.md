@@ -18,7 +18,7 @@
         - [Spec#GPU_GFLOPS](#user-content-GPU_GFLOPS)
         - [Spec#LOW_END_GPU](#user-content-LOW_END_GPU)
     - WebGL
-        - [Spec#WEBGL_VERSION](#user-content-WEBGL_VERSION)
+        - [Spec#WEBGL_CONTEXT](#user-content-WEBGL_CONTEXT)
         - [Spec#MAX_TEXTURE_SIZE](#user-content-MAX_TEXTURE_SIZE)
     - OS
         - [Spec#OS](#user-content-OS)
@@ -95,7 +95,7 @@ console.log( spec.hasApp("Chrome") ); // Chrome がプリインされていれ�
 | <a name="CPU_CORES">CPU_CORES                       | 2           | CPU のコア数 |
 | <a name="GPU">GPU                                   | "SGX543MP3" | GPU ID |
 | <a name="GPU_GFLOPS">GPU_GFLOPS                     | 21.6        | GPU スコア(GFlops) |
-| <a name="WEBGL_VERSION">WEBGL_VERSION               | 1.0         | 利用可能な WebGL のバージョン番号  |
+| <a name="WEBGL_CONTEXT">WEBGL_CONTEXT               | "webgl"     | 利用可能な WebGL の Context<br />webgl, webgl2, experimental-webgl, "" のどれか |
 | <a name="MAX_TEXTURE_SIZE">MAX_TEXTURE_SIZE         | 4096        | GL_MAX_TEXTURE_SIZE の値(pixel) |
 | <a name="LOW_END_DEVICE">LOW_END_DEVICE             | false       | ローエンドデバイスで true |
 | <a name="LOW_END_GPU">LOW_END_GPU                   | false       | ローエンドGPUで true |
