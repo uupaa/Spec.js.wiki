@@ -20,8 +20,6 @@
     - WebGL
         - [Spec#WEBGL_VERSION](#user-content-WEBGL_VERSION)
         - [Spec#MAX_TEXTURE_SIZE](#user-content-MAX_TEXTURE_SIZE)
-    - App
-        - [Spec#APP](#user-content-APP)
     - OS
         - [Spec#OS](#user-content-OS)
         - [Spec#OS_VERSION](#user-content-OS_VERSION)
@@ -96,7 +94,7 @@ console.log( spec.hasApp("Chrome") ); // Chrome がプリインされていれ�
 | <a name="CPU_CLOCK">CPU_CLOCK                       | 1.3         | CPU クロック(MHz) |
 | <a name="CPU_CORES">CPU_CORES                       | 2           | CPU のコア数 |
 | <a name="GPU">GPU                                   | "SGX543MP3" | GPU ID |
-| <a name="GPU_GLFOPS">GPU_GLFOPS                     | 21.6        | GPU スコア(GFlops) |
+| <a name="GPU_GFLOPS">GPU_GFLOPS                     | 21.6        | GPU スコア(GFlops) |
 | <a name="WEBGL_VERSION">WEBGL_VERSION               | 1.0         | 利用可能な WebGL のバージョン番号  |
 | <a name="MAX_TEXTURE_SIZE">MAX_TEXTURE_SIZE         | 4096        | GL_MAX_TEXTURE_SIZE の値(pixel) |
 | <a name="LOW_END_DEVICE">LOW_END_DEVICE             | false       | ローエンドデバイスで true |
@@ -165,13 +163,12 @@ name に指定可能な文字列は以下の通りです。name は大文字小�
 ```js
 var spec = new Spec();
 
-spec.hasFeature("ARM")          // -> true
-spec.hasFeature("NFC")          // -> true
-spec.hasFeature("BLE")          // -> true
-spec.hasFeature("INTEL")        // -> false
-spec.hasFeature("64BIT")        // -> false
+spec.hasFeature("ARM")          // ARM なら true
+spec.hasFeature("NFC")          // NFCが搭載されているなら true
+spec.hasFeature("BLE")          // Bluetooth LE が搭載されているなら true
+spec.hasFeature("INTEL")        // Intel ATOM なら false
+spec.hasFeature("64BIT")        // ARM64 または ATOM64 なら false
 ```
 
-
-
 [SpecCatalog]: https://github.com/uupaa/Spec.js/blob/master/lib/SpecCatalog.js
+
