@@ -60,7 +60,7 @@ console.log( spec.hasApp("Chrome") ); // Chrome がプリインされていれ�
 ```
 
 ### 未知のデバイスの扱い
-デバイスID が SpecCatalog に存在しない場合は、未知のデバイスとして扱います。
+デバイスID が [SpecCatalog] に存在しない場合は、未知のデバイスとして扱います。
 
 未知のデバイスは以下のように扱います
 
@@ -174,3 +174,4 @@ spec.hasFeature("64BIT")        // -> false
 
 
 
+[SpecCatalog]: https://github.com/uupaa/Spec.js/blob/master/lib/SpecCatalog.js
