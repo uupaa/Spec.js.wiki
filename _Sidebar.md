@@ -1,3 +1,3 @@
-[Home](./Home)
+- [Home](./Home)
     - [Spec API](./Spec)
     - [UserAgent Examples](./UserAgent-string)
