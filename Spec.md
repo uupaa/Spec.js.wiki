@@ -7,40 +7,40 @@
     - [Spec#hasFeature](#specprototypehasfeature) - デバイスに実装されているFeatueを検索します
 - Accessor
     - DEVICE
-        - [Spec#DEVICE](#user-content-device)
-        - [Spec#LOW_END_DEVICE](#low_end_device)
-        - [Spec#RAM](#ram)
+        - [Spec#DEVICE](#user-content-DEVICE)
+        - [Spec#LOW_END_DEVICE](#user-content-LOW_END_DEVICE)
+        - [Spec#RAM](#user-content-RAM)
     - SOC
-        - [Spec#CPU_CLOCK](#cpu_clock)
-        - [Spec#CPU_CORES](#cpu_cores)
+        - [Spec#CPU_CLOCK](#user-content-CPU_CLOCK)
+        - [Spec#CPU_CORES](#user-content-CPU_CORES)
     - GPU
-        - [Spec#GPU](#gpu)
-        - [Spec#GPU_GFLOPS](#gpu_gflops)
-        - [Spec#LOW_END_GPU](#low_end_gpu)
+        - [Spec#GPU](#user-content-GPU)
+        - [Spec#GPU_GFLOPS](#user-content-GPU_GFLOPS)
+        - [Spec#LOW_END_GPU](#user-content-LOW_END_GPU)
     - WebGL
-        - [Spec#WEBGL_VERSION](#webgl_version)
-        - [Spec#MAX_TEXTURE_SIZE](#max_texture_size)
+        - [Spec#WEBGL_VERSION](#user-content-WEBGL_VERSION)
+        - [Spec#MAX_TEXTURE_SIZE](#user-content-MAX_TEXTURE_SIZE)
     - App
-        - [Spec#APP](#app)
+        - [Spec#APP](#user-content-APP)
     - OS
-        - [Spec#OS](#os)
-        - [Spec#OS_VERSION](#os_version)
-        - [Spec#OS_FIRST_VERSION](#os_first_version)
-        - [Spec#OS_FINAL_VERSION](#os_final_version)
+        - [Spec#OS](#user-content-OS)
+        - [Spec#OS_VERSION](#user-content-OS_VERSION)
+        - [Spec#OS_FIRST_VERSION](#user-content-OS_FIRST_VERSION)
+        - [Spec#OS_FINAL_VERSION](#user-content-OS_FINAL_VERSION)
     - BROWSER
-        - [Spec#USER_AGENT](#user_agent)
-        - [Spec#BROWSER](#browser)
-        - [Spec#BROWSER_ENGINE](#browser_engine)
-        - [Spec#BROWSER_VERSION](#browser_version)
-        - [Spec#LANGUAGE](#language)
-        - [Spec#WEB_VIEW](#web_view)
-        - [Spec#CHROME_TRIGGER](#chrome_trigger)
+        - [Spec#USER_AGENT](#user-content-USER_AGENT)
+        - [Spec#BROWSER](#user-content-BROWSER)
+        - [Spec#BROWSER_ENGINE](#user-content-BROWSER_ENGINE)
+        - [Spec#BROWSER_VERSION](#user-content-BROWSER_VERSION)
+        - [Spec#LANGUAGE](#user-content-LANGUAGE)
+        - [Spec#WEB_VIEW](#user-content-WEB_VIEW)
+        - [Spec#CHROME_TRIGGER](#user-content-CHROME_TRIGGER)
     - DISPLAY
-        - [Spec#DISPLAY_DPR](#display_dpr)
-        - [Spec#DISPLAY_INCH](#display_inch)
-        - [Spec#DISPLAY_LONG](#display_long)
-        - [Spec#DISPLAY_SHORT](#display_short)
-        - [Spec#MAX_TOUCH_POINTS](#max_touch_points)
+        - [Spec#DISPLAY_DPR](#user-content-DISPLAY_DPR)
+        - [Spec#DISPLAY_INCH](#user-content-DISPLAY_INCH)
+        - [Spec#DISPLAY_LONG](#user-content-DISPLAY_LONG)
+        - [Spec#DISPLAY_SHORT](#user-content-DISPLAY_SHORT)
+        - [Spec#MAX_TOUCH_POINTS](#user-content-MAX_TOUCH_POINTS)
 
 ## Spec
 
