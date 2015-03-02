@@ -73,13 +73,13 @@ console.log( spec.hasApp("Chrome") ); // Chrome がプリインされていれ�
 | properties                                          | result      |                                |
 |-----------------------------------------------------|-------------|--------------------------------|
 | <a name="DEVICE">DEVICE                             | "iPhone 5"  | デバイスごとのユニークなID     |
-| <a name="OS">OS                                     | "iOS"       | OS 名<br />Android, iOS, Windows, Mac, Firefox, "" のどれか |
+| <a name="OS">OS                                     | "iOS"       | OS 名<hr />Android, iOS, Windows, Mac, Firefox, "" のどれか |
 | <a name="OS_VERSION">OS_VERSION                     | "7.0.0"     | OS バージョン(SemVer)          |
 | <a name="OS_FIRST_VERSION">OS_FIRST_VERSION         | "6.0.0"     | デバイス発売時の OS バージョン(SemVer) |
 | <a name="OS_FINAL_VERSION">OS_FINAL_VERSION         | "7.1.2"     | サポート終了時の OS バージョン(SemVer) |
 | <a name="USER_AGENT">USER_AGENT                     | 略          | UserAgent 文字列 |
-| <a name="BROWSER">BROWSER                           | "Safari"    | ブラウザ名<br />Chrome, Firefox, AOSP, IE, Safari, WebKit, "" のどれか<br />Android Browser, WebView, Kindle は AOSP<br />Chromium WebView, SBrowser は Chrome |
-| <a name="BROWSER_ENGINE">BROWSER_ENGINE             | "WebKit"    | ブラウザのレンダリングエンジン<br />Blink, Trident, Gecko, WebKit, "" のどれか |
+| <a name="BROWSER">BROWSER                           | "Safari"    | ブラウザ名 |
+| <a name="BROWSER_ENGINE">BROWSER_ENGINE             | "WebKit"    | ブラウザのレンダリングエンジン<hr />Blink, Trident, Gecko, WebKit, "" のどれか |
 | <a name="BROWSER_VERSION">BROWSER_VERSION           | "7.0.0"     | ブラウザのバージョン(SemVer) |
 | <a name="LANGUAGE">LANGUAGE                         | "en"        | コンテンツ表示用の言語 |
 | <a name="WEB_VIEW">WEB_VIEW                         | false       | WebView で動作している場合に true |
@@ -99,6 +99,23 @@ console.log( spec.hasApp("Chrome") ); // Chrome がプリインされていれ�
 | <a name="MAX_TEXTURE_SIZE">MAX_TEXTURE_SIZE         | 4096        | GL_MAX_TEXTURE_SIZE の値(pixel) |
 | <a name="LOW_END_DEVICE">LOW_END_DEVICE             | false       | ローエンドデバイスで true |
 | <a name="LOW_END_GPU">LOW_END_GPU                   | false       | ローエンドGPUで true |
+
+#### BROWSER について
+
+BROWSER の値は、ベースブラウザを意味しています。
+
+例えば、Android 4.4 以降に搭載されている可能性のある Chromium WebView ベースのブラウザ(標準ブラウザ)や S Browser は、Chromium をベースに改造が施されたブラウザです。これらは "Chrome" に分類しています。
+
+| BROWSER           | 可能性のあるブラウザ |
+|-------------------|----------------------|
+| "Chrome"          | Chrome, Chromium WebView ベースの標準ブラウザ, Chromium を元に作られた S Browser |
+| "Firefox"         | Firefox              |
+| "AOSP"            | AOSP stock browser(Android Browser), Android 4.4未満のWebViewベースの標準ブラウザ Kindle(silk) browser |
+| "IE"              | Internet Explorer, Spartan |
+| "Safari"          | Safari, Mobile Safari |
+| "WebKit"          | WebKit, WebKit ベースブラウザ |
+| ""                | 不明なブラウザ        |
+
 
 ### デバイス情報のエミュレーションについて
 
