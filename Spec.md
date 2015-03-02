@@ -7,7 +7,7 @@
     - [Spec#hasFeature](#specprototypehasfeature) - デバイスに実装されているFeatueを検索します
 - Accessor
     - DEVICE
-        - [Spec#DEVICE](#device)
+        - [Spec#DEVICE](#user-content-device)
         - [Spec#LOW_END_DEVICE](#low_end_device)
         - [Spec#RAM](#ram)
     - SOC
