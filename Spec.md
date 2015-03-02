@@ -2,9 +2,9 @@
 
 - [new Spec](#spec) - インスタンスを生成します
 - Method
-    - [Spec#has](#specprototypehas) - DEVICE,SOC,GPU カタログから ID に一致するデータが存在するか調べます
-    - [Spec#hasApp](#specprototypehasapp) - デバイスにプリインストールされているアプリケーションが存在するか調べます
-    - [Spec#hasFeature](#specprototypehasfeature) - デバイスにプリインストールされているアプリケーションが存在するか調べます
+    - [Spec#has](#specprototypehas) - カタログに一致するIDがあるか検索します
+    - [Spec#hasApp](#specprototypehasapp) - デバイスにプリインされているアプリケーションを検索します
+    - [Spec#hasFeature](#specprototypehasfeature) - デバイスに実装されているFeatueを検索します
 - Accessor
     - DEVICE
         - [Spec#DEVICE](#device)
@@ -44,25 +44,33 @@
 
 ## Spec
 
-`var spec = new Spec()` は、navigator.userAgent を分解し OS, BROWSER, DEVICE を特定します。  
-次に DEVICE で SpecCatalog を検索し、デバイス情報を収集した後にインスタンスを返します。
+`var spec = new Spec()` は、デバイスの情報を収集しインスタンスを返します。
 
-SpecCatalog に登録されていない DEVICE は未知のデバイスとして扱います。  
-OS が Android なら Nexus 5 相当のデバイスとして、iOS なら iPhone 5 相当のデバイスとして扱います。
+1. navigator.userAgent を分解し、OSやブラウザの情報と共にデバイスIDを特定します
+2. SpecCatalog をデバイスIDで検索し、デバイス固有の情報を収集します
 
-new Spec() が返すインスタンスのアクセッサやメソッドを通じてデバイス情報を取得できます。
+
+アクセッサやメソッドを通じて情報を取得できます。
 
 ```js
 var spec = new Spec();
 
-console.log( spec.DEVICE ); // DEVICE ID を表示
+console.log( spec.DEVICE ); // "Nexus 5
 console.log( spec.hasApp("Chrome") ); // Chrome がプリインされていれば true
 ```
 
+### 未知のデバイスの扱い
+デバイスID が SpecCatalog に存在しない場合は、未知のデバイスとして扱います。
 
-### Specs
+未知のデバイスは以下のように扱います
 
-以下は spec から 取得できる値の一覧です。
+- Android の場合は Nexus 5 の情報を元に、収集できた情報を上書きします
+- iOS の場合は iPhone 5 の情報を元に、収集できた情報を上書きします
+- Android や iOS 以外のデバイスについては、特にケアしません
+
+### Spec Properties
+
+以下は spec.xxx で取得できる情報の一覧です。
 
 | properties                                          | result value                  | new Spec(iPhone 5) |
 |-----------------------------------------------------|-------------------------------|--------------------|
@@ -134,7 +142,7 @@ spec.has("Adreno 420") // -> true
 
 ## Spec.prototype.hasApp
 
-Spec#hasApp(name:AppNameString):Boolean は、デバイス出荷時にプリインストールされているアプリを名前で検索し、プリインされている場合は true を返します。
+Spec#hasApp(name:AppNameString):Boolean は、デバイス出荷時にプリインストールされているアプリの一覧から name に一致するものを探し Boolean 値を返します。
 
 name に指定可能な文字列は以下の通りです。name は大文字小文字を区別しません。
 
@@ -150,7 +158,7 @@ spec.hasApp("AOSP")             // Android で AOSP stock browser(Android Browse
 
 ## Spec.prototype.hasFeature
 
-Spec#hasFeature(name:FeatureNameString):Boolean 、デバイスが feature を実装している場合に true を返します。
+Spec#hasFeature(name:FeatureNameString):Boolean 、デバイスが実装している feature の一覧から name に一致するものを検索し Boolean 値を返します。
 
 name に指定可能な文字列は以下の通りです。name は大文字小文字を区別しません。
 
@@ -163,5 +171,6 @@ spec.hasFeature("BLE")          // -> true
 spec.hasFeature("INTEL")        // -> false
 spec.hasFeature("64BIT")        // -> false
 ```
+
 
 
