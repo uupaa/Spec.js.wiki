@@ -2,7 +2,7 @@
 
 - [new Spec](#spec) - インスタンスを生成します
 - Method
-    - [Spec#has](#specprototypehas) - カタログに一致するIDがあるか検索します
+    - [Spec#has](#specprototypehas) - [SpecCatalog] に一致するIDがあるか検索します
     - [Spec#hasApp](#specprototypehasapp) - デバイスにプリインされているアプリケーションを検索します
     - [Spec#hasFeature](#specprototypehasfeature) - デバイスに実装されているFeatueを検索します
 - Accessor
@@ -47,7 +47,7 @@
 `var spec = new Spec()` は、デバイスの情報を収集しインスタンスを返します。
 
 1. navigator.userAgent を分解し、OSやブラウザの情報と共にデバイスIDを特定します
-2. SpecCatalog をデバイスIDで検索し、デバイス固有の情報を収集します
+2. [SpecCatalog] をデバイスIDで検索し、デバイス固有の情報を収集します
 
 
 アクセッサやメソッドを通じて情報を取得できます。
@@ -106,8 +106,8 @@ console.log( spec.hasApp("Chrome") ); // Chrome がプリインされていれ�
 
 一部の項目(DISPLAY_DPR, DISPLAY_LONG, DISPLAY_SHORT, USER_AGENT)は、値の設定が可能です。  
 
-USER_AGENT を上書きすると、DISPLAY_DPR, DISPLAY_LONG, DISPLAY_SHORT, USER_AGENT に基づいてデバイス情報の更新を行います。  
-この機能により、ブラウザ以外の環境でもブラウザと同様の動作テストが可能になります。
+USER_AGENT を上書きすると、DISPLAY_DPR, DISPLAY_LONG, DISPLAY_SHORT, USER_AGENT に与えられた情報を元に、デバイス情報の再取得と更新を行います。  
+この機能により、デバイスが手元にない状態でも、ある程度の動作テストが可能になります。
 
 ```js
 function testDeviceiPhone6Plus(test, pass, miss) {
@@ -128,7 +128,7 @@ function testDeviceiPhone6Plus(test, pass, miss) {
 
 ## Spec.prototype.has
 
-Spec#has(ID:IDString):Boolean は、SpecCatalog を検索し、ID が DEVICE/SOC/GPU の何れかに存在する場合に true を返します。
+Spec#has(ID:IDString):Boolean は、[SpecCatalog] を検索し、ID が DEVICE, SOC, GPU の何れかに存在する場合に true を返します。
 
 ID は大文字小文字を区別しません。
 
