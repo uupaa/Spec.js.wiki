@@ -72,35 +72,35 @@ console.log( spec.hasApp("Chrome") ); // Chrome がプリインされていれ�
 
 以下は spec.xxx で取得できる情報の一覧です。
 
-| properties                                          | result value                  | new Spec(iPhone 5) |
-|-----------------------------------------------------|-------------------------------|--------------------|
-| <a name="DEVICE">DEVICE                             | デバイスごとのユニークなIDです  | "iPhone 5"    |
-| <a name="OS">OS                                     | OS 名です | "iOS" | "Android" |
-| <a name="OS_VERSION">OS_VERSION                     | OS バージョンです。<br /> "Major.Minor.Patch" からなるSemVerです | "7.0.0" |
-| <a name="OS_FIRST_VERSION">OS_FIRST_VERSION         | デバイス発売時の OS バージョンのSemVerです | "6.0.0" |
-| <a name="OS_FINAL_VERSION">OS_FINAL_VERSION         | サポート終了時の OS バージョンのSemVerです | "7.1.2" |
-| <a name="USER_AGENT">USER_AGENT                     | UserAgent 文字列です | 略 |
-| <a name="BROWSER">BROWSER                           | ブラウザ名です | "Safari" |
-| <a name="BROWSER_ENGINE">BROWSER_ENGINE             | ブラウザのレンダリングエンジンです | "WebKit" |
-| <a name="BROWSER_VERSION">BROWSER_VERSION           | ブラウザのバージョンのSemVerです | "7.0.0" |
-| <a name="LANGUAGE">LANGUAGE                         | コンテンツ表示用の言語です | "en" |
-| <a name="WEB_VIEW">WEB_VIEW                         | WebView で動作している場合に true になります | false |
-| <a name="CHROME_TRIGGER">CHROME_TRIGGER             | ChromeTrigger.js が適用可能な場合に true になります | false |
-| <a name="DISPLAY_DPR">DISPLAY_DPR                   | Device Pixel Ratio の値です。<br />Retina デバイスでは 2 以上の値になります | 2 |
-| <a name="DISPLAY_INCH">DISPLAY_INCH                 | ディスプレイのサイズです。単位はinchです | 4 |
-| <a name="DISPLAY_LONG">DISPLAY_LONG                 | ディスプレイの長辺です。単位はpixelです | 1136 |
-| <a name="DISPLAY_SHORT">DISPLAY_SHORT               | ディスプレイの短辺です。単位はpixelです | 640 |
-| <a name="MAX_TOUCH_POINTS">MAX_TOUCH_POINTS         | 同時にタッチ可能なポイント数を指定します | 5 |
-| <a name="RAM">RAM                                   | デバイスに搭載されているRAM(MB)です | 1024 |
-| <a name="SOC">SOC                                   | SoC IDです | "A6" |
-| <a name="CPU_CLOCK">CPU_CLOCK                       | CPU クロック(MHz)です | 1.3 |
-| <a name="CPU_CORES">CPU_CORES                       | CPU のコア数です | 2 |
-| <a name="GPU">GPU                                   | GPU ID です | "SGX543MP3" |
-| <a name="GPU_GLFOPS">GPU_GLFOPS                     | GPU スコア(GFlops)です | 21.6 |
-| <a name="WEBGL_VERSION">WEBGL_VERSION               | 利用可能な WebGL のバージョン番号です  | 1.0 |
-| <a name="MAX_TEXTURE_SIZE">MAX_TEXTURE_SIZE         | GL_MAX_TEXTURE_SIZE の値(pixel)です | 4096 |
-| <a name="LOW_END_DEVICE">LOW_END_DEVICE             | ローエンドデバイスで true になります | false |
-| <a name="LOW_END_GPU">LOW_END_GPU                   | ローエンドGPUを搭載したデバイスで true になります | false |
+| properties                                          | result      |                                |
+|-----------------------------------------------------|-------------|--------------------------------|
+| <a name="DEVICE">DEVICE                             | "iPhone 5"  | デバイスごとのユニークなID     |
+| <a name="OS">OS                                     | "iOS"       | OS 名<br />Android, iOS, Windows, Mac, Firefox, "" のどれか |
+| <a name="OS_VERSION">OS_VERSION                     | "7.0.0"     | OS バージョン(SemVer)          |
+| <a name="OS_FIRST_VERSION">OS_FIRST_VERSION         | "6.0.0"     | デバイス発売時の OS バージョン(SemVer) |
+| <a name="OS_FINAL_VERSION">OS_FINAL_VERSION         | "7.1.2"     | サポート終了時の OS バージョン(SemVer) |
+| <a name="USER_AGENT">USER_AGENT                     | 略          | UserAgent 文字列 |
+| <a name="BROWSER">BROWSER                           | "Safari"    | ブラウザ名<br />Chrome, Firefox, AOSP, IE, Safari, WebKit, "" のどれか<br />Android Browser, WebView, Kindle は AOSP<br />Chromium WebView, SBrowser は Chrome |
+| <a name="BROWSER_ENGINE">BROWSER_ENGINE             | "WebKit"    | ブラウザのレンダリングエンジン<br />Blink, Trident, Gecko, WebKit, "" のどれか |
+| <a name="BROWSER_VERSION">BROWSER_VERSION           | "7.0.0"     | ブラウザのバージョン(SemVer) |
+| <a name="LANGUAGE">LANGUAGE                         | "en"        | コンテンツ表示用の言語 |
+| <a name="WEB_VIEW">WEB_VIEW                         | false       | WebView で動作している場合に true |
+| <a name="CHROME_TRIGGER">CHROME_TRIGGER             | false       | ChromeTrigger.js が適用可能な場合に true |
+| <a name="DISPLAY_DPR">DISPLAY_DPR                   | 2           | Device Pixel Ratio の値 |
+| <a name="DISPLAY_INCH">DISPLAY_INCH                 | 4           | ディスプレイのサイズ(inch) |
+| <a name="DISPLAY_LONG">DISPLAY_LONG                 | 1136        | ディスプレイの長辺(pixel) |
+| <a name="DISPLAY_SHORT">DISPLAY_SHORT               | 640         | ディスプレイの短辺(pixel) |
+| <a name="MAX_TOUCH_POINTS">MAX_TOUCH_POINTS         | 5           | 同時にタッチ可能なポイント数 |
+| <a name="RAM">RAM                                   | 1024        | デバイスのRAM(MB) |
+| <a name="SOC">SOC                                   | "A6"        | SoC ID     |
+| <a name="CPU_CLOCK">CPU_CLOCK                       | 1.3         | CPU クロック(MHz) |
+| <a name="CPU_CORES">CPU_CORES                       | 2           | CPU のコア数 |
+| <a name="GPU">GPU                                   | "SGX543MP3" | GPU ID |
+| <a name="GPU_GLFOPS">GPU_GLFOPS                     | 21.6        | GPU スコア(GFlops) |
+| <a name="WEBGL_VERSION">WEBGL_VERSION               | 1.0         | 利用可能な WebGL のバージョン番号  |
+| <a name="MAX_TEXTURE_SIZE">MAX_TEXTURE_SIZE         | 4096        | GL_MAX_TEXTURE_SIZE の値(pixel) |
+| <a name="LOW_END_DEVICE">LOW_END_DEVICE             | false       | ローエンドデバイスで true |
+| <a name="LOW_END_GPU">LOW_END_GPU                   | false       | ローエンドGPUで true |
 
 ### デバイス情報のエミュレーションについて
 
