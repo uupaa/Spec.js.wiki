@@ -95,7 +95,7 @@ console.log( spec.hasApp("Chrome") ); // Chrome がプリインされていれ�
 | <a name="CPU_CORES">CPU_CORES                       | 2           | CPU のコア数 |
 | <a name="GPU">GPU                                   | "SGX543MP3" | GPU ID |
 | <a name="GPU_GFLOPS">GPU_GFLOPS                     | 21.6        | GPU スコア(GFlops) |
-| <a name="WEBGL_CONTEXT">WEBGL_CONTEXT               | "webgl"     | 利用可能な WebGL の Context<br />webgl, webgl2, experimental-webgl, "" のどれか |
+| <a name="WEBGL_CONTEXT">WEBGL_CONTEXT               | "webgl"     | 利用可能な WebGL の Context<hr />webgl, webgl2, experimental-webgl, "" のどれか |
 | <a name="MAX_TEXTURE_SIZE">MAX_TEXTURE_SIZE         | 4096        | GL_MAX_TEXTURE_SIZE の値(pixel) |
 | <a name="LOW_END_DEVICE">LOW_END_DEVICE             | false       | ローエンドデバイスで true |
 | <a name="LOW_END_GPU">LOW_END_GPU                   | false       | ローエンドGPUで true |
@@ -108,12 +108,12 @@ BROWSER の値は、ベースブラウザを意味しています。
 
 | BROWSER           | 可能性のあるブラウザ |
 |-------------------|----------------------|
-| "Chrome"          | Chrome, Chromium WebView ベースの標準ブラウザ, Chromium を元に作られた S Browser |
+| "Chrome"          | Chrome<br />Chromium<br />Chromium WebView ベースの標準ブラウザ<br />S Browser |
 | "Firefox"         | Firefox              |
-| "AOSP"            | AOSP stock browser(Android Browser), Android 4.4未満のWebViewベースの標準ブラウザ Kindle(silk) browser |
-| "IE"              | Internet Explorer, Spartan |
-| "Safari"          | Safari, Mobile Safari |
-| "WebKit"          | WebKit, WebKit ベースブラウザ |
+| "AOSP"            | AOSP stock browser(Android Browser)<br />Android 4.4未満のWebViewベースの標準ブラウザ<br />Kindle(silk) browser |
+| "IE"              | Internet Explorer<br />Spartan |
+| "Safari"          | Safari<br />Mobile Safari |
+| "WebKit"          | WebKit<br />WebKit ベースブラウザ |
 | ""                | 不明なブラウザ        |
 
 
