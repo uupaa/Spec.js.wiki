@@ -35,7 +35,9 @@
 | HTL21         | Android 4.1.1     | Chrome   | Mozilla/5.0 (Linux; Android 4.1.1; HTL21 Build/JRO03C) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/33.0.1750.136 Mobile Safari/537.36 |
 | SC-04E        | Android 4.2.2     | S Browser | Mozilla/5.0 (Linux; Android 4.2.2; ja-jp; SC-04E  Build/JDQ39) AppleWebKit/535.19 (KHTML, like Gecko) Version/1.0 Chrome/18.0.1025.308 Mobile Safari/535.19 |
 | Nexus 5       | Android 4.4       | Chromium WebView | Mozilla/5.0 (Linux; Android 4.4; Nexus 5 Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36 |
+| HTC23         | Android 4.4.4     | Chromium WebView | Mozilla/5.0 (Linux; Android 4.4.4; HTL23 Build/KTU84P) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/33.0.0.0 Mobile Safari/537.36 |
 
 - [Gecko Version to Firefox OS Version table](https://developer.mozilla.org/ja/docs/Gecko_user_agent_string_reference)
 - Windows Phone UserAgent string is disharmony and crazy!
+
 
