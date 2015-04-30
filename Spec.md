@@ -82,7 +82,7 @@ console.log( spec.hasApp("Chrome") ); // Chrome がプリインされていれ�
 | <a name="BROWSER_ENGINE">BROWSER_ENGINE             | "WebKit"    | ブラウザのレンダリングエンジン<hr />Blink, Trident, Gecko, WebKit, "" のどれか |
 | <a name="BROWSER_VERSION">BROWSER_VERSION           | "7.0.0"     | ブラウザのバージョン(SemVer) |
 | <a name="LANGUAGE">LANGUAGE                         | "en"        | コンテンツ表示用の言語 |
-| <a name="WEB_VIEW">WEB_VIEW                         | false       | WebView で動作している場合に true |
+| <a name="WEB_VIEW">WEB_VIEW                         | false       | WebView でページを開いている場合に true |
 | <a name="CHROME_TRIGGER">CHROME_TRIGGER             | false       | ChromeTrigger.js が適用可能な場合に true |
 | <a name="DISPLAY_DPR">DISPLAY_DPR                   | 2           | Device Pixel Ratio の値 |
 | <a name="DISPLAY_INCH">DISPLAY_INCH                 | 4           | ディスプレイのサイズ(inch) |
