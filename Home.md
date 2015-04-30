@@ -15,7 +15,7 @@ spec.BROWSER                    // -> "Chrome"
 spec.BROWSER_ENGINE             // -> "Blink"
 spec.BROWSER_VERSION            // -> "29.0.1547"
 spec.LANGUAGE                   // -> "en", "ja", ...
-spec.WEB_VIEW                   // -> WebViewで実行中ならtrue
+spec.WEB_VIEW                   // -> WebView でページを開いていれば true
 spec.CHROME_TRIGGER             // -> false
 spec.DISPLAY_DPR                // -> 2
 spec.DISPLAY_INCH               // -> 7.0
