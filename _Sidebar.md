@@ -1,4 +1,4 @@
 - [Home](./Home)
     - [Spec API](./Spec)
     - [UserAgent Examples](./UserAgent-string)
-- [Update Information](./UpdateInformation)
+- [Release/Update Information](./UpdateInformation)
