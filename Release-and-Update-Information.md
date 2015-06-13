@@ -25,6 +25,7 @@
 | 2015-05-29 | DM-01G (Disney Mobile)               | Release      | docomo         |
 | 2015-05-28 | F-04G (ARROWS NX)                    | Release      | docomo         |
 | 2015-05-28 | SH-03G (AQUOS ZETA)                  | Release      | docomo         |
+| 2015-03-03 | SOL26 (Xperia Z3)                    | Patch        | [GPU_RESET](#sol26-gpu-reset) |
 | 2015-02-27 | 404KC (KYOCERA DIGNO U)              | Release      | Softbank       |
 | 2015-02-05 | F-01F (ARROWS NX F-01F)              | OS Update    | 4.2.2 -> 4.4.2 |
 
