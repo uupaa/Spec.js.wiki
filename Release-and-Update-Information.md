@@ -45,8 +45,10 @@
 
 # SOL26 GPU RESET PATCH
 
-[Xperia Z3 SOL26 用にパッチが配布されています](http://www.au.kddi.com/information/notice_mobile/update/update-20150303-01/)。このパッチを当てると、Chrome で Canvas の描画が崩れるといった不具合が修正されます。
+Xperia Z3 には、ブラウザゲームで画面の一部が拡大表示されたり、矩形が黒や特定の色で塗りつぶされるなど、GPU や ドライバを原因とする不具合が潜んでいます。この不具合は再現度はあまり高くないのですが、回避方法がなく、ゲームの進行が不能になるなどの症状となって現れます。発生環境は Chrome 39 〜 42で Canvas を使った場合になります。
 
-docomo や SoftBank から発売されている Xperia Z3 にはパッチが配布されていないため、ブラウザゲームで、画面の一部が拡大表示されたり、矩形が特定の色で塗りつぶされるなど、GPU由来の不具合が発生しています。
+この問題を解決する[パッチが au から配布されています](http://www.au.kddi.com/information/notice_mobile/update/update-20150303-01/)。このパッチを当てると、Canvas の描画崩壊が修正されます。
+
+docomo や SoftBank から発売されている Xperia Z3 (SO-01G, 401SO) にはこのパッチが配布されていないため、引き続き不具合が発生しています。Xperia Z3 Compact で発生するかどうかは未確認です。
 
 
