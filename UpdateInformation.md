@@ -15,18 +15,18 @@
 | 2015-06-12 | ??? (Xperia Z4)                         | Release      | SoftBank       |
 | 2015-06-11 | SOV31 (Xperia Z4)                       | Release      | au             |
 | 2015-06-10 | SO-03G (Xperia Z4)                      | Release      | au             |
-| 2015-06-09 | SCL23 (Galaxy S5)                       | OS Update    | 4.4.2 ▶ 5.0.0  | 
-| 2015-06-05 | HTV31 (HTC J butterfly)                 | Release      | au             | 
-| 2015-06-05 | SHV32 (AQUOS SERIE)                     | Release      | au             | 
-| 2015-06-04 | SC-04F (SAMSUNG GALAXY S5)              | OS Update    | 4.4.2 ▶ 5.0.0  |
-| 2015-06-02 | SC-02G (SAMSUNG GALAXY S5 ACTIVE)       | OS Update    | 4.4.2 ▶ 5.0.0  |
+| 2015-06-09 | SCL23 (Galaxy S5)                       | OS Update    | 4.4.2 > 5.0.0  |
+| 2015-06-05 | HTV31 (HTC J butterfly)                 | Release      | au             |
+| 2015-06-05 | SHV32 (AQUOS SERIE)                     | Release      | au             |
+| 2015-06-04 | SC-04F (SAMSUNG GALAXY S5)              | OS Update    | 4.4.2 > 5.0.0  |
+| 2015-06-02 | SC-02G (SAMSUNG GALAXY S5 ACTIVE)       | OS Update    | 4.4.2 > 5.0.0  |
 | 2015-05-29 | LGV32 (isai vivid)                      | Release      | au             |
-| 2015-05-29 | 404SC (Galaxy S6 edge)                  | Release      | SoftBank       | 
-| 2015-05-29 | DM-01G (Disney Mobile on docomo)        | Release      | docomo         |
+| 2015-05-29 | 404SC (Galaxy S6 edge)                  | Release      | SoftBank       |
+| 2015-05-29 | DM-01G (Disney Mobile)                  | Release      | docomo         |
 | 2015-05-28 | F-04G (ARROWS NX)                       | Release      | docomo         |
 | 2015-05-28 | SH-03G (AQUOS ZETA)                     | Release      | docomo         |
 | 2015-02-27 | 404KC (KYOCERA DIGNO U)                 | Release      | Softbank       |
-| 2015-02-05 | F-01F (FUJITSU ARROWS NX F-01F)         | OS Update    | 4.2.2 ▶ 4.4.2  |
+| 2015-02-05 | F-01F (ARROWS NX F-01F)                 | OS Update    | 4.2.2 > 4.4.2  |
 
 # パッチ提供/修理受付ポリシー
 
