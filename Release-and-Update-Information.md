@@ -10,7 +10,7 @@
 | 2015-06-xx | ??? (KYOCERA Qua tab 01)             | Release      | au             |
 | 2015-06-xx | SH-04G (AQUOS EVER)                  | Release      | docomo         |
 | 2015-06-xx | SH-05G (AQUOS PAD)                   | Release      | docomo         |
-| 2015-06-xx | SO-04G (Xperia A4)                   | Release      | docomo         |
+| 2015-06-18 | SO-04G (Xperia A4)                   | Release      | docomo         |
 | 2015-06-xx | ??? (AQUOS Xx)                       | Release      | SoftBank       |
 | 2015-06-12 | ??? (Xperia Z4)                      | Release      | SoftBank       |
 | 2015-06-11 | SOV31 (Xperia Z4)                    | Release      | au             |
