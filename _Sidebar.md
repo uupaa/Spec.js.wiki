@@ -1,6 +1,6 @@
 [Home](./Home)
 
-- [Spec API](./Spec)
+- [API](./Spec)
 - Appendix
   - [DeviceModel](./DeviceModel)
   - [UserAgent Examples](./UserAgent-string)
