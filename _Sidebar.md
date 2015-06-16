@@ -2,4 +2,4 @@
     - [Spec API](./Spec)
     - [UserAgent Examples](./UserAgent-string)
 - [Release/Update Information](./Release-and-Update-Information)
-- [GPU Spec](./GPUSpec)
+- [DeviceModel](./GPUSpec)
