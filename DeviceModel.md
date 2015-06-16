@@ -1,4 +1,4 @@
-# Chrome
+# Chrome + GPU Spec
 
 - [F-04G](./F-04G#gpu-spec)
 - [HTV31](./HTV31#gpu-spec)
