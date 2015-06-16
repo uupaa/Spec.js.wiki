@@ -1,5 +1,11 @@
 # API
 
+Spec オブジェクトは WebModule 名前空間に配置されています。  
+利用時は `window.WebModule.Spec.xxx` と記述してください。
+
+
+
+
 - [new Spec](#spec) - インスタンスを生成します
 - Method
     - [Spec#has](#specprototypehas) - [SpecCatalog] に一致するIDがあるか検索します
@@ -188,4 +194,3 @@ spec.hasFeature("64BIT")        // ARM64 または ATOM64 なら false
 ```
 
 [SpecCatalog]: https://github.com/uupaa/Spec.js/blob/master/lib/SpecCatalog.js
-
