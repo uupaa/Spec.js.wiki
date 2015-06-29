@@ -1,6 +1,8 @@
-spec.BROWSER はブラウザ名です。"Chrome", "Firefox", "AOSP", "IE", "Safari", "WebKit", "Chrome for iOS" の何れかになります。
+spec.BROWSER はブラウザ名です。
 
-以下のように対応しています。
+"Chrome", "Firefox", "AOSP", "IE", "Safari", "WebKit", "Chrome for iOS" の何れかになります。
+
+以下がブラウザ名とブラウザの対応状況です。
 
 - "Chrome"
     - Chrome, Chromium, Chromium WebView, S Browser
