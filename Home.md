@@ -43,6 +43,7 @@ spec.WEBGL_VERSION              // -> "WebGL 1.0 (OpenGL ES 3.0 ...)"
 spec.CHROME_TRIGGER             // -> false     (ChromeTrigger.jsが利用可能か)
 ```
 
+
 Feature Phone の情報を提供する [FPSpec.js](https://github.com/uupaa/FPSpec.js/wiki/FPSpec)もあります。
 
 
