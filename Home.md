@@ -29,17 +29,12 @@ spec.DISPLAY_SHORT              // -> 1200
 spec.SLOW_CPU                   // -> false     (遅いCPUで true)
 spec.SLOW_GPU                   // -> false     (遅いGPUで true)
 spec.OLD_DEVICE                 // -> false     (古いデバイスで true)
-spec.BLE                        // -> true      (BLE READY なら true)
-spec.NFC                        // -> true      (NFC READY なら true)
-spec.ATOM                       // -> false     (CPUがIntel ATOMなら true)
-spec.SIMD                       // -> true      (SIMD/NEONが利用可能なら true)
 spec.WEBP                       // -> 0xF       (WEBPが利用可能なら1以上の値)
 spec.WEB_VIEW                   // -> false     (WebView でページを開いていれば true)
 spec.CPU_MAX_THREADS            // -> 4         (WebWorkerから同時に利用可能なスレッド数)
 spec.GPU_MAX_TEXTURE_SIZE       // -> 4096      (GPUがサポートしている最大のテクスチャサイズ)
 spec.MAX_TOUCH_POINTS           // -> 5         (最大同時タッチ数)
 spec.WEBGL_CONTEXT              // -> "webgl"   (WebGL/WebGL2が利用可能か)
-spec.WEBGL_VERSION              // -> "WebGL 1.0 (OpenGL ES 3.0 ...)"
 spec.CHROME_TRIGGER             // -> false     (ChromeTrigger.jsが利用可能か)
 ```
 
