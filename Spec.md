@@ -10,8 +10,9 @@ Spec オブジェクトは WebModule 名前空間に配置されています。
 
 `new Spec()` は、デバイスの情報を収集し、Spec のインスタンスを返します。
 
-1. navigator.userAgent または Spec.USER_AGENT に指定された文字列を分解し、OSやブラウザ,デバイスIDを特定します
-2. [SpecCatalog] をデバイスIDで検索し、デバイス固有の情報を収集し分析を行います
+最初に navigator.userAgent または Spec.USER_AGENT に指定された文字列を分解し、OSやブラウザ,デバイスIDを特定します。  
+次に [SpecCatalog] をデバイスIDで検索し、デバイス固有の情報を収集し分析を行います。
+最後に収集した情報からデバイスの特性を判別し spec.xxx プロパティを設定します。
 
 
 ```js
