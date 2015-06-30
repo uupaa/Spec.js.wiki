@@ -95,4 +95,24 @@ if (spec.SLOW_CPU || spec.SLOW_GPU) {
     - 販売実績があり影響力の高いデバイスは、発売後も OS アップデートが継続的に行われます
     - 反対にあまり売れなかったデバイスや、問題の多いデバイスはアップデートされません
 
+## サポートポリシーに該当するデバイスの確認
 
+[Spec#SUPPORT_DEVICE](./Spec#support_device) を使うと、設定したサポートポリシーに該当するデバイスの一覧を確認できます。
+
+```js
+Spec.SETTING.CPU_SPEED_THRESHOLD  = 2.0; // 2.0 GHz 以上のCPUを持つデバイスのみをサポートしたい
+Spec.SETTING.CPU_CORES_THRESHOLD  = 4;   // クアッドコア以上のCPUを持つデバイスのみをサポートしたい
+Spec.SETTING.GPU_GFLOPS_THRESHOLD = 120; // 120 GFLOPS 以上のヌルヌル動くデバイスのみをサポートしたい
+Spec.SETTING.OLD_DEVICE_THRESHOLD = 12;  // 発売から12ヶ月(+6ヶ月)以内のデバイスのみをサポートしたい
+
+var spec = new Spec();
+spec.SUPPORT_DEVICE.join(", ");
+```
+
+> Nexus 9, Nexus 6, Mi Pad, SHIELD Tablet, SO-04G, DM-01G, SO-01G, SO-02G,
+> SC-01G, SC-02G, SC-03G, SH-01G, SH-02G, F-02G, F-03G, SC-04F, SO-04F,
+> SH-06F, SO-02F, KYV33, SHV31, KYV32, SCT21, LGV31, KYV31, SOL26, SCL24,
+> SOT21, HTL23, KYY23, SHL25, SCL23, LGL24, SOL24, SOL23, 402SH, 401SO,
+> KFSAWA, KFSAWI, KFAPWA, KFTHWA, Lumia 930"
+
+非サポートデバイスの一覧を確認するには[Spec#LEGACY_DEVICE](./Spec#legacy_device) を使います。
