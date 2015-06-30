@@ -6,19 +6,18 @@
 
 ## デバイスのサポートポリシーを明らかにする
 
-Spec.SETTING.xxx にパラメタを設定し…
+Spec.SETTING.xxx にパラメタを設定し、[Spec#SLOW_CPU](./Spec#slow_cpu), [Spec#SLOW_GPU](./Spec#slow_gpu), [Spec#OLD_DEVICE](./Spec#old_device) を参照することで、サポート対象のデバイスかどうかをブラウザ上で判別することができます。
 
 ```js
+// --- サポートポリシーを実装する ---
 Spec.SETTING.CPU_SPEED_THRESHOLD  = 2.0; // 2.0GHz 以上のCPUを持つデバイスのみをサポートしたい
 Spec.SETTING.CPU_CORES_THRESHOLD  = 4;   // クアッドコアのCPUを持つデバイスのみをサポートしたい
 Spec.SETTING.GPU_GFLOPS_THRESHOLD = 120; // 120GFLOPS 以上のヌルヌル動作するデバイスのみをサポートしたい
 Spec.SETTING.OLD_DEVICE_THRESHOLD = 40;  // 発売から40ヶ月(+6ヶ月)以内のデバイスのみをサポートしたい
-```
 
-[Spec#SLOW_CPU](./Spec#slow_cpu), [Spec#SLOW_GPU](./Spec#slow_gpu), [Spec#OLD_DEVICE](./Spec#old_device) を参照することで、サポート対象のデバイスかどうかをブラウザ上で判別することができます。
-
-```js
+// --- サポートポリシーに基づき判定する ---
 var spec = new Spec();
+
 if (spec.SLOW_CPU || spec.SLOW_GPU || spec.OLD_DEVICE || !spec.WEBGL_CONTEXT) {
   alert("お使いの端末はサポートしていません");
   location.href = "http://example.com";
