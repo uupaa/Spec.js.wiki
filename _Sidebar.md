@@ -1,6 +1,7 @@
 [Home](./Home)
 
 - [API](./Spec)
+  - [SupportPolicy](./SupportPolicy)
   - [UnknownDevice](./UnknownDevice)
 - Appendix
   - [DeviceModel](./DeviceModel)
