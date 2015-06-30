@@ -25,11 +25,11 @@ if (spec.SLOW_CPU || spec.SLOW_GPU) {
 
 ## デフォルト値の根拠について
 
-| ポリシー   | デフォルト値                  |
+| Property   | デフォルト値                  |
 |-----------|------------------------------|
-| SLOW_CPU  | 1.2GHz 以下で 2Core 以下のCPU |
-| SLOW_GPU  | 19GFLOPS 以下のGPU           |
-| OLD_DEVICE | 24ヶ月または30ヶ月が経過したデバイス |
+| [`Spec#SLOW_CPU`](./Spec#slow_cpu)  | 1.2 GHz 以下で 2 Core 以下の非力なCPU |
+| [`Spec#SLOW_GPU`](./Spec#slow_gpu)  | 19 GFLOPS 以下の非力なGPU           |
+| [`Spec#OLD_DEVICE`](./Spec#old_device) | 24ヶ月または30ヶ月が経過した古いデバイス |
 
 これらのデフォルト値は、以下を根拠に設定しています。
 
