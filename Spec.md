@@ -5,15 +5,13 @@ Spec オブジェクトは WebModule 名前空間に配置されています。
 
 - [new Spec](#new-spec) - インスタンスを生成します
 - [Spec#has](#specprototypehas) - [SpecCatalog] に一致するIDがあるか検索します
+- [Spec#xxx](#specproperties) - デバイススペック情報を取得できます。一部プロパティは設定もできます
 
 ## new Spec
 
-`new Spec()` は、デバイスの情報を収集し、Spec のインスタンスを返します。
+`new Spec()` は、デバイス情報の収集と分析を行い、Spec のインスタンスを返します。
 
-最初に navigator.userAgent または Spec.USER_AGENT に指定された文字列を分解し、OSやブラウザ,デバイスIDを特定します。  
-次に [SpecCatalog] をデバイスIDで検索し、デバイス固有の情報を収集し分析を行います。  
-最後に収集した情報からデバイスの特性を判別し spec.xxx プロパティを設定します。
-
+返されるインスタンスを通じてデバイスの情報を取得できます。
 
 ```js
 var spec = new Spec();
@@ -21,78 +19,275 @@ var spec = new Spec();
 console.log( spec.DEVICE ); // "Nexus 5"
 ```
 
-## Spec Properties
+デバイス情報の収集と分析は、以下のステップで実施します。
 
-以下は spec.xxx から取得できる情報の一覧です。
+1. `navigator.userAgent` からユーザエージェント情報を取得し `spec.USER_AGENT` に設定します
+2. `spec.USER_AGENT` を分解し、`spec.OS` や `spec.BROWSER`, `spec.DEVICE` を判別します
+3. [SpecCatalog] を `spec.DEVICE` で検索し、デバイスの静的情報を収集します
+4. 収集した情報を総合的に判断し、[Spec properties](#specproperties) を設定します
 
-| properties                                                        | result      |                   |
-|-------------------------------------------------------------------|-------------|-------------------|
-| <a name="DEVICE">[DEVICE](#device)                                | "iPhone 5"  | デバイスID        |
-| <a name="SOC">[SOC](#soc)                                         | "A6"        | SoC ID            |
-| <a name="GPU">[GPU](#gpu)                                         | "SGX543MP3" | GPU ID            |
-| <a name="RAM">[RAM](#ram)                                         | 1024        | デバイスのRAM(MB) |
-| <a name="OS">[OS](#os)                                            | "iOS"       | OS 名             |
-| <a name="OS_VERSION">[OS_VERSION](#os_version)                    | "7.0.0"     | OS バージョン(SemVer) |
-| <a name="USER_AGENT">[USER_AGENT](#user_agent)                    | 略          | UserAgent 文字列  |
-| <a name="BROWSER">[BROWSER](#browser)                             | "Safari"    | ブラウザ名        |
-| <a name="BROWSER_ENGINE">[BROWSER_ENGINE](#browser_engine)        | "WebKit"    | レンダリングエンジン |
-| <a name="BROWSER_VERSION">[BROWSER_VERSION](#browser_version)     | "7.0.0"     | ブラウザのバージョン(SemVer) |
-| <a name="LANGUAGE">[LANGUAGE](#language)                          | "en"        | コンテンツ表示用の言語 |
-| <a name="DISPLAY_DPR">[DISPLAY_DPR](#display_dpr)                 | 2           | Device Pixel Ratio の値 |
-| <a name="DISPLAY_INCH">[DISPLAY_INCH](#display_inch)              | 4           | ディスプレイのサイズ(inch) |
-| <a name="DISPLAY_LONG">[DISPLAY_LONG](#display_long)              | 1136        | ディスプレイの長辺(pixel) |
-| <a name="DISPLAY_SHORT">[DISPLAY_SHORT](#display_short)           | 640         | ディスプレイの短辺(pixel) |
-| <a name="SLOW_CPU">[SLOW_CPU](#slow_cpu)                          | false       | 遅いCPUで true |
-| <a name="SLOW_GPU">[SLOW_GPU](#slow_gpu)                          | false       | 遅いGPUで true |
-| <a name="OLD_DEVICE">[OLD_DEVICE](#old_device)                    | false       | 古いデバイスで true |
-| <a name="WEBP">[WEBP](#webp)                                      | 0xf         | WEBPが利用可能なら1以上の値 |
-| <a name="MAX_TOUCH_POINTS">[MAX_TOUCH_POINTS](#max_touch_points)  | 5           | 最大同時タッチ数 |
-| <a name="WEBGL_CONTEXT">[WEBGL_CONTEXT](#webgl_context)           | "webgl"     | WebGL/WebGL2が利用可能か |
-| <a name="MAX_TEXTURE_SIZE">[MAX_TEXTURE_SIZE](#max_texture_size)  | 4096        | 最大のテクスチャーサイズ |
-| <a name="WEB_VIEW">[WEB_VIEW](#web_view)                          | false       | WebView で動作しているなら true |
-| <a name="CHROME_TRIGGER">[CHROME_TRIGGER](#chrome_trigger)        | false       | ChromeTrigger.js 利用可能なら true |
 
 ## Spec.prototype.has
 
-Spec#has(ID:IDString):Boolean は、[SpecCatalog] を検索し、ID が DEVICE, SOC, GPU の何れかに存在する場合に true を返します。
+Spec#has(id:IDString):Boolean は、id が [SpecCatalog] に存在する場合に true を返します。
 
 ```js
 var spec = new Spec();
 
 spec.has("Nexus 7")    // -> true
 spec.has("Adreno 420") // -> true
+spec.has("A8X")        // -> true
+```
+
+## Spec Properties
+
+デバイス情報の一覧です。
+
+| properties                                                               | result      |                   |
+|--------------------------------------------------------------------------|-------------|-------------------|
+| <a name="DEVICE">[`spec.DEVICE`](#device)                                | "iPhone 5"  | デバイスID        |
+| <a name="SOC">[`spec.SOC`](#soc)                                         | "A6"        | SoC ID            |
+| <a name="GPU">[`spec.GPU`](#gpu)                                         | "SGX543MP3" | GPU ID            |
+| <a name="RAM">[`spec.RAM`](#ram)                                         | 1024        | デバイスのRAM(MB) |
+| <a name="OS">[`spec.OS`](#os)                                            | "iOS"       | OS 名             |
+| <a name="OS_VERSION">[`spec.OS_VERSION`](#os_version)                    | "7.0.0"     | OS バージョン(SemVer) |
+| <a name="USER_AGENT">[`spec.USER_AGENT`](#user_agent)                    | 略          | UserAgent 文字列  |
+e <a name="BROWSER">[`spec.BROWSER`](#browser)                             | "Safari"    | ブラウザ名        |
+| <a name="BROWSER_ENGINE">[`spec.BROWSER_ENGINE`](#browser_engine)        | "WebKit"    | レンダリングエンジン |
+| <a name="BROWSER_VERSION">[`spec.BROWSER_VERSION`](#browser_version)     | "7.0.0"     | ブラウザのバージョン(SemVer) |
+| <a name="LANGUAGE">[`spec.LANGUAGE`](#language)                          | "en"        | コンテンツ表示用の言語 |
+| <a name="DISPLAY_DPR">[`spec.DISPLAY_DPR`](#display_dpr)                 | 2           | Device Pixel Ratio の値 |
+| <a name="DISPLAY_INCH">[`spec.DISPLAY_INCH`](#display_inch)              | 4           | ディスプレイのサイズ(inch) |
+| <a name="DISPLAY_LONG">[`spec.DISPLAY_LONG`](#display_long)              | 1136        | ディスプレイの長辺(pixel) |
+| <a name="DISPLAY_SHORT">[`spec.DISPLAY_SHORT`](#display_short)           | 640         | ディスプレイの短辺(pixel) |
+| <a name="SLOW_CPU">[`spec.SLOW_CPU`](#slow_cpu)                          | false       | 遅いCPUで true |
+| <a name="SLOW_GPU">[`spec.SLOW_GPU`](#slow_gpu)                          | false       | 遅いGPUで true |
+| <a name="OLD_DEVICE">[`spec.OLD_DEVICE`](#old_device)                    | false       | 古いデバイスで true |
+| <a name="WEBP">[`spec.WEBP`](#webp)                                      | 0xf         | WEBPが利用可能なら1以上の値 |
+| <a name="MAX_TOUCH_POINTS">[`spec.MAX_TOUCH_POINTS`](#max_touch_points)  | 5           | 最大同時タッチ数 |
+| <a name="WEBGL_CONTEXT">[`spec.WEBGL_CONTEXT`](#webgl_context)           | "webgl"     | WebGL/WebGL2が利用可能か |
+| <a name="WEB_VIEW">[`spec.WEB_VIEW`](#web_view)                          | false       | WebView で動作しているなら true |
+| <a name="CHROME_TRIGGER">[`spec.CHROME_TRIGGER`](#chrome_trigger)        | false       | ChromeTrigger.js 利用可能なら true |
+
+## DEVICE
+
+`USER_AGENT` から取得したデバイスID です。
+
+[SpecCatalog] に記載されていないデバイスIDは [不明なデバイス](./UnknownDevice)として扱われます。
+
+```js
+var spec = new Spec(); // in MacBookPro
+
+spec.DEVICE     // -> ""
+spec.USER_AGENT // -> ""Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/43.0.2357.124 Safari/537.36""
+```
+
+## SOC
+
+System-on-a-chip です。
+
+```js
+var spec = new Spec();
+
+spec.SOC // -> "MSM8255"
+```
+
+## GPU
+
+GPU です。
+
+```js
+var spec = new Spec();
+
+spec.GPU // -> "ADRENO 320"
+```
+
+
+## RAM
+
+デバイスに搭載されているメモリです。単位はMBです。
+
+```js
+var spec = new Spec();
+
+spec.RAM // -> 2048
+```
+
+## OS
+
+USER_AGENT から取得した OS名です。"Android", "iOS", "Windows", "Mac", "Firefox" の何れかになります。
+
+## OS_VERSION
+
+spec.USER_AGENT から取得した OS_VERSION 文字列(SemVer) です。
+
+```js
+var spec = new Spec();
+
+spec.OS_VERSION                // -> "4.4.2"
+parseFloat( spec.OS_VERSION )  // -> 4.4
+parseInt( spec.OS_VERSION )    // -> 4
+```
+
+## USER_AGENT
+
+navigator.userAgent から取得した文字列が設定されています。
+
+spec.USER_AGENT = ... で設定もできます。
+
+```js
+var spec = new Spec();
+
+spec.USER_AGENT = "Mozilla/5.0 (Linux; Android 4.3; Nexus 7 Build/JWR66N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/27.0.1453.111 Safari/537.36";
+spec.DEVICE // -> "Nexus 7 2nd"
+
+spec.USER_AGENT = "Mozilla/5.0 (Linux; Android 4.4; Nexus 5 Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
+spec.DEVICE // -> "Nexus 5"
 ```
 
 ## BROWSER
 
-spec.BROWSER はブラウザ名です。
+spec.USER_AGENT から取得したブラウザ名です。"Chrome", "Firefox", "AOSP", "IE", "Safari", "WebKit", "Chrome for iOS" の何れかになります。
 
-"Chrome", "Firefox", "AOSP", "IE", "Safari", "WebKit", "Chrome for iOS" の何れかになります。
+以下は、ブラウザ名とブラウザの対応表です。
 
-以下がブラウザ名とブラウザの対応状況です。
 
-- "Chrome"
-    - Chrome, Chromium
-    - Chromium WebView
-    - S Browser
-- "Firefox"
-    - Firefox
-- "AOSP"
-    - AOSP stock browser(Android Browser)
-    - Android 4.4 未満の WebView ベースの標準ブラウザ
-    - Kindle(silk) browser
-- "IE"
-    - Internet Explorer
-    - Edge (Spartan)
-- "Safari"
-    - Safari
-    - iOS Mobile Safari
-- "WebKit"
-    - Safari
-- "Chrome for iOS"
-    - Chrome for iOS
+| spec.BROWSER  | Candidate                                     |
+|---------------|-----------------------------------------------|
+| "Chrome"      | Chrome, Chromium, Chromium WebView, S Browser |
+| "Firefox"     | Firefox                                       |
+| "AOSP"        | Android Browser, Kindle(silk) browser         |
+| "IE"          | Internet Explorer, Edge (Spartan)             |
+| "Safari"      | Safari, iOS Mobile Safari                     |
+| "WebKit"      | WebKit based browser                          |
+| "Chrome for iOS" | Chrome for iOS                             |
+
+AOSP Browser は、Android 4.4 未満に搭載されている WebView ベースの標準ブラウザ(AOSP Stock Browser)です。
+
+
+## BROWSER_ENGINE
+
+spec.BROWSER を元に設定されるブラウザエンジン名です。 "Blink", "Gecko", "Trident", "WebKit" の何れかになります。
+
+
+| spec.BROWSER  | spec.BROWSER_ENGINE   |
+|---------------|-----------------------|
+| "Chrome"      | "Blink"               |
+| "Firefox"     | "Gecko"               |
+| "IE"          | "Trident"             |
+| "AOSP"        | "WebKit"              |
+| "Safari"      | "WebKit"              |
+| "WebKit"      | "WebKit"              |
+| "Chrome for iOS" | "WebKit"           |
+
+## BROWSER_VERSION
+
+spec.USER_AGENT から取得したブラウザのバージョン番号(SemVer) です。
+
+```js
+var spec = new Spec();
+
+spec.BROWSER_VERSION                // -> "30.0.0"
+parseFloat( spec.BROWSER_VERSION )  // -> 30.0
+parseInt( spec.BROWSER_VERSION )    // -> 30
+```
+
+
+## LANGUAGE
+
+コンテンツで使用している言語です。"en" や "ja" などになります
+
+
+## DISPLAY_DPR
+
+ディスプレイの device pixel ratio の値です。 2.0 以上は Retina Display と呼ばれます。
+
+## DISPLAY_INCH
+
+ディスプレイの対角線の長さです
+
+## DISPLAY_LONG
+
+ディスプレイの長辺の長さです。
+
+## DISPLAY_SHORT
+
+ディスプレイの短辺の長さです。
+
+## SLOW_CPU
+
+遅い CPU を搭載したデバイスで true になります。
+
+この値は Spec.SETTING.CPU_SPEED_THRESHOLD と CPU_CORES_THRESHOLD で調整できます。  
+デフォルトでは、1.2GHz 以下で 2Core 以下のCPUで true になります。
+
+(SupportPolicy](./SupportPolicy) を参照してください。
+
+## SLOW_GPU
+
+遅い GPU を搭載したデバイスで true になります。
+
+この値は  Spec.SETTING.GPU_GFLOPS_THRESHOLD で調整できます。  
+デフォルトでは、19GFLOPS 以下のGPUで true になります。
+
+(SupportPolicy](./SupportPolicy) を参照してください。
+
+## OLD_DEVICE
+
+発売から一定時間が経過したデバイスで true になります。
+
+この値は Spec.SETTING.OLD_DEVICE_THRESHOLD で調整できます。--
+デフォルトでは発売から24ヶ月以上経過したデバイスで true になります。ただし発売後にOS の version up が実施されたデバイスは+6ヶ月経過後(つまり30ヶ月後)に true になります。
+
+(SupportPolicy](./SupportPolicy) を参照してください。
+
+## WEBP
+
+デバイスが WebP をサポートしている場合は 0 以上の数値になります。
+
+| WEBP  | Support function          |
+|-------|---------------------------|
+| 0x01  | WebP lossy support        |
+| 0x02  | WebP lossless support     |
+| 0x04  | WebP alpha support        |
+| 0x08  | WebP animation            |
+
+## MAX_TOUCH_POINTS
+
+デバイスの最大同時タッチ数です。
+
+## WEBGL_CONTEXT
+
+WebGL のコンテキストに指定できる文字列が格納されています。
+
+| WEBGL_CONTEXT         |                           |
+|-----------------------|---------------------------|
+| "webgl2"              | WebGL2 が利用できます     |
+| "experimental-webgl2" | WebGL2 が利用できます     |
+| "webgl"               | WebGL が利用できます      |
+| "experimental-webgl"  | WebGL が利用できます      |
+| ""                    | WebGL は利用できません    |
+
+```js
+var spec = new Spec();
+
+if (spec.WEBGL_CONTEXT) {
+    var canvas = document.createElement("canvas");
+    var wgl = canvas.getContext(spec.WEBGL_CONTEXT);
+    ...
+}
+```
+
+## WEB_VIEW
+
+WebView でページを表示している場合に true になります。
+
+## CHROME_TRIGGER
+
+[ChromeTrigger.js](https://github.com/uupaa/ChromeTrigger.js/wiki) が利用可能な場合に true になります。
 
 
 
 [SpecCatalog]: https://github.com/uupaa/Spec.js/blob/master/lib/SpecCatalog.js
+
 
