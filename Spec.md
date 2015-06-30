@@ -24,7 +24,7 @@ console.log( spec.DEVICE ); // "Nexus 5"
 1. `navigator.userAgent` からユーザエージェント情報を取得し `spec.USER_AGENT` に設定します
 2. `spec.USER_AGENT` を分解し、`spec.OS` や `spec.BROWSER`, `spec.DEVICE` を判別します
 3. [SpecCatalog] を `spec.DEVICE` で検索し、デバイスの静的情報を収集します
-4. 収集した情報を総合的に判断し、[Spec properties](#specproperties) を設定します
+4. 収集した情報を総合的に判断し、[Spec properties](#spec-properties) を設定します
 
 
 ## Spec.prototype.has
@@ -52,7 +52,7 @@ spec.has("A8X")        // -> true
 | <a name="OS">[`spec.OS`](#os)                                            | "iOS"       | OS 名             |
 | <a name="OS_VERSION">[`spec.OS_VERSION`](#os_version)                    | "7.0.0"     | OS バージョン(SemVer) |
 | <a name="USER_AGENT">[`spec.USER_AGENT`](#user_agent)                    | 略          | UserAgent 文字列  |
-e <a name="BROWSER">[`spec.BROWSER`](#browser)                             | "Safari"    | ブラウザ名        |
+| <a name="BROWSER">[`spec.BROWSER`](#browser)                             | "Safari"    | ブラウザ名        |
 | <a name="BROWSER_ENGINE">[`spec.BROWSER_ENGINE`](#browser_engine)        | "WebKit"    | レンダリングエンジン |
 | <a name="BROWSER_VERSION">[`spec.BROWSER_VERSION`](#browser_version)     | "7.0.0"     | ブラウザのバージョン(SemVer) |
 | <a name="LANGUAGE">[`spec.LANGUAGE`](#language)                          | "en"        | コンテンツ表示用の言語 |
@@ -84,7 +84,7 @@ spec.USER_AGENT // -> ""Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_5) AppleWebK
 
 ## SOC
 
-System-on-a-chip です。
+System-on-a-chip の名前です。
 
 ```js
 var spec = new Spec();
@@ -94,7 +94,7 @@ spec.SOC // -> "MSM8255"
 
 ## GPU
 
-GPU です。
+GPU の名前です。
 
 ```js
 var spec = new Spec();
@@ -115,11 +115,11 @@ spec.RAM // -> 2048
 
 ## OS
 
-USER_AGENT から取得した OS名です。"Android", "iOS", "Windows", "Mac", "Firefox" の何れかになります。
+[`spec.USER_AGENT`](#user_agent) から取得した OS名です。"Android", "iOS", "Windows", "Mac", "Firefox" の何れかになります。
 
 ## OS_VERSION
 
-spec.USER_AGENT から取得した OS_VERSION 文字列(SemVer) です。
+[`spec.USER_AGENT`](#user_agent) から取得した OS_VERSION 文字列(SemVer) です。
 
 ```js
 var spec = new Spec();
@@ -133,7 +133,7 @@ parseInt( spec.OS_VERSION )    // -> 4
 
 navigator.userAgent から取得した文字列が設定されています。
 
-spec.USER_AGENT = ... で設定もできます。
+`spec.USER_AGENT = ...` で設定もできます。
 
 ```js
 var spec = new Spec();
@@ -147,7 +147,7 @@ spec.DEVICE // -> "Nexus 5"
 
 ## BROWSER
 
-spec.USER_AGENT から取得したブラウザ名です。"Chrome", "Firefox", "AOSP", "IE", "Safari", "WebKit", "Chrome for iOS" の何れかになります。
+[`spec.USER_AGENT`](#user_agent) から取得したブラウザ名です。"Chrome", "Firefox", "AOSP", "IE", "Safari", "WebKit", "Chrome for iOS" の何れかになります。
 
 以下は、ブラウザ名とブラウザの対応表です。
 
@@ -167,7 +167,7 @@ AOSP Browser は、Android 4.4 未満に搭載されている WebView ベース�
 
 ## BROWSER_ENGINE
 
-spec.BROWSER を元に設定されるブラウザエンジン名です。 "Blink", "Gecko", "Trident", "WebKit" の何れかになります。
+[`spec.BROWSER`](#browser) を元に設定されるブラウザエンジン名です。 "Blink", "Gecko", "Trident", "WebKit" の何れかになります。
 
 
 | spec.BROWSER  | spec.BROWSER_ENGINE   |
@@ -182,7 +182,7 @@ spec.BROWSER を元に設定されるブラウザエンジン名です。 "Blink
 
 ## BROWSER_VERSION
 
-spec.USER_AGENT から取得したブラウザのバージョン番号(SemVer) です。
+[`spec.USER_AGENT`](#user_agent) から取得したブラウザのバージョン番号(SemVer) です。
 
 ```js
 var spec = new Spec();
@@ -204,49 +204,55 @@ parseInt( spec.BROWSER_VERSION )    // -> 30
 
 ## DISPLAY_INCH
 
-ディスプレイの対角線の長さです
+ディスプレイの対角線の長さです。
 
 ## DISPLAY_LONG
 
-ディスプレイの長辺の長さです。
+ディスプレイの長辺の長さです。単位は pixel です。
 
 ## DISPLAY_SHORT
 
-ディスプレイの短辺の長さです。
+ディスプレイの短辺の長さです。単位は pixel です。
 
 ## SLOW_CPU
 
 遅い CPU を搭載したデバイスで true になります。
 
-この値は Spec.SETTING.CPU_SPEED_THRESHOLD と CPU_CORES_THRESHOLD で調整できます。  
+この値は `Spec.SETTING.CPU_SPEED_THRESHOLD` と `CPU_CORES_THRESHOLD` で調整できます。
+
 デフォルトでは、1.2GHz 以下で 2Core 以下のCPUで true になります。
 
-(SupportPolicy](./SupportPolicy) を参照してください。
+[SupportPolicy](./SupportPolicy) を参照してください。
 
 ## SLOW_GPU
 
 遅い GPU を搭載したデバイスで true になります。
 
-この値は  Spec.SETTING.GPU_GFLOPS_THRESHOLD で調整できます。  
+この値は  `Spec.SETTING.GPU_GFLOPS_THRESHOLD` で調整できます。
+
 デフォルトでは、19GFLOPS 以下のGPUで true になります。
 
-(SupportPolicy](./SupportPolicy) を参照してください。
+[SupportPolicy](./SupportPolicy) を参照してください。
 
 ## OLD_DEVICE
 
 発売から一定時間が経過したデバイスで true になります。
 
-この値は Spec.SETTING.OLD_DEVICE_THRESHOLD で調整できます。--
-デフォルトでは発売から24ヶ月以上経過したデバイスで true になります。ただし発売後にOS の version up が実施されたデバイスは+6ヶ月経過後(つまり30ヶ月後)に true になります。
+この値は `Spec.SETTING.OLD_DEVICE_THRESHOLD` で調整できます。
 
-(SupportPolicy](./SupportPolicy) を参照してください。
+デフォルトでは発売から24ヶ月経過したデバイスで true になり、
+OS バージョンアップが行われたデバイスは30ヶ月後に true になります。
+
+[SupportPolicy](./SupportPolicy) を参照してください。
 
 ## WEBP
 
-デバイスが WebP をサポートしている場合は 0 以上の数値になります。
+デバイスが WebP をサポートしている場合は 0 以上の数値になります。0x0f なら全ての機能が利用できます。
+
 
 | WEBP  | Support function          |
 |-------|---------------------------|
+| 0x00  | WebP は利用できません     |
 | 0x01  | WebP lossy support        |
 | 0x02  | WebP lossless support     |
 | 0x04  | WebP alpha support        |
@@ -254,7 +260,7 @@ parseInt( spec.BROWSER_VERSION )    // -> 30
 
 ## MAX_TOUCH_POINTS
 
-デバイスの最大同時タッチ数です。
+デバイスの最大同時タッチ数です。1 ならマルチタッチ機能は利用できません
 
 ## WEBGL_CONTEXT
 
@@ -262,11 +268,11 @@ WebGL のコンテキストに指定できる文字列が格納されていま�
 
 | WEBGL_CONTEXT         |                           |
 |-----------------------|---------------------------|
-| "webgl2"              | WebGL2 が利用できます     |
-| "experimental-webgl2" | WebGL2 が利用できます     |
+| ""                    | WebGL は利用できません    |
 | "webgl"               | WebGL が利用できます      |
 | "experimental-webgl"  | WebGL が利用できます      |
-| ""                    | WebGL は利用できません    |
+| "webgl2"              | WebGL2 が利用できます     |
+| "experimental-webgl2" | WebGL2 が利用できます     |
 
 ```js
 var spec = new Spec();
