@@ -100,10 +100,10 @@ if (spec.SLOW_CPU || spec.SLOW_GPU) {
 [Spec#SUPPORT_DEVICE](./Spec#support_device) を使うと、設定したサポートポリシーに該当するデバイスの一覧を確認できます。
 
 ```js
-Spec.SETTING.CPU_SPEED_THRESHOLD  = 2.0; // 2.0 GHz 以上のCPUを持つデバイスのみをサポートしたい
-Spec.SETTING.CPU_CORES_THRESHOLD  = 4;   // クアッドコア以上のCPUを持つデバイスのみをサポートしたい
-Spec.SETTING.GPU_GFLOPS_THRESHOLD = 120; // 120 GFLOPS 以上のヌルヌル動くデバイスのみをサポートしたい
-Spec.SETTING.OLD_DEVICE_THRESHOLD = 12;  // 発売から12ヶ月(+6ヶ月)以内のデバイスのみをサポートしたい
+Spec.SETTING.CPU_SPEED_THRESHOLD  = 1.5; // 1.5 GHz 以下の遅いCPUはサポートしたくない
+Spec.SETTING.CPU_CORES_THRESHOLD  = 2;   // デュアルコア以下の遅いCPUはサポートしたくない
+Spec.SETTING.GPU_GFLOPS_THRESHOLD = 80;  // 80 GFLOPS 以下のヌルヌル動かないデバイスはサポートしたくない
+Spec.SETTING.OLD_DEVICE_THRESHOLD = 36;  // 発売から36ヶ月(+6ヶ月)以上経過したデバイスはサポートしたくない
 
 var spec = new Spec();
 spec.SUPPORT_DEVICE.join(", ");
@@ -117,6 +117,7 @@ spec.SUPPORT_DEVICE.join(", ");
 > KYV33, SHV31, KYV32, SCT21, LGV31, KYV31, SOL26, SCL24, AST21, SOT21, HTL23, KYY23,
 > SHL25, SCL23, SOL25, LGL24, SHT22, SHL24, LGL23, SOL24, FJT21, SOL23, SCL22, KYL22,
 > LGL22, SHL23, FJL22, 402SO, 404SC, 402SH, 401SO, 304SH, SBM303SH, DM016SH, 301F,
-> SBM302SH, KFSAWA, KFSAWI, KFAPWA, KFAPWI, KFTHWA, KFTHWI, Lumia 930, Lumia Icon, Lumia 1520"
+> SBM302SH, KFSAWA, KFSAWI, KFAPWA, KFAPWI, KFTHWA, KFTHWI, Lumia 930, Lumia Icon, Lumia 1520
 
 非サポートデバイスの一覧を確認するには[Spec#LEGACY_DEVICE](./Spec#legacy_device) を使います。
+
