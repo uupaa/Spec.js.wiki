@@ -3,10 +3,10 @@
 
 - iOS なら iPhone 5 によく似たデバイスとして扱います
 - Android なら Nexus 5 によく似たデバイスとして扱います
-- USER_AGENT から取得できた情報は各プロパティにそのまま設定します
-    - spec.DEVICE, spec.OS, spec.OS_VERSION などは USER_AGENT から取得した値になります
+- [Spec#USER_AGENT](./Spec#user_agent) から取得できた情報は各プロパティにそのまま設定します
+    - Spec#DEVICE, Spec#OS, Spec#OS_VERSION などは USER_AGENT から取得した値になります
 
-以下に、架空のデバイス Nexus Ace の USER_AGENT を設定した場合の挙動を示します
+以下は、USER_AGENT に架空のデバイス **Nexus Ace** を設定した例です。
 
 ```js
 var spec = new Spec();
@@ -23,3 +23,5 @@ console.log( spec.GPU );        // "ADRENO 330" (Nexus 5 の GPU です)
 
 console.log( spec.has(spec.DEVICE) ); // false  (SpecCatalog に存在しないデバイスIDです)
 ```
+
+[SpecCatalog]: https://github.com/uupaa/Spec.js/blob/master/lib/SpecCatalog.js
