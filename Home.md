@@ -53,5 +53,5 @@ spec.CHROME_TRIGGER             // -> false     (ChromeTrigger.jsが利用可能
 
 **ゴーストデバイス** に取り憑かれ、疲弊し「Web は(古くて非力なデバイスが多くて)ダメだ」「Web は死んだ」と言う人もいますが、そういう人にこそ Spec.js を使ってもらいたいと考えています。
 
-Spec.js は、[何をサポートし何をサポートしないかの線を明確に引くための情報](./SupportPolicy) を提供しています。
+Spec.js は、[デバイスを断捨離するための情報と機能](./SupportPolicy) を提供しています。
 
