@@ -5,7 +5,7 @@ Spec オブジェクトは WebModule 名前空間に配置されています。
 
 - [new Spec](#new-spec) - インスタンスを生成します
 - [Spec#has](#specprototypehas) - [SpecCatalog] に一致するIDがあるか検索します
-- [Spec#xxx](#specproperties) - デバイススペック情報を取得できます。一部プロパティは設定もできます
+- [Spec#xxx](#specproperties) - デバイススペック情報を取得できます。一部のプロパティは設定もできます
 
 ## new Spec
 
@@ -60,6 +60,7 @@ spec.has("A8X")        // -> true
 | <a name="DISPLAY_INCH">[`spec.DISPLAY_INCH`](#display_inch)              | 4           | ディスプレイのサイズ(inch) |
 | <a name="DISPLAY_LONG">[`spec.DISPLAY_LONG`](#display_long)              | 1136        | ディスプレイの長辺(pixel) |
 | <a name="DISPLAY_SHORT">[`spec.DISPLAY_SHORT`](#display_short)           | 640         | ディスプレイの短辺(pixel) |
+| <a name="LEGACY">[`spec.LEGACY`](#legacy)                                | `[...]`     | レガシーデバイスIDの一覧 |
 | <a name="SLOW_CPU">[`spec.SLOW_CPU`](#slow_cpu)                          | false       | 遅いCPUで true |
 | <a name="SLOW_GPU">[`spec.SLOW_GPU`](#slow_gpu)                          | false       | 遅いGPUで true |
 | <a name="OLD_DEVICE">[`spec.OLD_DEVICE`](#old_device)                    | false       | 古いデバイスで true |
@@ -214,6 +215,32 @@ parseInt( spec.BROWSER_VERSION )    // -> 30
 
 ディスプレイの短辺の長さです。単位は pixel です。
 
+## LEGACY
+
+SLOW_CPU, SLOW_GPU, OLD_DEVICE が全て true になるデバイスのID を列挙します。
+
+```js
+var spec = new Spec();
+
+spec.LEGACY.join(", ");
+
+iPhone 4S, iPhone 4, iPhone 3GS, iPhone 3G, iPad 2, iPad, iPad mini,
+iPod touch 5, iPod touch 4, iPod touch 3,
+Galaxy Nexus, Nexus S, Nexus One, SC-01E, L-06D, L-06DJOJO, SH-06DNERV,
+SH-07D, P-06D, P-08D, F-09D, F-11D, F-12D, L-01D, L-02D, N-04D, N-06D,
+SC-01D, SC-03D, SC-04D, SC-05D, SH-01D, SH-02D, SH-04D, SH-06D, SO-01D,
+P-01D, P-02D, P-04D, P-05D, F-01D, F-03D, F-05D, F-07D, F-08D, T-01D,
+SO-01C, SO-02C, SO-03C, SH-13C, N-04C, N-06C, P-07C, F-12C, L-04C, L-06C,
+L-07C, T-01C, SH-03C, SC-01C, SC-02B, SH-10B, SO-01B, IS17SH, IS15SH,
+URBANO PROGRESSO, IS12S, IS12M, INFOBAR C01, IS11LG, IS12F, IS14SH, IS11N,
+ISW11F, ISW11K, IS13SH, ISW12HT, ISW11M, EIS01PT, IS11PT, IS11T, IS11CA,
+INFOBAR A01, IS12SH, IS11SH, IS11S, ISW11HT, IS06, IS05, IS04, IS03, IS01,
+SBM204SH, WX04K, DM013SH, SBM107SHB, WX06K, SBM107SH, SBM102SH2, 102P,
+SBM104SH, DM012SH, 101K, SBM103SH, 101N, 101P, SBM102SH, DM011SH, SBM101SH,
+DM010SH, DM009SH, SBM009SHY, SBM007SHK, SBM009SH, 003P, SBM007SHJ, SBM007SH,
+SBM006SH, SBM005SH, 001DL, SBM003SH, 001HT, NW-Z1000Series, KFTT, KFOT
+```
+
 ## SLOW_CPU
 
 遅い CPU を搭載したデバイスで true になります。
@@ -295,5 +322,6 @@ WebView でページを表示している場合に true になります。
 
 
 [SpecCatalog]: https://github.com/uupaa/Spec.js/blob/master/lib/SpecCatalog.js
+
 
 
