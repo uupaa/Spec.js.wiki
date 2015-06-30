@@ -217,7 +217,7 @@ parseInt( spec.BROWSER_VERSION )    // -> 30
 
 ## LEGACY
 
-SLOW_CPU, SLOW_GPU, OLD_DEVICE が全て true になるデバイスのID を列挙します。
+SLOW_CPU, SLOW_GPU, OLD_DEVICE が全て true になるデバイスのID を列挙し、`[DeviceID, ...]` の配列を返します。
 
 ```js
 var spec = new Spec();
