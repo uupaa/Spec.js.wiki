@@ -1,6 +1,33 @@
-Spec.js には、[Spec#SLOW_CPU](./Spec#slow_cpu), [Spec#SLOW_GPU](./Spec#slow_gpu), [Spec#OLD_DEVICE](./Spec#old_device) があります。これらはデバイスが古いかどうかを客観的に示すプロバティです。 
+このエントリでは、Spec.js のデバイスを断捨離するための情報と機能について説明します。
 
-SLOW_CPU や SLOW_GPU は具体的には **2012年夏頃に国内で発売された Android 4.0 なデバイスや、ローエンドなデバイス** で true になります。
+サービスの提供者がデバイスのサポートポリシーを予め決めておき、それをソースコードに明記する事が可能になります。
+------
+
+## デバイスのサポートポリシーを明らかにする
+
+Spec.SETTING.xxx にパラメタを設定し…
+
+```js
+Spec.SETTING.CPU_SPEED_THRESHOLD  = 2.0; // 2.0GHz 以上のCPUを持つデバイスのみをサポートしたい
+Spec.SETTING.CPU_CORES_THRESHOLD  = 4;   // クアッドコアのCPUを持つデバイスのみをサポートしたい
+Spec.SETTING.GPU_GFLOPS_THRESHOLD = 120; // 120GFLOPS 以上のヌルヌル動作するデバイスのみをサポートしたい
+Spec.SETTING.OLD_DEVICE_THRESHOLD = 40;  // 発売から40ヶ月(+6ヶ月)以内のデバイスのみをサポートしたい
+```
+
+[Spec#SLOW_CPU](./Spec#slow_cpu), [Spec#SLOW_GPU](./Spec#slow_gpu), [Spec#OLD_DEVICE](./Spec#old_device) を参照することで、サポート対象のデバイスかどうかをブラウザ上で判別することができます。
+
+```js
+var spec = new Spec();
+if (spec.SLOW_CPU || spec.SLOW_GPU || spec.OLD_DEVICE || !spec.WEBGL_CONTEXT) {
+  alert("お使いの端末はサポートしていません");
+  location.href = "http://example.com";
+}
+```
+
+### 2012年夏モデルを断捨離する
+
+2012年夏頃に国内で発売された Android 4.0 なデバイスや、古い iOS デバイスを判別する例です。
+Spec.SETTING.xxx は設定せずデフォルト値のまま使います。
 
 ```js
 var spec = new Spec();
@@ -10,7 +37,7 @@ if (spec.SLOW_CPU || spec.SLOW_GPU) {
 }
 ```
 
-上記のコードを使うと、以下の非力なデバイスを除外することができます(沢山ある中の一部です)
+この例では主に以下のデバイスを断捨離できます。
 
 - iOS
     - iPhone 3G/3GS/4/4S/5
@@ -43,19 +70,4 @@ if (spec.SLOW_CPU || spec.SLOW_GPU) {
     - 販売実績があり影響力の高いデバイスは、発売後も OS アップデートが継続的に行われます
     - 反対にあまり売れなかったデバイスや、問題の多いデバイスはアップデートされません
 
-## デバイスのサポートポリシーを明らかにする
 
-以下のようにすると、サポート対象のデバイスをコントロールできます。参考にしてください。
-
-```js
-Spec.SETTING.CPU_SPEED_THRESHOLD  = 2.0; // 2.0GHz 以上のCPUを持つデバイスのみをサポートしたい
-Spec.SETTING.CPU_CORES_THRESHOLD  = 4;   // クアッドコアのCPUを持つデバイスのみをサポートしたい
-Spec.SETTING.GPU_GFLOPS_THRESHOLD = 120; // 120GFLOPS 以上のヌルヌル動作するデバイスのみをサポートしたい
-Spec.SETTING.OLD_DEVICE_THRESHOLD = 40;  // 発売から40ヶ月(+6ヶ月)以内のデバイスのみをサポートしたい
-
-var spec = new Spec();
-if (spec.SLOW_CPU || spec.SLOW_GPU || spec.OLD_DEVICE || !spec.WEBGL_CONTEXT) {
-  alert("お使いのデバイスはサポートしていません");
-  location.href = "http://example.com";
-}
-```
