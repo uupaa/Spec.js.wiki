@@ -1,6 +1,6 @@
 Spec.js には、[Spec#SLOW_CPU](./Spec#slow_cpu), [Spec#SLOW_GPU](./Spec#slow_gpu), [Spec#OLD_DEVICE](./Spec#old_device) があります。これらはデバイスが古いかどうかを客観的に示すプロバティです。 
 
-Spec#SLOW_CPU や Spec#SLOW_GPU は、**2012年夏頃に国内で発売された Android 4.0 なデバイスや、ローエンドなデバイス** で true になり、Spec#OLD_DEVICE は **発売から 24ヶ月 または 24 + 6ヶ月が経過したデバイス** で true になります。 
+SLOW_CPU や SLOW_GPU は具体的には **2012年夏頃に国内で発売された Android 4.0 なデバイスや、ローエンドなデバイス** で true になります。
 
 ```js
 var spec = new Spec();
@@ -25,7 +25,13 @@ if (spec.SLOW_CPU || spec.SLOW_GPU) {
 
 ## デフォルト値の根拠について
 
-遅いCPU, 遅いGPU, 古いデバイスを判断するためのデフォルト値は、以下の理由から導いています。
+| ポリシー   | デフォルト値                  |
+|-----------|------------------------------|
+| SLOW_CPU  | 1.2GHz 以下で 2Core 以下のCPU |
+| SLOW_GPU  | 19GFLOPS 以下のGPU           |
+| OLD_DEVICE | 24ヶ月または30ヶ月が経過したデバイス |
+
+これらのデフォルト値は、以下を根拠に設定しています。
 
 - 2年縛り文化
     - 24ヶ月ごとに新しいデバイスに乗り換えるユーザが多くいます
