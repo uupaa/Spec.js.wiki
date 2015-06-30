@@ -1,4 +1,4 @@
-Spec.js には、[Spec#SLOW_CPU](./Spec#slow-cpu), [Spec#SLOW_GPU](./Spec#slow-gpu), [Spec#OLD_DEVICE](./Spec#old-device) があります。これらはデバイスが古いかどうかを客観的に示すプロバティです。 
+Spec.js には、[Spec#SLOW_CPU](./Spec#slow_cpu), [Spec#SLOW_GPU](./Spec#slow_gpu), [Spec#OLD_DEVICE](./Spec#old_device) があります。これらはデバイスが古いかどうかを客観的に示すプロバティです。 
 
 Spec#SLOW_CPU や Spec#SLOW_GPU は、デフォルトでは **2012年夏頃に国内で発売された Android 4.0 なデバイスや、ローエンドなデバイス** で true になります(例外もあります)。
 
