@@ -1,9 +1,19 @@
 Spec.js には、[Spec#SLOW_CPU](./Spec#slow_cpu), [Spec#SLOW_GPU](./Spec#slow_gpu), [Spec#OLD_DEVICE](./Spec#old_device) があります。これらはデバイスが古いかどうかを客観的に示すプロバティです。 
 
-Spec#SLOW_CPU や Spec#SLOW_GPU は、デフォルトでは **2012年夏頃に国内で発売された Android 4.0 なデバイスや、ローエンドなデバイス** で true になります(例外もあります)。
+Spec#SLOW_CPU や Spec#SLOW_GPU は、**2012年夏頃に国内で発売された Android 4.0 なデバイスや、ローエンドなデバイス** で true になり、Spec#OLD_DEVICE は **発売から 24ヶ月 または 24 + 6ヶ月が経過したデバイス** で true になります。 
+
+```js
+var spec = new Spec();
+
+if (spec.SLOW_CPU || spec.SLOW_GPU) {
+  alert("お使いの端末はサポートしていません");
+}
+```
+
+上記のコードを使うと、以下の非力なデバイスを除外することができます(沢山ある中の一部です)
 
 - iOS
-    - iPhone 3G/3GS/4/4S
+    - iPhone 3G/3GS/4/4S/5
     - iPad 1/2/3/mini
     - iPod touch 3/4/5
 - Android
@@ -13,9 +23,9 @@ Spec#SLOW_CPU や Spec#SLOW_GPU は、デフォルトでは **2012年夏頃に�
     - Xperia PLAY/arc/acro/acro HD/ray
     - Zenfone 5
 
-Spec#OLD_DEVICE は、デフォルトでは **発売から 24ヶ月 または 24 + 6ヶ月が経過したデバイス** で true になります。  
+## デフォルト値の根拠について
 
-これらのデフォルト値は以下の理由から導いています。
+遅いCPU, 遅いGPU, 古いデバイスを判断するためのデフォルト値は、以下の理由から導いています。
 
 - 2年縛り文化
     - 24ヶ月ごとに新しいデバイスに乗り換えるユーザが多くいます
