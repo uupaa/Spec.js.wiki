@@ -12,7 +12,7 @@ Spec.SETTING.xxx にパラメタを設定し、[Spec#SLOW_CPU](./Spec#slow_cpu),
 // --- サポートポリシーを実装する ---
 Spec.SETTING.CPU_SPEED_THRESHOLD  = 2.0; // 2.0 GHz 以上のCPUを持つデバイスのみをサポートしたい
 Spec.SETTING.CPU_CORES_THRESHOLD  = 4;   // クアッドコア以上のCPUを持つデバイスのみをサポートしたい
-Spec.SETTING.GPU_GFLOPS_THRESHOLD = 120; // 120 GFLOPS 以上のヌルヌル動作するデバイスのみをサポートしたい
+Spec.SETTING.GPU_GFLOPS_THRESHOLD = 120; // 120 GFLOPS 以上のヌルヌル動くデバイスのみをサポートしたい
 Spec.SETTING.OLD_DEVICE_THRESHOLD = 40;  // 発売から40ヶ月(+6ヶ月)以内のデバイスのみをサポートしたい
 
 // --- サポートポリシーに基づき判定する ---
@@ -27,20 +27,24 @@ if (spec.SLOW_CPU || spec.SLOW_GPU || spec.OLD_DEVICE || !spec.WEBGL_CONTEXT) {
 ### 2012年夏モデルを断捨離する
 
 2012年夏頃に国内で発売された Android 4.0 なデバイスや、古い iOS デバイスを判別する例です。
-Spec.SETTING.xxx は設定せずデフォルト値のまま使います。
 
 ```js
+// 設定せずデフォルト値のまま使う
+// Spec.SETTING.CPU_SPEED_THRESHOLD  = 1.2; // 1.2 GHz 以上のCPUを持つデバイスのみをサポートしたい
+// Spec.SETTING.CPU_CORES_THRESHOLD  = 2;   // デュアルコア以上のCPUを持つデバイスのみをサポートしたい
+// Spec.SETTING.GPU_GFLOPS_THRESHOLD = 19;  // 19 GFLOPS 以上で動作するデバイスのみをサポートしたい
+
 var spec = new Spec();
 
 if (spec.SLOW_CPU || spec.SLOW_GPU) {
-  alert("お使いの端末はサポートしていません");
+  alert("お使いの端末では快適に遊ぶ事ができません");
 }
 ```
 
-この例では主に以下のデバイスを断捨離できます。
+この例では主に以下の非力なデバイスを断捨離できます。
 
 - iOS
-    - iPhone 3G/3GS/4/4S/5
+    - iPhone 3G/3GS/4/4S
     - iPad 1/2/3/mini
     - iPod touch 3/4/5
 - Android
@@ -49,6 +53,27 @@ if (spec.SLOW_CPU || spec.SLOW_GPU) {
     - Galaxy Nexus/S/S II/Tab
     - Xperia PLAY/arc/acro/acro HD/ray
     - Zenfone 5
+
+
+特別扱いする場合は、個別に指定してください。
+
+```js
+var spec = new Spec();
+
+if (spec.SLOW_CPU || spec.SLOW_GPU) {
+  var ready = false;
+
+  if (spec.OS === "iOS") { // iOS デバイスは除外する
+    ready = true;
+  } else if (/^(Xperia|Galaxy)/.test(spec.DEVICE)) { // 大人の事情
+    ready = true;
+  }
+
+  if (!ready) {
+    alert("お使いの端末では快適に遊ぶ事ができません");
+  }
+}
+```
 
 ## デフォルト値の根拠について
 
