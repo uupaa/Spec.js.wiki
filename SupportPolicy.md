@@ -19,8 +19,8 @@ Spec.SETTING.OLD_DEVICE_THRESHOLD = 40;  // 発売から40ヶ月(+6ヶ月)以内
 var spec = new Spec();
 
 if (spec.SLOW_CPU || spec.SLOW_GPU || spec.OLD_DEVICE || !spec.WEBGL_CONTEXT) {
-  alert("お使いの端末はサポートしていません");
-  location.href = "http://example.com";
+  alert("お使いの端末では快適に遊ぶ事ができません");
+  location.href = "http://example.com/sorry.html";
 }
 ```
 
