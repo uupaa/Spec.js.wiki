@@ -223,7 +223,7 @@ SLOW_CPU, SLOW_GPU, OLD_DEVICE のいずれかが true になるデバイスのI
 ```js
 var spec = new Spec();
 
-spec.LEGACY.join(", ");
+spec.LEGACY_DEVICE.join(", ");
 ```
 
 > iPhone 5, iPhone 4S, iPhone 4, iPhone 3GS, iPhone 3G, iPad 4, iPad 3, iPad 2, iPad, iPad mini,
@@ -253,7 +253,7 @@ SLOW_CPU, SLOW_GPU, OLD_DEVICE の全てが false  になるデバイスのID �
 ```js
 var spec = new Spec();
 
-spec.LEGACY.join(", ");
+spec.SUPPORT_DEVICE.join(", ");
 ```
 
 > iPhone 6 Plus, iPhone 6, iPhone 5s, iPhone 5c, iPad Air 2, iPad Air, iPad mini 3, iPad mini 2,
