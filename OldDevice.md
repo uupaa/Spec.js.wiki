@@ -1,0 +1,1 @@
+Spec.js には、[Spec#SLOW_CPU](./Spec#slow-cpu), [Spec#SLOW_GPU](./Spec#slow-gpu), [Spec#OLD_DEVICE](./Spec#old-device) といった、古いデバイスかどうかを返すプロバティがあります。 
