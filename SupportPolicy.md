@@ -10,10 +10,10 @@ Spec.SETTING.xxx にパラメタを設定し、[Spec#SLOW_CPU](./Spec#slow_cpu),
 
 ```js
 // --- サポートポリシーをコード化する ---
-Spec.SETTING.CPU_SPEED_THRESHOLD  = 2.0; // 2.0 GHz 以上のCPUを持つデバイスのみをサポートしたい
-Spec.SETTING.CPU_CORES_THRESHOLD  = 4;   // クアッドコア以上のCPUを持つデバイスのみをサポートしたい
-Spec.SETTING.GPU_GFLOPS_THRESHOLD = 120; // 120 GFLOPS 以上のヌルヌル動くデバイスのみをサポートしたい
-Spec.SETTING.OLD_DEVICE_THRESHOLD = 40;  // 発売から40ヶ月(+6ヶ月)以内のデバイスのみをサポートしたい
+Spec.SETTING.CPU_SPEED_THRESHOLD  = 2.0; // 1.5 GHz 以下のCPUを持つデバイスはサポートしたくない
+Spec.SETTING.CPU_CORES_THRESHOLD  = 2;   // デュアルコア以下のCPUを持つデバイスはサポートしたくない
+Spec.SETTING.GPU_GFLOPS_THRESHOLD = 80;  // 80 GFLOPS 以下のヌルヌル動かないデバイスはサポートしたくない
+Spec.SETTING.OLD_DEVICE_THRESHOLD = 36;  // 発売から36ヶ月(+6ヶ月)以上経過したデバイスはサポートしたくない
 
 // --- サポートポリシーに基づき判定する ---
 var spec = new Spec();
