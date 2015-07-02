@@ -347,6 +347,8 @@ if (spec.WEBGL_CONTEXT) {
 
 WebView でページを表示している場合に true になります。
 
+実行結果は、[こちらのエントリ](https://gist.github.com/uupaa/d9947bb7153a5dcd0d73)を参照してください。
+
 ## CHROME_TRIGGER
 
 [ChromeTrigger.js](https://github.com/uupaa/ChromeTrigger.js/wiki) が利用可能な場合に true になります。
