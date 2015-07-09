@@ -2,6 +2,7 @@
 
 | Date       | Model                                | Type         | Subject        |
 |------------|--------------------------------------|--------------|----------------|
+| 2015-07-09 | [AQUOS CRYSTAL Y](http://www.datacider.com/65130.php) | Release | Y!mobile |
 | 2015-07-xx | ??? (AQUOS CRYSTAL 2)                | Release      | SoftBank       |
 | 2015-07-xx | SO-05G (Xperia Z4 Tablet)            | Release      | docomo         |
 | 2015-07-xx | SOV32 (Xperia Z4 Tablet)             | Release      | au             |
@@ -50,5 +51,4 @@ Xperia Z3 には、ブラウザゲームで画面の一部が拡大表示され�
 この問題を解決する[パッチが au から配布されています](http://www.au.kddi.com/information/notice_mobile/update/update-20150303-01/)。このパッチを当てると、Canvas の描画崩壊が修正されます。
 
 docomo や SoftBank から発売されている Xperia Z3 (SO-01G, 401SO) にはこのパッチが配布されていないため、引き続き不具合が発生しています。Xperia Z3 Compact で発生するかどうかは未確認です。
-
 
