@@ -1,6 +1,7 @@
 ## WebView
 
-Fackbook の WebView ページでは `alert(userAgent)` を利用可能です。Twitter WebView では禁止されています。
+Fackbook の WebView ページでは `alert(userAgent)` を利用可能です。Twitter WebView では禁止されています。  
+Chromium WebView 42 以降では、UserAgent に wv の文字列が含まれているため判別が可能です。
 
 - iPhone 4s iOS 8.4
 
