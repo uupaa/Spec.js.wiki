@@ -1,6 +1,6 @@
 ## WebView
 
-Fackbook WebView は `alert(userAgent)` を利用可能だが、Twitter WebView では禁止されている。
+Fackbook の WebView ページでは `alert(userAgent)` を利用可能です。Twitter WebView では禁止されています。
 
 - iPhone 4s iOS 8.4
 
