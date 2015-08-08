@@ -7,6 +7,7 @@ Fackbook の WebView ページでは `alert(userAgent)` を利用可能です。
   ```
   [Facebook] Mozilla/5.0 (iPhone; CPU iPhone OS 8_4 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Mobile/12H143 [FBAN/FBIOS;FBAV/36.1.0.43.231;FBBV/13557860;FBDV/iPhone4,1;FBMD/iPhone;FBSN/iPhone OS;FBSV/8.4;FBSS/2; FBCR/ソフトバンクモバイル;FBID/phone;FBLC/ja_JP;FBOP/5]
   [Twitter]  Mozilla/5.0 (iPhone; CPU iPhone OS 8_4 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Mobile/12H143 Twitter for iPhone
+  [LINE]     Mozilla/5.0 (iPhone; CPU iPhone OS 8_4 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Mobile/12H143 Safari Line/5.2.1
   ```
 
 - HTV31 Android 5.0.2
@@ -14,6 +15,7 @@ Fackbook の WebView ページでは `alert(userAgent)` を利用可能です。
   ```
   [Facebook] Mozilla/5.0 (Linux; Android 5.0.2; HTV31 Build/LRX22G; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/44.0.2403.90 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/40.0.0.24.199;]
   [Twitter]  不明
+  [LINE]     不明
   ```
 
 
