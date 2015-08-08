@@ -1,3 +1,22 @@
+## WebView
+
+Fackbook WebView は `alert(userAgent)` を利用可能だが、Twitter WebView では禁止されている。
+
+- iPhone 4s iOS 8.4
+
+  ```
+  [Facebook] Mozilla/5.0 (iPhone; CPU iPhone OS 8_4 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Mobile/12H143 [FBAN/FBIOS;FBAV/36.1.0.43.231;FBBV/13557860;FBDV/iPhone4,1;FBMD/iPhone;FBSN/iPhone OS;FBSV/8.4;FBSS/2; FBCR/ソフトバンクモバイル;FBID/phone;FBLC/ja_JP;FBOP/5]
+  [Twitter]  Mozilla/5.0 (iPhone; CPU iPhone OS 8_4 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Mobile/12H143 Twitter for iPhone
+  ```
+
+- HTV31 Android 5.0.2
+
+  ```
+  [Facebook] Mozilla/5.0 (Linux; Android 5.0.2; HTV31 Build/LRX22G; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/44.0.2403.90 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/40.0.0.24.199;]
+  [Twitter]  不明
+  ```
+
+
 ## UserAgent
 
 | Device        | OS                | Browser  | UserAgent             |
@@ -39,12 +58,3 @@
 
 - [Gecko Version to Firefox OS Version table](https://developer.mozilla.org/ja/docs/Gecko_user_agent_string_reference)
 - Windows Phone UserAgent string is disharmony and crazy!
-
-## WebView
-
-- iPhone 4s iOS 8.4
-
-  ```
-  [Facebook] Mozilla/5.0 (iPhone; CPU iPhone OS 8_4 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Mobile/12H143 [FBAN/FBIOS;FBAV/36.1.0.43.231;FBBV/13557860;FBDV/iPhone4,1;FBMD/iPhone;FBSN/iPhone OS;FBSV/8.4;FBSS/2; FBCR/ソフトバンクモバイル;FBID/phone;FBLC/ja_JP;FBOP/5]
-  [Twitter]  Mozilla/5.0 (iPhone; CPU iPhone OS 8_4 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Mobile/12H143 Twitter for iPhone
-  ```
