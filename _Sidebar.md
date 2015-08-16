@@ -2,7 +2,6 @@
 
 - [API](./Spec)
   - [SupportPolicy](./SupportPolicy)
-  - [UnknownDevice](./UnknownDevice)
 - Appendix
   - [DeviceModel](./DeviceModel)
   - [UserAgent Examples](./UserAgent-string)
