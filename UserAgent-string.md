@@ -3,6 +3,8 @@
 Fackbook の WebView ページでは `alert(userAgent)` を利用可能です。Twitter WebView では禁止されています。  
 Chromium WebView 42 以降では、UserAgent に wv の文字列が含まれているため判別が可能です。
 
+<!-- https://gist.github.com/uupaa/d9947bb7153a5dcd0d73 -->
+
 - iPhone 4s iOS 8.4
 
   ```
