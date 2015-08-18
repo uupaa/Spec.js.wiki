@@ -22,7 +22,8 @@ OUTMODED を 24 に設定しているのは以下の理由からです。
 - バッテリー寿命の劣化
     - 500回充電すると容量が60%に減り、1000回充電すると40%に減ります
 - Nexus シリーズのアップデートポリシー
-    - Google Nexus シリーズの OS アップデート保証期間は発売から18ヶ月です
+    - Google Nexus シリーズの OS アップデート保証期間は発売から ~~18ヶ月~~ [24ヶ月](http://officialandroid.blogspot.ca/2015/08/an-update-to-nexus-devices.html)です
+    - Google Nexus シリーズの[セキュリティアップデート期間はおよそ3年](http://officialandroid.blogspot.ca/2015/08/an-update-to-nexus-devices.html)です。
 - 多くのキャリアが、2〜3年経過したデバイスをサポート対象から外しています
 
 
@@ -105,4 +106,3 @@ if (spec.SLOW_CPU || spec.SLOW_GPU) {
   }
 }
 ```
-
