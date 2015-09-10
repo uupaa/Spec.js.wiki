@@ -1,38 +1,16 @@
-## WebView
-
-Fackbook の WebView ページでは `alert(userAgent)` を利用可能です。Twitter WebView では禁止されています。  
-Chromium WebView 42 以降では、UserAgent に wv の文字列が含まれているため判別が可能です。
-
-<!-- https://gist.github.com/uupaa/d9947bb7153a5dcd0d73 -->
-
-- iPhone 4s iOS 8.4
-
-  ```
-  [Facebook] Mozilla/5.0 (iPhone; CPU iPhone OS 8_4 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Mobile/12H143 [FBAN/FBIOS;FBAV/36.1.0.43.231;FBBV/13557860;FBDV/iPhone4,1;FBMD/iPhone;FBSN/iPhone OS;FBSV/8.4;FBSS/2; FBCR/ソフトバンクモバイル;FBID/phone;FBLC/ja_JP;FBOP/5]
-  [Twitter]  Mozilla/5.0 (iPhone; CPU iPhone OS 8_4 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Mobile/12H143 Twitter for iPhone
-  [LINE]     Mozilla/5.0 (iPhone; CPU iPhone OS 8_4 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Mobile/12H143 Safari Line/5.2.1
-  ```
-
-- HTV31 Android 5.0.2
-
-  ```
-  [Facebook] Mozilla/5.0 (Linux; Android 5.0.2; HTV31 Build/LRX22G; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/44.0.2403.90 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/40.0.0.24.199;]
-  [Twitter]  不明
-  [LINE]     不明
-  ```
-
-
 ## UserAgent
 
 | Device        | OS                | Browser  | UserAgent             |
 |---------------|-------------------|----------|-----------------------|
-| iPhone 5      | iOS 8.1.0         | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 8_1   like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B411 Safari/600.1.4      |
-| iPhone 5      | iOS 8.0.2         | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 8_0_2 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12A405 Safari/600.1.4      |
-| iPhone 5      | iOS 8.0.0 GM Seed | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 8_0   like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12A365 Safari/600.1.4      |
-| iPhone 5      | iOS 8.0.0 beta 5  | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 8_0   like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4    |
-| iPad 2        | iOS 6.0.0         | Safari   | Mozilla/5.0 (iPad;   CPU        OS 6_0   like Mac OS X) AppleWebKit/536.26  (KHTML, like Gecko) Version/6.0 Mobile/10A403 Safari/8536.25      |
-| iPod 5        | iOS 5.0.1         | Safari   | Mozilla/5.0 (iPod;   CPU iPhone OS 5_0_1 like Mac OS X) AppleWebKit/534.46  (KHTML, like Gecko) Version/5.1 Mobile/9A405  Safari/7534.48.3    |
-| iPhone 3GS    | iOS 6.0.0         | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 6_0   like Mac OS X) AppleWebKit/536.26  (KHTML, like Gecko) Version/6.0 Mobile/10A403 Safari/8536.25      |
+| iPhone 5      | iOS 8.1.0         | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 8_1   like Mac OS X) AppleWebKit/600.1.4  (KHTML, like Gecko) Version/8.0 Mobile/12B411   Safari/600.1.4      |
+| iPhone 5      | iOS 8.0.2         | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 8_0_2 like Mac OS X) AppleWebKit/600.1.4  (KHTML, like Gecko) Version/8.0 Mobile/12A405   Safari/600.1.4      |
+| iPhone 5      | iOS 8.0.0 GM Seed | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 8_0   like Mac OS X) AppleWebKit/600.1.4  (KHTML, like Gecko) Version/8.0 Mobile/12A365   Safari/600.1.4      |
+| iPhone 5      | iOS 8.0.0 beta 5  | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 8_0   like Mac OS X) AppleWebKit/600.1.3  (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4      |
+| iPhone 5      | iOS 9.0.0 GM Seed | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 9_0   like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13A340   Safari/601.1        |
+| iPhone 5      | iOS 9.1.0 beta 1  | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 9_1   like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B5110e Safari/601.1        |
+| iPad 2        | iOS 6.0.0         | Safari   | Mozilla/5.0 (iPad;   CPU        OS 6_0   like Mac OS X) AppleWebKit/536.26   (KHTML, like Gecko) Version/6.0 Mobile/10A403   Safari/8536.25      |
+| iPod 5        | iOS 5.0.1         | Safari   | Mozilla/5.0 (iPod;   CPU iPhone OS 5_0_1 like Mac OS X) AppleWebKit/534.46   (KHTML, like Gecko) Version/5.1 Mobile/9A405    Safari/7534.48.3    |
+| iPhone 3GS    | iOS 6.0.0         | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 6_0   like Mac OS X) AppleWebKit/536.26   (KHTML, like Gecko) Version/6.0 Mobile/10A403   Safari/8536.25      |
 | Kindle KFTT   | Android 4.0.3     | Silk     | Mozilla/5.0 (Linux; U; Android 4.0.3; en-us; KFTT               Build/IML74K)      AppleWebKit/535.19 (KHTML, like Gecko) Silk/3.4 Mobile Safari/535.19 Silk-Accelerated=true |
 | Nexus 7       | Android 4.1.1     | Chrome   | Mozilla/5.0 (Linux;    Android 4.1.1;        Nexus 7            Build/JRO03S)      AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166 Safari/535.19 |
 | GDDJ-09       | Android 1.5       | AOSP     | Mozilla/5.0 (Linux; U; Android 1.5;   ja-jp; GDDJ-09            Build/CDB56)       AppleWebKit/528.5+ (KHTML, like Gecko) Version/3.1.2 Mobile Safari/525.20.1 |
@@ -63,3 +41,27 @@ Chromium WebView 42 以降では、UserAgent に wv の文字列が含まれて�
 
 - [Gecko Version to Firefox OS Version table](https://developer.mozilla.org/ja/docs/Gecko_user_agent_string_reference)
 - Windows Phone UserAgent string is disharmony and crazy!
+
+## WebView
+
+Fackbook の WebView ページでは `alert(userAgent)` を利用可能です。Twitter WebView では禁止されています。  
+Chromium WebView 42 以降では、UserAgent に wv の文字列が含まれているため判別が可能です。
+
+<!-- https://gist.github.com/uupaa/d9947bb7153a5dcd0d73 -->
+
+- iPhone 4s iOS 8.4
+
+  ```
+  [Facebook] Mozilla/5.0 (iPhone; CPU iPhone OS 8_4 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Mobile/12H143 [FBAN/FBIOS;FBAV/36.1.0.43.231;FBBV/13557860;FBDV/iPhone4,1;FBMD/iPhone;FBSN/iPhone OS;FBSV/8.4;FBSS/2; FBCR/ソフトバンクモバイル;FBID/phone;FBLC/ja_JP;FBOP/5]
+  [Twitter]  Mozilla/5.0 (iPhone; CPU iPhone OS 8_4 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Mobile/12H143 Twitter for iPhone
+  [LINE]     Mozilla/5.0 (iPhone; CPU iPhone OS 8_4 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Mobile/12H143 Safari Line/5.2.1
+  ```
+
+- HTV31 Android 5.0.2
+
+  ```
+  [Facebook] Mozilla/5.0 (Linux; Android 5.0.2; HTV31 Build/LRX22G; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/44.0.2403.90 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/40.0.0.24.199;]
+  [Twitter]  不明
+  [LINE]     不明
+  ```
+
