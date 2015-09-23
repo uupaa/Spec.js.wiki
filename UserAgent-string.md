@@ -8,6 +8,7 @@
 | iPhone 5      | iOS 8.0.0 beta 5  | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 8_0   like Mac OS X) AppleWebKit/600.1.3  (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4      |
 | iPhone 5      | iOS 9.0.0 GM Seed | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 9_0   like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13A340   Safari/601.1        |
 | iPhone 5      | iOS 9.1.0 beta 1  | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 9_1   like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B5110e Safari/601.1        |
+| iPhone 5      | iOS 9.1.0 beta 2  | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 9_1   like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B5119e Safari/601.1        |
 | iPad 2        | iOS 6.0.0         | Safari   | Mozilla/5.0 (iPad;   CPU        OS 6_0   like Mac OS X) AppleWebKit/536.26   (KHTML, like Gecko) Version/6.0 Mobile/10A403   Safari/8536.25      |
 | iPod 5        | iOS 5.0.1         | Safari   | Mozilla/5.0 (iPod;   CPU iPhone OS 5_0_1 like Mac OS X) AppleWebKit/534.46   (KHTML, like Gecko) Version/5.1 Mobile/9A405    Safari/7534.48.3    |
 | iPhone 3GS    | iOS 6.0.0         | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 6_0   like Mac OS X) AppleWebKit/536.26   (KHTML, like Gecko) Version/6.0 Mobile/10A403   Safari/8536.25      |
@@ -64,4 +65,5 @@ Chromium WebView 42 以降では、UserAgent に wv の文字列が含まれて�
   [Twitter]  不明
   [LINE]     不明
   ```
+
 
