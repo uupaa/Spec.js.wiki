@@ -1,6 +1,6 @@
 [Spec](./Home)
 
-- [API](./Spec)
+- [API Spec](./Spec)
   - [SupportPolicy](./SupportPolicy)
 - Appendix
   - [DeviceModel](./DeviceModel)
