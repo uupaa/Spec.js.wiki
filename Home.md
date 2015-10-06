@@ -25,6 +25,7 @@ spec.ATOM               // -> false
 spec.SIMD               // -> true
 spec.H265               // -> 0x00
 spec.FORCE_TOUCH        // -> false
+spec.FORCE_CLICK        // -> false
 spec.MAX_THREADS        // -> 4
 spec.MAX_TOUCH_POINTS   // -> 10
 spec.MAX_TEXTURE_SIZE   // -> 4096
