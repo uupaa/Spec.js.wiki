@@ -27,6 +27,7 @@ new Spec(**ua**:[UserAgent](https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 | <a name="SIMD">[`spec.SIMD`](#simd)                                      | true        | SIMD(NEON)が使用可能ならtrue |
 | <a name="H265">[`spec.H265`](#h265)                                      | 0x00-0x03   | H265エンコーダ/デコーダの使用可否 |
 | <a name="FORCE_TOUCH">[`spec.FORCE_TOUCH`](#force_touch)                 | false       | ForceTouchをサポートしているか |
+| <a name="FORCE_CLICK">[`spec.FORCE_CLICK`](#force_click)                 | false       | ForceClickをサポートしているか |
 | <a name="MAX_THREADS">[`spec.MAX_THREADS`](#max_threads)                 | 2           | 最大スレッド数 |
 | <a name="MAX_TOUCH_POINTS">[`spec.MAX_TOUCH_POINTS`](#max_touch_points)  | 5           | 最大タッチポイント数 |
 | <a name="LOW_END">[`spec.LOW_END`](#low_end)                             | false       | 低スペックデバイスで true |
@@ -136,7 +137,7 @@ spec.H265 // -> 0x02 H265デコーダが利用可能です
 
 ## FORCE_TOUCH
 
-ForceTouch 機能のあり/なしです。
+force touch 機能のあり/なしです。
 
 ```js
 var ua = new UserAgent();
@@ -145,6 +146,18 @@ var spec = new Spec(ua);
 spec.FORCE_TOUCH // -> false
 ```
 
+## FORCE_CLICK
+
+force click 機能のあり/なしです。
+
+force click 機能は、リンクを強く押すとリンク先をプレビューする機能の事です。iPhone 6s Safari から利用可能になります。
+
+```js
+var ua = new UserAgent();
+var spec = new Spec(ua);
+
+spec.FORCE_CLICK // -> false
+```
 
 ## MAX_THREADS
 
@@ -238,6 +251,7 @@ Spec.dump("modern")
 
 
 [SpecCatalog]: https://github.com/uupaa/Spec.js/blob/master/lib/SpecCatalog.js
+
 
 
 
