@@ -239,7 +239,7 @@ Spec.dump(**type**:String = "modern"):DeviceIDArray は type に指定した条�
 |-------------------|--------------------|
 | "modern"          | 発売から2年以内の中〜高スペックのデバイス |
 | "lowend"          | 低スペックのデバイスの一覧 |
-| "outdated"        | 発売から2年以上経過したデバイスの一覧<br>(OSバージョンアップがあったデバイスは2年ではなく2年半になります) |
+| "outmoded"        | 発売から2年以上経過したデバイスの一覧<br>(OSバージョンアップがあったデバイスは2年ではなく2年半になります) |
 | "onehand"         | 片手で操作可能なデバイスの一覧 |
 | "bothhands"       | 両手で操作可能なデバイスの一覧 |
 
@@ -251,6 +251,7 @@ Spec.dump("modern")
 
 
 [SpecCatalog]: https://github.com/uupaa/Spec.js/blob/master/lib/SpecCatalog.js
+
 
 
 
