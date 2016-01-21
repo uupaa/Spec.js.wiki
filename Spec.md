@@ -1,7 +1,11 @@
 ## Namespace
 
-Spec exists into the WebModule namespace.
-see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)
+Entity of Spec module is located in the global.WebModule.Spec.  
+If you want [publish to global namespace](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global).
+
+> Spec モジュールの実体は、global.WebModule.Spec にあります。  
+> [global 名前空間に直接公開](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)する事もできます。その場合は global.Spec でもアクセス可能になります。
+
 
 ## API
 
