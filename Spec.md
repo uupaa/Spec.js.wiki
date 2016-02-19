@@ -107,7 +107,7 @@ spec.NFC // -> true
 
 ## ATOM
 
-デバイスに Intel ATOM プロセッサーが搭載されている場合に true になります。
+SoC が Intel ATOM プロセッサーなら true になります。
 
 ```js
 var ua = new UserAgent();
@@ -130,7 +130,7 @@ spec.SIMD // -> true
 
 ## H265
 
-デバイスで H.265 エンコーダが利用可能なら 0x01, デコーダが利用可能なら 0x02 がセットされます。両方利用可能なら 0x03 になります。
+デバイスで H.265 エンコーダが利用可能なら 0x01, デコーダが利用可能なら 0x02 がセットされます。両方利用可能なら 0x03 になります。利用できない場合は 0x00 になります。
 
 ```js
 var ua = new UserAgent();
@@ -141,7 +141,7 @@ spec.H265 // -> 0x02 H265デコーダが利用可能です
 
 ## FORCE_TOUCH
 
-force touch 機能のあり/なしです。
+iPhone 6s で実装された、force touch 機能のあり/なしです。
 
 ```js
 var ua = new UserAgent();
@@ -152,9 +152,9 @@ spec.FORCE_TOUCH // -> false
 
 ## FORCE_CLICK
 
-force click 機能のあり/なしです。
+iPhone 6s で実装された、force click 機能のあり/なしです。
 
-force click 機能は、リンクを強く押すとリンク先をプレビューする機能の事です。iPhone 6s Safari から利用可能になります。
+force click 機能は、リンクを強く押すとリンク先をプレビューする機能の事です。
 
 ```js
 var ua = new UserAgent();
@@ -176,7 +176,7 @@ spec.MAX_THREADS // -> 2
 
 ## MAX_TOUCH_POINTS
 
-デバイスの最大同時タッチ数です。1 ならマルチタッチ機能は利用できません。
+デバイスの最大同時タッチ数です。1 ならマルチタッチ機能は利用できません。0 ならタッチスクリーンを搭載していません。
 
 ```js
 var ua = new UserAgent();
