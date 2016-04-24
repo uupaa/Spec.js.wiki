@@ -46,7 +46,7 @@ FP_xxx は フィーチャーフォン用のプロパティです。
 var ua = new UserAgent("DoCoMo/2.0 P07A3(c500;TB;W24H15)");
 var spec = new Spec(ua);
 
-spec.FP_TLS             // -> true
+spec.FP_UTF8            // -> true
 spec.FP_TLS             // -> true
 spec.FP_COOKIE          // -> true
 spec.FP_FLASH_LITE      // -> 3.1
