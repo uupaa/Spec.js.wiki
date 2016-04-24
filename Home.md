@@ -29,7 +29,8 @@ spec.BLE                // -> true
 spec.NFC                // -> true
 spec.ATOM               // -> false
 spec.SIMD               // -> true
-spec.H265               // -> 0x00
+spec.H265_ENCODER       // -> false
+spec.H265_DECODER       // -> false
 spec.FORCE_TOUCH        // -> false
 spec.FORCE_CLICK        // -> false
 spec.MAX_THREADS        // -> 4
