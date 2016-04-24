@@ -10,7 +10,7 @@ If you want [publish to global namespace](https://github.com/uupaa/WebModule/wik
 ## API
 
 - [new Spec](#new-spec) - インスタンスを生成します
-- [Spec.has](#spechas) - [SpecCatalog] に一致するIDがあるか検索します
+- [Spec.has](#spechas) - [SpecCatalog] や [SpecCatalogFP] に一致するIDがあるか検索します
 - [Spec.dump](#specdump) - 条件に一致するデバイスの一覧をダンプします
 
 ## new Spec
@@ -22,6 +22,7 @@ new Spec(**ua**:[UserAgent](https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 | Spec properties                                                          | result      |                   |
 |--------------------------------------------------------------------------|-------------|-------------------|
 | <a name="UNKNOWN">[`spec.UNKNOWN`](#unknown)                             | false       | 不明なデバイスIDならtrue |
+| **ここから下は Smart Phone 専用のプロパティです**                        |             |                      |
 | <a name="SOC">[`spec.SOC`](#soc)                                         | "A6"        | SoC ID            |
 | <a name="GPU">[`spec.GPU`](#gpu)                                         | "SGX543MP3" | GPU ID            |
 | <a name="RAM">[`spec.RAM`](#ram)                                         | 1024        | デバイスのRAM(MB) |
@@ -29,13 +30,21 @@ new Spec(**ua**:[UserAgent](https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 | <a name="NFC">[`spec.NFC`](#nfc)                                         | true        | NFCが使用可能ならtrue |
 | <a name="ATOM">[`spec.ATOM`](#atom)                                      | false       | ATOMならtrue |
 | <a name="SIMD">[`spec.SIMD`](#simd)                                      | true        | SIMD(NEON)が使用可能ならtrue |
-| <a name="H265">[`spec.H265`](#h265)                                      | 0x00        | H265エンコーダ/デコーダの実装状況 |
+| <a name="H265_ENCODER">[`spec.H265_ENCODER`](#h265_encoder)              | false       | H265ハードウェアエンコーダが利用可能なら true |
+| <a name="H265_DECODER">[`spec.H265_DECODER`](#h265_decoder)              | false       | H265ハードウェアデコーダが利用可能なら true |
 | <a name="FORCE_TOUCH">[`spec.FORCE_TOUCH`](#force_touch)                 | false       | ForceTouchをサポートしているか |
 | <a name="FORCE_CLICK">[`spec.FORCE_CLICK`](#force_click)                 | false       | ForceClickをサポートしているか |
 | <a name="MAX_THREADS">[`spec.MAX_THREADS`](#max_threads)                 | 2           | 最大スレッド数 |
 | <a name="MAX_TOUCH_POINTS">[`spec.MAX_TOUCH_POINTS`](#max_touch_points)  | 5           | 最大タッチポイント数 |
-| <a name="LOW_END">[`spec.LOW_END`](#low_end)                             | false       | 低スペックデバイスで true |
-| <a name="OUTMODED">[`spec.OUTMODED`](#outmoded)                          | false       | 古いデバイスで true |
+| <a name="LOW_END">[`spec.LOW_END`](#low_end)                             | false       | 低スペックデバイスなら true |
+| <a name="OUTMODED">[`spec.OUTMODED`](#outmoded)                          | false       | 古いデバイスなら true |
+| **ここから下は Feature Phone 専用のプロパティです**                      |             |                      |
+| <a name="FP_TLS">[`spec.FP_TLS`](#fp_tls)                                | false       | TLS が利用可能なら true |
+| <a name="FP_UTF8">[`spec.FP_UTF8`](#fp_utf8)                             | false       | UTF8 が利用可能なら true |
+| <a name="FP_COOKIE">[`spec.FP_COOKIE`](#fp_cookie)                       | false       | COOKIE が利用可能なら true |
+| <a name="FP_FLASH_LITE">[`spec.FP_FLASH_LITE`](#fp_flash_lite)           | 0.0         | 利用可能な FlashLite Version |
+| <a name="FP_DISPLAY_LONG">[`spec.FP_DISPLAY_LONG`](#fp_display_long)     | 0           | ディスプレイの長辺pixel |
+| <a name="FP_DISPLAY_SHORT">[`spec.FP_DISPLAY_SHORT`](#fp_display_short)  | 0           | ディスプレイの短編pixel |
 
 ```js
 var ua = new UserAgent();
@@ -48,9 +57,15 @@ spec.OUTMODED   // -> false
 ```
 
 
+## UNKNOWN
+
+カタログに記載されていない未知のデバイスで true になります。
+このプロパティは、Smart Phone と Feature Phone で機能します。
+
 ## SOC
 
-System-on-a-chip 名です。
+System-on-a-chip 名です。  
+このプロパティは、Smart Phone 専用です。
 
 ```js
 var ua = new UserAgent();
@@ -61,7 +76,8 @@ spec.SOC // -> "MSM8255"
 
 ## GPU
 
-GPU 名です。
+GPU 名です。  
+このプロパティは、Smart Phone 専用です。
 
 ```js
 var ua = new UserAgent();
@@ -73,7 +89,8 @@ spec.GPU // -> "ADRENO 320"
 
 ## RAM
 
-デバイスに搭載されているメモリです。単位はMBです。
+デバイスに搭載されているメモリです。単位はMBです。  
+このプロパティは、Smart Phone 専用です。
 
 ```js
 var ua = new UserAgent();
@@ -85,7 +102,8 @@ spec.RAM // -> 2048
 
 ## BLE
 
-デバイスに Bluetooth Low Energy が搭載されている場合に true になります。
+デバイスに Bluetooth Low Energy が搭載されている場合に true になります。  
+このプロパティは、Smart Phone 専用です。
 
 ```js
 var ua = new UserAgent();
@@ -96,7 +114,8 @@ spec.BLE // -> true
 
 ## NFC
 
-デバイスに NFC が搭載されている場合に true になります。
+デバイスに NFC が搭載されている場合に true になります。  
+このプロパティは、Smart Phone 専用です。
 
 ```js
 var ua = new UserAgent();
@@ -107,7 +126,8 @@ spec.NFC // -> true
 
 ## ATOM
 
-SoC が Intel ATOM プロセッサーなら true になります。
+SoC が Intel ATOM プロセッサーなら true になります。  
+このプロパティは、Smart Phone 専用です。
 
 ```js
 var ua = new UserAgent();
@@ -119,7 +139,8 @@ spec.ATOM // -> true
 
 ## SIMD
 
-デバイスで SIMD (NEON) が利用可能な場合に true になります。
+デバイスで SIMD (NEON) が利用可能な場合に true になります。  
+このプロパティは、Smart Phone 専用です。
 
 ```js
 var ua = new UserAgent();
@@ -128,20 +149,35 @@ var spec = new Spec(ua);
 spec.SIMD // -> true
 ```
 
-## H265
+## H265_ENCODER
 
-デバイスで H.265 エンコーダが利用可能なら 0x01, デコーダが利用可能なら 0x02 がセットされます。両方利用可能なら 0x03 になります。利用できない場合は 0x00 になります。
+デバイスで H.265 ハードウェアエンコーダが利用可能なら true になります。  
+このプロパティは、Smart Phone 専用です。
 
 ```js
 var ua = new UserAgent();
 var spec = new Spec(ua);
 
-spec.H265 // -> 0x02 H265デコーダが利用可能です
+spec.H265_ENCODER // -> true
 ```
+
+## H265_DECODER
+
+デバイスで H.265 ハードウェアデコーダが利用可能なら true になります。  
+このプロパティは、Smart Phone 専用です。
+
+```js
+var ua = new UserAgent();
+var spec = new Spec(ua);
+
+spec.H265_DECODER // -> true
+```
+
 
 ## FORCE_TOUCH
 
-iPhone 6s で実装された、force touch 機能のあり/なしです。
+iPhone 6s で実装された、force touch 機能のあり/なしです。  
+このプロパティは、Smart Phone 専用です。
 
 ```js
 var ua = new UserAgent();
@@ -152,7 +188,8 @@ spec.FORCE_TOUCH // -> false
 
 ## FORCE_CLICK
 
-iPhone 6s で実装された、force click 機能のあり/なしです。
+iPhone 6s で実装された、force click 機能のあり/なしです。  
+このプロパティは、Smart Phone 専用です。
 
 force click 機能は、リンクを強く押すとリンク先をプレビューする機能の事です。
 
@@ -165,7 +202,8 @@ spec.FORCE_CLICK // -> false
 
 ## MAX_THREADS
 
-デバイスの最大スレッド数です。
+デバイスの最大スレッド数です。  
+このプロパティは、Smart Phone 専用です。
 
 ```js
 var ua = new UserAgent();
@@ -176,7 +214,8 @@ spec.MAX_THREADS // -> 2
 
 ## MAX_TOUCH_POINTS
 
-デバイスの最大同時タッチ数です。1 ならマルチタッチ機能は利用できません。0 ならタッチスクリーンを搭載していません。
+デバイスの最大同時タッチ数です。1 ならマルチタッチ機能は利用できません。0 ならタッチスクリーンを搭載していません。  
+このプロパティは、Smart Phone 専用です。
 
 ```js
 var ua = new UserAgent();
@@ -187,7 +226,8 @@ spec.MAX_TOUCH_POINTS // -> 5
 
 ## LOW_END
 
-遅い CPU や 遅い GPU を搭載したデバイスで true になります。
+遅い CPU や 遅い GPU を搭載したデバイスで true になります。  
+このプロパティは、Smart Phone 専用です。
 
 このプロパティは、
 Spec.THRESHOLD.LOW_END_CPU_CORES,
@@ -207,7 +247,8 @@ spec.LOW_END // -> false
 
 ## OUTMODED
 
-発売から一定期間(24ヶ月または30ヶ月)が経過したデバイスで true になります。
+発売から一定期間(24ヶ月または30ヶ月)が経過したデバイスで true になります。  
+このプロパティは、Smart Phone 専用です。
 
 このプロパティは、Spec.THRESHOLD.OUTMODED の値に依存します。
 
@@ -221,6 +262,68 @@ var ua = new UserAgent();
 var spec = new Spec(ua);
 
 spec.OUTMODED // -> false
+```
+
+## FP_TLS
+
+TLS が利用可能なら true になります。  
+このプロパティは Feature Phone 専用です。
+
+```js
+var ua = new UserAgent("DoCoMo/2.0 P07A3(c500;TB;W24H15)");
+var spec = new Spec(ua);
+
+spec.FP_TLS // -> true 
+```
+
+## FP_UTF8
+
+UTF8 が利用可能なら true になります。  
+このプロパティは Feature Phone 専用です。
+
+```js
+var ua = new UserAgent("DoCoMo/2.0 P07A3(c500;TB;W24H15)");
+var spec = new Spec(ua);
+
+spec.FP_UTF8 // -> true 
+```
+
+## FP_COOKIE
+
+COOKIE が利用可能なら true になります。  
+このプロパティは Feature Phone 専用です。
+
+```js
+var ua = new UserAgent("DoCoMo/2.0 P07A3(c500;TB;W24H15)");
+var spec = new Spec(ua);
+
+spec.FP_COOKIE // -> true 
+```
+
+## FP_FLASH_LITE
+
+利用可能な FlashLite の Version 番号です。 1.0 / 1.1 / 2.0 / 3.0 / 3.1 または 0 になります。  
+このプロパティは Feature Phone 専用です。
+
+```js
+var ua = new UserAgent("DoCoMo/2.0 P07A3(c500;TB;W24H15)");
+var spec = new Spec(ua);
+
+spec.FP_FLASH_LITE // -> 3.1
+```
+
+## FP_DISPLAY_LONG
+## FP_DISPLAY_SHORT
+
+ディスプレイの長辺と短辺です。単位は pixel です。  
+このプロパティは Feature Phone 専用です。
+
+```js
+var ua = new UserAgent("DoCoMo/2.0 P07A3(c500;TB;W24H15)");
+var spec = new Spec(ua);
+
+spec.FP_DISPLAY_LONG  // -> 662
+spec.FP_DISPLAY_SHORT // -> 480
 ```
 
 
@@ -255,8 +358,5 @@ Spec.dump("modern")
 
 
 [SpecCatalog]: https://github.com/uupaa/Spec.js/blob/master/lib/SpecCatalog.js
-
-
-
-
+[SpecCatalogFP]: https://github.com/uupaa/Spec.js/blob/master/lib/SpecCatalogFP.js
 
