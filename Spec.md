@@ -22,7 +22,7 @@ new Spec(**ua**:[UserAgent](https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 | Spec properties                                                          | result      |                   |
 |--------------------------------------------------------------------------|-------------|-------------------|
 | <a name="UNKNOWN">[`spec.UNKNOWN`](#unknown)                             | false       | 不明なデバイスIDならtrue |
-| **ここから下は Smart Phone 専用のプロパティです**                        |             |                      |
+| **Smart Phone 専用プロパティ**                                          |             |                      |
 | <a name="SOC">[`spec.SOC`](#soc)                                         | "A6"        | SoC ID            |
 | <a name="GPU">[`spec.GPU`](#gpu)                                         | "SGX543MP3" | GPU ID            |
 | <a name="RAM">[`spec.RAM`](#ram)                                         | 1024        | デバイスのRAM(MB) |
@@ -38,7 +38,7 @@ new Spec(**ua**:[UserAgent](https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 | <a name="MAX_TOUCH_POINTS">[`spec.MAX_TOUCH_POINTS`](#max_touch_points)  | 5           | 最大タッチポイント数 |
 | <a name="LOW_END">[`spec.LOW_END`](#low_end)                             | false       | 低スペックデバイスなら true |
 | <a name="OUTMODED">[`spec.OUTMODED`](#outmoded)                          | false       | 古いデバイスなら true |
-| **ここから下は Feature Phone 専用のプロパティです**                      |             |                      |
+| **Feature Phone 専用プロパティ**                                         |             |                      |
 | <a name="FP_TLS">[`spec.FP_TLS`](#fp_tls)                                | false       | TLS が利用可能なら true |
 | <a name="FP_UTF8">[`spec.FP_UTF8`](#fp_utf8)                             | false       | UTF8 が利用可能なら true |
 | <a name="FP_COOKIE">[`spec.FP_COOKIE`](#fp_cookie)                       | false       | COOKIE が利用可能なら true |
@@ -359,4 +359,3 @@ Spec.dump("modern")
 
 [SpecCatalog]: https://github.com/uupaa/Spec.js/blob/master/lib/SpecCatalog.js
 [SpecCatalogFP]: https://github.com/uupaa/Spec.js/blob/master/lib/SpecCatalogFP.js
-
