@@ -47,10 +47,12 @@ FP_xxx は フィーチャーフォン用のプロパティです。
 var ua = new UserAgent("DoCoMo/2.0 P07A3(c500;TB;W24H15)");
 var spec = new Spec(ua);
 
+spec.FP_CERT_SHA1       // -> true
 spec.FP_UTF8            // -> true
 spec.FP_TLS             // -> true
 spec.FP_COOKIE          // -> true
 spec.FP_FLASH_LITE      // -> 3.1
+spec.FP_MALFUNCTION     // -> true
 spec.FP_DISPLAY_LONG    // -> 662
 spec.FP_DISPLAY_SHORT   // -> 480
 ```
@@ -64,6 +66,8 @@ spec.FP_DISPLAY_SHORT   // -> 480
 
 Spec.js は[デバイスを断捨離するための情報](./SupportPolicy) を提供しています。
 
+Smart Phone なら
+
 - Spec#LOW_END で、ローエンドデバイスかどうかを判別できます
 - Spec#OUTMODED で、発売から24〜30ヶ月が経過した古いデバイスかどうかを判別できます
 - Spec.dump("modern") で、十分な表現力をもったデバイスの一覧を取得できます
@@ -73,6 +77,12 @@ Spec.js は[デバイスを断捨離するための情報](./SupportPolicy) を�
   Spec.dump("bothhands") で両手持ちデバイスの一覧を取得できます
     - 親指の届く範囲や、画面レイアウトを決定するための情報を取得できます
 
+Feature Phone なら
+
+- Spec#FP_CERT_SHA1 から HTTPSが利用できるかどうかを取得できます
+    - HTTPS が利用できない端末は、ログインや決済ができません
+- Spec#FP_MALFUNCTION から端末がデザインされたとおりに正常に機能するかどうかを取得できます
+    - カレンダーに不具合があったり、HTTPS が利用できない端末では、この値は true になります
 
 ```js
 Spec.dump("modern")
