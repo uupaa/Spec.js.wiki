@@ -42,8 +42,8 @@ new Spec(**ua**:[UserAgent](https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 | <a name="FP_TLS">[`spec.FP_TLS`](#fp_tls)                                | false       | TLS が利用可能なら true |
 | <a name="FP_UTF8">[`spec.FP_UTF8`](#fp_utf8)                             | false       | UTF8 が利用可能なら true |
 | <a name="FP_COOKIE">[`spec.FP_COOKIE`](#fp_cookie)                       | false       | COOKIE が利用可能なら true |
-| <a name="FP_CERT_SHA1">[`spec.FP_CERT_SHA1`](#fp_cert_sha1)              | false       | SHA-1 サーバ証明書(HTTPS) が利用不能なら true |
-| <a name="FP_MALFUNCTION">[`spec.FP_MALFUNCTION`](#fp_malfunction)        | false       | 普段使いできないぼとの機能不全があれば true |
+| <a name="FP_CERT_SHA1">[`spec.FP_CERT_SHA1`](#fp_cert_sha1)              | false       | SHA-1 サーバ証明書しかサポートしていない端末で true |
+| <a name="FP_MALFUNCTION">[`spec.FP_MALFUNCTION`](#fp_malfunction)        | false       | 普段使いできないほどの機能不全があれば true |
 | <a name="FP_FLASH_LITE">[`spec.FP_FLASH_LITE`](#fp_flash_lite)           | 0.0         | 利用可能な FlashLite Version |
 | <a name="FP_DISPLAY_LONG">[`spec.FP_DISPLAY_LONG`](#fp_display_long)     | 0           | ディスプレイの長辺pixel |
 | <a name="FP_DISPLAY_SHORT">[`spec.FP_DISPLAY_SHORT`](#fp_display_short)  | 0           | ディスプレイの短編pixel |
@@ -305,7 +305,7 @@ spec.FP_COOKIE // -> true
 
 ## FP_CERT_SHA1
 
-SHA-1 サーバ証明書が利用可能になっている端末で true になります。この値が true の端末は HTTPS が利用できません。  
+SHA-2 サーバ証明書が利用不能な端末で true になります。この値が true の端末は2016年以降 HTTPS が利用できません。  
 このプロパティは Feature Phone 専用です。
 
 ```js
