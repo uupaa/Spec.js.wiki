@@ -36,8 +36,8 @@ spec.FORCE_CLICK        // -> false
 spec.MAX_THREADS        // -> 4
 spec.MAX_TOUCH_POINTS   // -> 10
 spec.MAX_TEXTURE_SIZE   // -> 4096
-spec.OPEN_GLES          // -> 3.0
-spec.OPEN_CL            // -> 0.0
+spec.GLES               // -> 3.0
+spec.METAL              // -> 0.0
 spec.VULKAN             // -> 0.0
 spec.LOW_END            // -> false
 spec.OUTMODED           // -> false
