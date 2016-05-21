@@ -36,8 +36,8 @@ new Spec(**ua**:[UserAgent](https://github.com/uupaa/UserAgent.js/wiki/UserAgent
 | <a name="FORCE_CLICK">[`spec.FORCE_CLICK`](#force_click)                 | false       | ForceClickをサポートしているか |
 | <a name="MAX_THREADS">[`spec.MAX_THREADS`](#max_threads)                 | 2           | 最大スレッド数 |
 | <a name="MAX_TOUCH_POINTS">[`spec.MAX_TOUCH_POINTS`](#max_touch_points)  | 5           | 最大タッチポイント数 |
-| <a name="OPEN_GLES">[`spec.OPEN_GLES`](#open_gles)                       | 3.1         | OpenGLES version |
-| <a name="OPEN_CL">[`spec.OPEN_CL`](#open_cl)                             | 0.0         | OpenCL version |
+| <a name="GLES">[`spec.GLES`](#gles)                                      | 3.1         | OpenGL ES version |
+| <a name="METAL">[`spec.METAL`](#metal)                                   | 0.0         | Metal version |
 | <a name="VULKAN">[`spec.VULKAN`](#vulkan)                                | 0.0         | Vulkan version |
 | <a name="LOW_END">[`spec.LOW_END`](#low_end)                             | false       | 低スペックデバイスなら true |
 | <a name="OUTMODED">[`spec.OUTMODED`](#outmoded)                          | false       | 古いデバイスなら true |
@@ -229,36 +229,44 @@ var spec = new Spec(ua);
 spec.MAX_TOUCH_POINTS // -> 5
 ```
 
-## OPEN_GLES
+## GLES
 
-デバイスがサポートしている Open GLES の version です。0.0 または 1.1 〜 3.1 の値が返ります。  
-このプロパティは、Smart Phone 専用です。
+デバイスがサポートしている OpenGL ES の version です。 0.0 または 1.1 〜 3.1 の値が返ります。  
+このプロパティは Smart Phone 専用です。
 
 ```js
 var ua = new UserAgent();
 var spec = new Spec(ua);
 
-spec.OPEN_GLES // -> 3.1
+spec.GLES // -> 3.1
 ```
 
-## OPEN_CL
+## METAL
 
-デバイスがサポートしている Open CL の version です。0.0 または 1.0 〜 2.2 の値が返ります。  
-このプロパティは、Smart Phone 専用です。  
-このプロパティは、試験的に提供しています(experimental です)。
+デバイスが Metal をサポートしていると 1.0 以上の値を返します。サポートしていない場合は 0.0 を返します  
+このプロパティは Smart Phone 専用です。  
 
 ```js
 var ua = new UserAgent();
 var spec = new Spec(ua);
 
-spec.OPEN_CL // -> 2.0
+spec.METAL // -> 1.0
 ```
 
 ## VULKAN
 
-デバイスがサポートしている Vulkan の version です。0.0 または 1.0 の値が返ります。  
-このプロパティは、Smart Phone 専用です。  
-このプロパティは、試験的に提供しています(experimental です)。
+デバイスがサポートしている Vulkan の version です。0.0 または 1.0 以上の値が返ります。  
+このプロパティは Smart Phone 専用です。  
+
+Android では以下の条件が成立した場合に 1.0 以上の値を返します。
+
+- Android 7.0 以上
+- OpenGL ES 3.1 が利用可能な GPU を搭載している
+- GPU ドライバが Vulkan をサポートしている
+    - Adreno 4xx/5xx 以上
+    - Tegra K1/X1 以上
+    - PowerVR G6430/GX6450/GXA6850/GT7600/GT7800 以上
+    - Mali の一部
 
 ```js
 var ua = new UserAgent();
@@ -433,4 +441,3 @@ Spec.dump("modern")
 
 [SpecCatalog]: https://github.com/uupaa/Spec.js/blob/master/lib/SpecCatalog.js
 [SpecCatalogFP]: https://github.com/uupaa/Spec.js/blob/master/lib/SpecCatalogFP.js
-
